@@ -327,7 +327,7 @@
 326	Extra air action per jump.
 327	Invincible while attacking.
 328	Boosts running speed.
-329	No death on spikes at 0 rings.
+329	Survive spikes at 0 rings.
 330	Works like Splash Jump.
 331	All Foot Chip traits on.
 332	{f2}Job Complete{f1}
