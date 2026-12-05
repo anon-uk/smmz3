@@ -18,11 +18,13 @@
 //       ULTIMA        Splash + Double + Shadow + Quick + Spike
 //
 // Bosses scatter rings and give a 1-up when defeated.
+// Rank: each hit adds mission damage; rings held at clear refund it (see sonic.h).
 
 #include "sonic.h"
 
 #include "global.h"
 #include "score.h"
+#include "stagerun.h"
 #include "sound.h"
 #include "constants/armor.h"
 #include "constants/constants.h"
@@ -135,7 +137,20 @@ static void updateBossDrops(struct Zero* z) {
   }
 }
 
+// Rings held when the mission is cleared pay back hits taken (rank) and add score
+static void updateRankBonus(void) {
+  u32 refund;
+  if (gSonic.rankBonusDone || !(gStageRun.missionStatus & MISSION_SUCCESS)) {
+    return;
+  }
+  gSonic.rankBonusDone = TRUE;
+  refund = (gSonic.rings / SONIC_RANK_RINGS) * SONIC_RANK_HIT_DAMAGE;
+  gScore.totalDamage = (gScore.totalDamage > refund) ? (gScore.totalDamage - refund) : 0;
+  Sonic_AddScore(gSonic.rings * 100);
+}
+
 void Sonic_UpdateChips(struct Zero* z) {
+  updateRankBonus();
   if (gSonic.state == SM_DEAD) {
     return;
   }
@@ -165,6 +180,7 @@ bool8 Sonic_SpikeHit(struct Zero* z) {
     Sonic_TriggerHurt(z, !gSonic.facingLeft);
     return TRUE;
   }
+  AddMissionDamage(SONIC_RANK_HIT_DAMAGE);
   gSonic.state = SM_HURT;
   gSonic.invulnTimer = SONIC_INVULN_FRAMES;
   gSonic.groundSpeed = 0;

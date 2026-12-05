@@ -288,6 +288,27 @@ def render_glyph_tile(ch, col_top, col_bot):
             b.append((out[y][x] & 0xF) | ((out[y][x+1] & 0xF) << 4))
     return bytes(b)
 
+# Vanilla HUD palette (BG palette 0 during stages)
+VANILLA_HUD_PAL_RGB = [
+    (0, 0, 0),
+    (248, 248, 248),
+    (112, 112, 112),
+    (8, 8, 8),
+    (248, 128, 128),
+    (248, 248, 80),
+    (96, 248, 128),
+    (0, 160, 56),
+    (128, 64, 64),
+    (152, 248, 224),
+    (80, 160, 232),
+    (80, 80, 160),
+    (224, 56, 80),
+    (184, 72, 8),
+    (104, 32, 32),
+    (168, 168, 152),
+]
+
+
 def map_pal_color_to_hud(r, g, b):
     best_i = 1
     best_d = 10**9
@@ -351,9 +372,22 @@ def build_hud_section(sa1_pal_rgb):
     else:
         tiles.extend(bytes(128))
 
+    # Every BG palette slot is used by some stage (15 by stages 3/4/7/9), so the
+    # HUD draws with the vanilla HUD palette (BG palette 0, same in all stages)
+    # instead of loading its own: remap the design colors to it.
+    remap = [0] * 16
+    explicit = {1: 3, 2: 1, 3: 15, 4: 5, 5: 13, 6: 12, 7: 14}  # outline, white, silver, yellow label, label shade, red flash
+    for i in range(1, 16):
+        if i in explicit:
+            remap[i] = explicit[i]
+        else:
+            r, g, b = HUD_PALETTE_RGB[i]
+            remap[i] = min(range(1, 16), key=lambda j: (r - VANILLA_HUD_PAL_RGB[j][0])**2 + (g - VANILLA_HUD_PAL_RGB[j][1])**2 + (b - VANILLA_HUD_PAL_RGB[j][2])**2)
+    tiles = bytearray((remap[t & 0xF]) | (remap[t >> 4] << 4) for t in tiles)
+
     lines = []
     lines.append("\n@ ==========================================")
-    lines.append("@ Sonic Advance 1 HUD Tiles & Palette (BG0 tile 624 = 0x270, pal 15)")
+    lines.append("@ Sonic Advance 1 HUD Tiles (BG0 tile 624 = 0x270, vanilla HUD palette = BG pal 0)")
     lines.append("@ ==========================================")
     lines.append(".balign 4, 0")
     lines.append(".global gSonicHudGraphic")
@@ -365,7 +399,7 @@ def build_hud_section(sa1_pal_rgb):
     lines.append("gSonicHudPalette:")
     lines.append("\t.4byte gSonicHudPalData-.")
     lines.append("\t.2byte 32")
-    lines.append("\t.byte 0, 15 @ lz77=0, BG pal 15")
+    lines.append("\t.byte 0, 1 @ lz77=0, BG pal 1 (unused: the HUD uses the vanilla HUD palette)")
     lines.append(".balign 4, 0")
     lines.append(".global gSonicHudTiles")
     lines.append("gSonicHudTiles:")

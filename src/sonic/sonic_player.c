@@ -351,13 +351,32 @@ static metatile_attr_t rawMetatileAttr(s32 x, s32 y) {
   return MAP_ATTR(&gOverworld.terrain, METACOORD(x), METACOORD(y));
 }
 
+// TRUE if a physics object (moving platform, elevator, block...) occupies (x, y).
+// Ladder rules never apply there: platforms can carry the same one-way flag.
+static bool8 objectAt(s32 x, s32 y) {
+  s32 i;
+  for (i = 0; i < gOverworld.terrain.objectLen; i++) {
+    const struct Hazard* o = &gOverworld.terrain.objects[i];
+    if (((u32)(x - o->center.x + o->hw) < ((u32)o->hw << 1)) && ((u32)(y - o->center.y + o->hh) < ((u32)o->hh << 1))) {
+      return TRUE;
+    }
+  }
+  return FALSE;
+}
+
+// A ladder is a ladder tile in the terrain map with no object over it
+static bool8 isLadderAt(s32 x, s32 y) {
+  // y is usually Sonic's feet, which pushout leaves just above an object's top
+  return isLadderAttr(rawMetatileAttr(x, y)) && !objectAt(x, y) && !objectAt(x, y + PIXEL(2));
+}
+
 // TRUE if Sonic's feet rest exactly on the top edge of a ladder tile
 static bool8 isOnLadderTop(struct Zero* z) {
   s32 y = (z->s).coord.y;
   if ((y & 0xFFF) != 0) {
     return FALSE;
   }
-  return isLadderAttr(rawMetatileAttr((z->s).coord.x, y));
+  return isLadderAt((z->s).coord.x, y);
 }
 
 // After falling from prevY to the current Y, snap onto a ladder rung that was crossed
@@ -369,7 +388,7 @@ static metatile_attr_t landOnLadder(struct Zero* z, s32 prevY) {
     return 0;
   }
   a = rawMetatileAttr((z->s).coord.x, top);
-  if (!isLadderAttr(a)) {
+  if (!isLadderAt((z->s).coord.x, top)) {
     return 0;
   }
   (z->s).coord.y = top;
@@ -379,7 +398,7 @@ static metatile_attr_t landOnLadder(struct Zero* z, s32 prevY) {
 static metatile_attr_t floorPushout(struct Zero* z, const struct Rect* range) {
   s32 y = (z->s).coord.y;
   metatile_attr_t a = PushoutByFloor1(z, range, TRUE);
-  if (isLadderAttr(a)) {
+  if (isLadderAttr(a) && isLadderAt((z->s).coord.x, (z->s).coord.y)) {
     (z->s).coord.y = y;
     return 0;
   }
@@ -389,7 +408,7 @@ static metatile_attr_t floorPushout(struct Zero* z, const struct Rect* range) {
 static metatile_attr_t ceilingPushout(struct Zero* z, const struct Rect* range) {
   s32 y = (z->s).coord.y;
   metatile_attr_t a = PushoutByCeiling(z, range, TRUE);
-  if (isLadderAttr(a)) {
+  if (isLadderAttr(a) && !objectAt((z->s).coord.x, (z->s).coord.y - PIXEL(24))) {
     (z->s).coord.y = y;
     return 0;
   }
@@ -399,7 +418,7 @@ static metatile_attr_t ceilingPushout(struct Zero* z, const struct Rect* range) 
 static metatile_attr_t wallPushout(struct Zero* z, const struct Rect* range, bool8 back) {
   s32 x = (z->s).coord.x;
   metatile_attr_t a = PushoutWallX(z, range, back);
-  if (isLadderAttr(a)) {
+  if (isLadderAttr(a) && !objectAt((z->s).coord.x, (z->s).coord.y - PIXEL(12))) {
     (z->s).coord.x = x;
     return 0;
   }

@@ -67,6 +67,7 @@ void Sonic_ResetStageObjects(void) {
   s32 i;
   sRingVramFrame = 0;
   gSonic.bossDropCount = 0;
+  gSonic.rankBonusDone = FALSE;
   gSonic.regenTimer = 0;
   gSonic.airActionDouble = FALSE;
   sRingBoxVramLoaded = 0;
@@ -149,6 +150,7 @@ void Sonic_ScatterRings(struct Zero* z) {
   for (i = 0; i < count; i++) {
     struct ScatteredRing* r = &gSonic.scatteredRings[i];
     r->active = TRUE;
+    r->resting = FALSE;
     r->timer = SONIC_RING_LIFETIME;
     r->pickupDelay = 30;
     r->coord.x = (z->s).coord.x;
@@ -176,6 +178,7 @@ void Sonic_SpawnDroppedRings(Coords32* coord, u8 count) {
       continue;
     }
     r->active = TRUE;
+    r->resting = FALSE;
     r->timer = SONIC_RING_LIFETIME;
     r->pickupDelay = 12;
     r->coord.x = coord->x;
@@ -208,6 +211,22 @@ static void spawnRingBoxPopup(Coords32* coord) {
   }
 }
 
+s32 CalcPushout_Up(s32 x, s32 y);
+
+// Is there floor (terrain or a physics object) just under the ring's bottom edge?
+// The ring metasprite draws 16x16 at (x-8, y-18), so the art's bottom edge
+// is 2px above coord.y and its center 10px above.
+#define RING_BOTTOM PIXEL(2)
+#define RING_CENTER PIXEL(10)
+static bool8 ringOnFloor(struct ScatteredRing* r) {
+  s32 x = r->coord.x;
+  s32 y = r->coord.y - RING_BOTTOM;
+  if (GetGroundMetatileAttr(x, y) != 0) {
+    return TRUE;
+  }
+  return (CalcPushout_Up(x, y) != y) ? TRUE : FALSE;
+}
+
 void Sonic_UpdateScatteredRings(struct Zero* z) {
   s32 i;
   bool8 anyRingVisible = FALSE;
@@ -233,7 +252,7 @@ void Sonic_UpdateScatteredRings(struct Zero* z) {
     // Thunder body chip: rings within 80px fly to Sonic
     if (Sonic_RingMagnet(z) && (r->pickupDelay == 0)) {
       s32 dx = (z->s).coord.x - r->coord.x;
-      s32 dy = ((z->s).coord.y - PIXEL(14)) - r->coord.y;
+      s32 dy = ((z->s).coord.y - PIXEL(14)) - (r->coord.y - RING_CENTER);
       if ((dx < PIXEL(80)) && (dx > -PIXEL(80)) && (dy < PIXEL(80)) && (dy > -PIXEL(80))) {
         r->vx = dx >> 3;
         r->vy = dy >> 3;
@@ -244,21 +263,45 @@ void Sonic_UpdateScatteredRings(struct Zero* z) {
     }
 
     // Ring gravity & motion
-    r->vy += 0x0024;
+    if (!r->resting) {
+      r->vy += 0x0024;
+    }
     if (r->vy > 0x0500) {
       r->vy = 0x0500;
     }
     r->coord.x += r->vx;
-    r->coord.y += r->vy;
 
-    // Bounce off floor
-    if (r->vy > 0) {
-      metatile_attr_t attr = GetGroundMetatileAttr(r->coord.x, r->coord.y + PIXEL(6));
-      if (attr != 0) {
-        r->vy = -((r->vy * 3) >> 2);
-        if (r->vy > -0x0100) {
-          r->vy = -0x0100;
+    // Fall in steps of at most 4px so thin floors aren't skipped
+    {
+      s32 rem = r->vy;
+      bool8 landed = FALSE;
+      while ((rem != 0) && !landed) {
+        s32 step = (rem > PIXEL(4)) ? PIXEL(4) : ((rem < -PIXEL(4)) ? -PIXEL(4) : rem);
+        r->coord.y += step;
+        rem -= step;
+        if ((step > 0) && ringOnFloor(r)) {
+          landed = TRUE;
         }
+      }
+      if (landed) {
+        // Lift the ring back onto the surface, then bounce or come to rest
+        u32 n = 0;
+        while (ringOnFloor(r) && (n++ < 16)) {
+          r->coord.y -= PIXEL(1);
+        }
+        r->coord.y += PIXEL(1);
+        r->vy = -((r->vy * 3) >> 2);
+        if (r->vy > -0x0180) {
+          r->vy = 0;
+          r->resting = TRUE;
+        }
+        r->vx = (r->vx * 7) >> 3;
+      } else if (r->resting && !ringOnFloor(r)) {
+        // Floor went away (moving platform, slope): fall again
+        r->resting = FALSE;
+      }
+      if (r->resting) {
+        r->vy = 0;
         r->vx = (r->vx * 7) >> 3;
       }
     }
@@ -266,7 +309,7 @@ void Sonic_UpdateScatteredRings(struct Zero* z) {
     // Bounce off walls
     if (r->vx != 0) {
       s32 probeX = (r->vx > 0) ? (r->coord.x + PIXEL(6)) : (r->coord.x - PIXEL(6));
-      if ((GetGroundMetatileAttr(probeX, r->coord.y) & 0x0F) == 1) {
+      if ((GetGroundMetatileAttr(probeX, r->coord.y - RING_CENTER) & 0x0F) == 1) {
         r->vx = -r->vx;
       }
     }
@@ -275,7 +318,7 @@ void Sonic_UpdateScatteredRings(struct Zero* z) {
     // Check Sonic collection
     if ((r->pickupDelay == 0) && (gSonic.state != SM_HURT) && (gSonic.state != SM_DEAD)) {
       s32 dx = r->coord.x - (z->s).coord.x;
-      s32 dy = r->coord.y - ((z->s).coord.y - PIXEL(14));
+      s32 dy = (r->coord.y - RING_CENTER) - ((z->s).coord.y - PIXEL(14));
       if (dx < 0) dx = -dx;
       if (dy < 0) dy = -dy;
       if ((dx < PIXEL(16)) && (dy < PIXEL(20))) {
@@ -456,6 +499,7 @@ void Sonic_TriggerHurt(struct Zero* z, bool8 hitFromRight) {
   if ((gSonic.rings > 0) && ((z->unk_b4).status.body == BODY_CHIP_ABSORBER)) {
     // Absorber body chip: lose the rings but keep going (no knockback)
     Sonic_ScatterRings(z);
+    AddMissionDamage(SONIC_RANK_HIT_DAMAGE);
     gSonic.invulnTimer = SONIC_INVULN_FRAMES;
     (z->body).hp = GetMaxHP(z);
     (z->body).invincibleTime = SONIC_INVULN_FRAMES;
@@ -463,6 +507,7 @@ void Sonic_TriggerHurt(struct Zero* z, bool8 hitFromRight) {
   } else if (gSonic.rings > 0) {
     // Classic Sonic Ring Scatter + Knockback!
     Sonic_ScatterRings(z);
+    AddMissionDamage(SONIC_RANK_HIT_DAMAGE);
     gSonic.state = SM_HURT;
     gSonic.invulnTimer = SONIC_INVULN_FRAMES;
     gSonic.groundSpeed = 0;

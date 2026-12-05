@@ -45,6 +45,10 @@ struct GameState;
 #define SONIC_HOMING_SPEED    0x0800  // Q(8.0) homing rocket speed
 #define SONIC_HOMING_RANGE    PIXEL(128)
 #define SONIC_HOMING_MAX_TIME 26
+// Mission rank: a ring-losing hit counts as this much damage (vanilla: 6 = 1 point),
+// and every SONIC_RANK_RINGS rings held at mission clear refunds one hit
+#define SONIC_RANK_HIT_DAMAGE 8
+#define SONIC_RANK_RINGS 25
 #define SONIC_HOMING_GRACE    20  // contact immunity after homing ends or connects
 #define SONIC_BOUNCE_VY      -0x04E0  // Bounce upward after spin/homing/monitor hit
 
@@ -128,6 +132,7 @@ struct ScatteredRing {
   u16 timer;
   u8 active;
   u8 pickupDelay;
+  u8 resting;  // landed on the floor
 };
 
 struct RingBoxPopup {
@@ -161,6 +166,7 @@ struct SonicState {
   u8 bossDropCount;
   u8 bossDropIDs[4];   // uniqueIDs of bosses that already dropped their reward
   u16 regenTimer;      // Auto-recover head chip
+  u8 rankBonusDone;    // ring bonus applied at mission clear
   struct Collision attackCol[2];  // attack hitbox with the equipped chip's element/power
   u8 homingGrace;  // frames of contact-damage immunity after a homing attack
   u8 onRingBox;    // set by Sonic_UpdateRingBoxes while Sonic stands on a Ring Box
