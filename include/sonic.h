@@ -225,6 +225,7 @@ bool8 Sonic_ConsumeAirAction(struct Zero* z);
 bool8 Sonic_CanAirAction(struct Zero* z);
 void Sonic_UpdateChips(struct Zero* z);
 bool8 Sonic_RingMagnet(struct Zero* z);
+bool8 Sonic_SpikeHit(struct Zero* z);
 extern const u8 gSonicMenuPortrait[];
 extern const u8 gSonicMenuPortrait_Pal[];
 

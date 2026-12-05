@@ -154,7 +154,9 @@ SONIC_PATCH void SonicPatch_Zero_Update(struct Zero* z) {
   if ((z->body).hp != 0) {
     switch (RecoilFromFloor(z, &gZeroRanges[z->posture])) {
       case 1: {
-        InstantlyKilling(z);
+        if (!Sonic_SpikeHit(z)) {
+          InstantlyKilling(z);
+        }
         break;
       }
       case 2: {
@@ -170,7 +172,9 @@ SONIC_PATCH void SonicPatch_Zero_Update(struct Zero* z) {
           break;
         }
         case 2: {
-          InstantlyKilling(z);
+          if (!Sonic_SpikeHit(z)) {
+            InstantlyKilling(z);
+          }
           break;
         }
       }

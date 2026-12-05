@@ -14,7 +14,8 @@
 //       DOUBLE        A second air action per jump
 //       SHADOW        No damage while attacking (rolling, dashing, ...)
 //       QUICK         Higher top speed and acceleration
-//       ULTIMA        Splash + Double + Shadow + Quick
+//       SPIKE         Spikes and deadly hazards hurt instead of killing
+//       ULTIMA        Splash + Double + Shadow + Quick + Spike
 //
 // Bosses scatter rings and give a 1-up when defeated.
 
@@ -58,7 +59,8 @@ bool8 Sonic_HasFoot(struct Zero* z, u8 chip) {
     return TRUE;
   }
   if ((foot == FOOT_CHIP_ULTIMA) &&
-      ((chip == FOOT_CHIP_SPLASH) || (chip == FOOT_CHIP_DOUBLE) || (chip == FOOT_CHIP_SHADOW) || (chip == FOOT_CHIP_QUICK))) {
+      ((chip == FOOT_CHIP_SPLASH) || (chip == FOOT_CHIP_DOUBLE) || (chip == FOOT_CHIP_SHADOW) || (chip == FOOT_CHIP_QUICK) ||
+       (chip == FOOT_CHIP_SPIKE))) {
     return TRUE;
   }
   return FALSE;
@@ -146,4 +148,33 @@ void Sonic_UpdateChips(struct Zero* z) {
     gSonic.regenTimer = 0;
   }
   updateBossDrops(z);
+}
+
+// Called where vanilla kills the player instantly (spike floors, deadly
+// hazards). With the Spike foot chip it is a normal hit that never kills
+// (with no rings Sonic is only knocked back) and TRUE is returned; otherwise
+// FALSE and the caller kills as usual.
+bool8 Sonic_SpikeHit(struct Zero* z) {
+  if (!Sonic_HasFoot(z, FOOT_CHIP_SPIKE)) {
+    return FALSE;
+  }
+  if ((gSonic.state == SM_DEAD) || (gSonic.state == SM_HURT) || (gSonic.invulnTimer > 0)) {
+    return TRUE;
+  }
+  if (gSonic.rings > 0) {
+    Sonic_TriggerHurt(z, !gSonic.facingLeft);
+    return TRUE;
+  }
+  gSonic.state = SM_HURT;
+  gSonic.invulnTimer = SONIC_INVULN_FRAMES;
+  gSonic.groundSpeed = 0;
+  gSonic.spindashRev = 0;
+  gSonic.homingTarget = NULL;
+  (z->s).d.x = gSonic.facingLeft ? SONIC_HURT_VX : -SONIC_HURT_VX;
+  (z->s).d.y = SONIC_HURT_VY;
+  (z->s).mode[1] = ZERO_AIR;
+  (z->s).mode[2] = 0;
+  (z->body).invincibleTime = SONIC_INVULN_FRAMES;
+  Sonic_PlaySfx(SONIC_SFX_HURT);
+  return TRUE;
 }
