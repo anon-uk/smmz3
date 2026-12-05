@@ -117,6 +117,7 @@ enum SonicMoveState {
   SM_HURT,
   SM_DEAD,
   SM_WALL_SLIDE,
+  SM_STOMP,  // Ice chip: dive straight down
 };
 
 struct ScatteredRing {
@@ -156,12 +157,16 @@ struct SonicState {
   u8 deadTimer;
   u8 initialized;
   u8 ladderDrop;  // Down+Jump: falling through ladder platforms
+  u8 airActionDouble;  // Double foot chip: second air action used
+  u8 bossDropCount;
+  u8 bossDropIDs[4];   // uniqueIDs of bosses that already dropped their reward
+  u16 regenTimer;      // Auto-recover head chip
+  struct Collision attackCol[2];  // attack hitbox with the equipped chip's element/power
   u8 homingGrace;  // frames of contact-damage immunity after a homing attack
   u8 onRingBox;    // set by Sonic_UpdateRingBoxes while Sonic stands on a Ring Box
   u8 wroteXFlip;   // X_FLIP value Sonic_UpdateAnim wrote last frame (detects script facing changes)
-  u8 menuCursor;
-  u8 menuConfirm;
-  u8 vanillaMenu;  // pause menu handed over to the original MMZ3 menu
+  u8 menuInfo;  // Sonic page open inside the pause menu (SELECT)
+  u32 menuSavedWin[4];  // gWindowRegBuffer while the Sonic page masks menu sprites
   u16 rings;
   u16 nextExtraLifeRings;
   s32 ladderDropY;
@@ -207,7 +212,20 @@ void Sonic_TriggerDeath(struct Zero* z);
 // Sonic Advance 1 HUD & Pause Menu (src/sonic/sonic_hud.c)
 void Sonic_LoadHudGraphics(void);
 void Sonic_DrawHud(u16* bg0, struct Zero* z);
-void Sonic_PauseMenuUpdate(struct GameState* g);
-#define SONIC_VANILLA_MENU_PENDING 2
+bool8 Sonic_PauseMenuUpdate(struct GameState* g);
+void Sonic_PatchMenuPortrait(void);
+
+// Chips (src/sonic/sonic_chips.c)
+#define SONIC_STOMP_SPEED 0x0800
+bool8 Sonic_HasHead(struct Zero* z, u8 chip);
+bool8 Sonic_HasBody(struct Zero* z, u8 chip);
+bool8 Sonic_HasFoot(struct Zero* z, u8 chip);
+u8 Sonic_ChipElement(struct Zero* z);
+bool8 Sonic_ConsumeAirAction(struct Zero* z);
+bool8 Sonic_CanAirAction(struct Zero* z);
+void Sonic_UpdateChips(struct Zero* z);
+bool8 Sonic_RingMagnet(struct Zero* z);
+extern const u8 gSonicMenuPortrait[];
+extern const u8 gSonicMenuPortrait_Pal[];
 
 #endif  // GUARD_RMZ3_SONIC_H

@@ -461,6 +461,35 @@ def build_mugshot():
     print(f"Wrote {MUGSHOT_PATH}")
 
 
+MENU_PORTRAIT_PATH = os.path.join(REPO_ROOT, "graphics/sonic/menu_portrait.png")
+
+
+def build_menu_portrait():
+    """Sonic's head on the navy grid of the pause menu status panel (48x48, palette 5).
+
+    Uses the dialog mugshot's colors; unused slots 7/10/11 hold the panel colors.
+    """
+    mug = Image.open(MUGSHOT_PATH)
+    pal = mug.getpalette()[:48]
+    NAVY, GRID, EDGE = 7, 10, 11
+    pal[NAVY * 3:NAVY * 3 + 3] = [8, 40, 88]
+    pal[GRID * 3:GRID * 3 + 3] = [16, 80, 128]
+    pal[EDGE * 3:EDGE * 3 + 3] = [72, 176, 208]
+    out = Image.new("P", (48, 48), NAVY)
+    out.putpalette(pal + [0] * (768 - 48))
+    for y in range(48):
+        for x in range(48):
+            if x % 16 == 15 or y % 16 == 15:
+                out.putpixel((x, y), GRID)
+    for y in range(48):
+        for x in range(48):
+            c = mug.getpixel((x, y))
+            if c != 0:
+                out.putpixel((x, y), c)
+    out.save(MENU_PORTRAIT_PATH)
+    print(f"Wrote {MENU_PORTRAIT_PATH}")
+
+
 def main():
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     sa1_pal_rgb = load_jasc_pal(PAL_PATH)
@@ -510,6 +539,7 @@ def main():
     out.append(build_ringbox_sprite())
     out.append(build_hud_section(sa1_pal_rgb))
     build_mugshot()
+    build_menu_portrait()
 
     with open(OUT_PATH, "w") as f:
         f.write("\n".join(out) + "\n")

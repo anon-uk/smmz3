@@ -142,159 +142,94 @@ static void printAsciiRow(u16* bg0, u32 tx, u32 ty, const char* s) {
   }
 }
 
-enum {
-  SONIC_MENU_RESUME,
-  SONIC_MENU_ESCAPE,
-  SONIC_MENU_MMZ3,
-  SONIC_MENU_COUNT,
-};
-
-static const char* const sSonicMenuItems[SONIC_MENU_COUNT] = {
-  "RESUME",
-  "ESCAPE MISSION",
-  "ELVES / CHIPS / TANKS",
-};
-
-// Vanilla only allows Escape when replaying a cleared stage (IS_FREERUN)
-static bool8 canEscape(void) {
-  return FLAG(gCurStory.s.gameflags, IS_FREERUN) ? TRUE : FALSE;
-}
-
-static void closeMenu(struct GameState* g) {
-  g->mode[1] = 3;
-  g->mode[2] = 3;
-}
-
-void Sonic_PauseMenuUpdate(struct GameState* g) {
+// Sonic page of the pause menu: SELECT in the original MMZ3 menu shows Sonic's
+// stats and controls. Leaving it (SELECT, B or START) restarts the menu from
+// MenuLoop_InitMenu so the original menu reloads the BG1 graphics this page
+// overwrites (ASCII font and HUD tiles share its character block).
+static void drawInfoPage(void) {
   u16* bg0 = gHUD.bg0;
-  u16 pressed = gJoypad[0].pressed & 0x03FF;
   u8 lives;
   u32 i;
 
-  // Exit cleanup (mode[2] == 3 from MenuLoop_ExitMenu)
-  if (g->mode[2] == 3) {
-    for (i = 0; i < 32 * 20; i++) {
-      bg0[i] = 0;
-    }
-    return;
-  }
-
-  // Menu just opened (MenuLoop_InitMenu runs us before setting mode[2] = 1)
-  if (g->mode[2] != 1) {
-    gSonic.menuCursor = SONIC_MENU_RESUME;
-    gSonic.menuConfirm = FALSE;
-  }
-
-  // Prevent MenuLoop_Update from double-handling START_BUTTON
-  MENU->unk_51 = 1;
-
-  // Clean Sonic blue backdrop, ASCII font, and HUD tiles
   gVideoRegBuffer.dispcnt &= ~DISPCNT_BG_ALL_ON;
   gVideoRegBuffer.dispcnt |= DISPCNT_BG0_ON;
+  {
+    // The menu keeps drawing its widgets (OBJ): a full-screen WIN0 that only
+    // shows BG0 hides them.
+    u8* w = (u8*)&gWindowRegBuffer;
+    *(u16*)(w + 0x00) = DISPCNT_WIN0_ON;
+    *(u16*)(w + 0x04) = (0 << 8) | 240;  // WIN0H
+    *(u16*)(w + 0x08) = (0 << 8) | 160;  // WIN0V
+    w[0x0C] = 0x01;                      // WININ: WIN0 shows BG0 only
+    w[0x0E] = 0x01;                      // WINOUT
+  }
   LoadAsciiBold();
   Sonic_LoadHudGraphics();
   gPaletteManager.buf[0] = RGB(2, 5, 14);
 
-  // Clear BG0 screen with blank space tile 0x03C0
   for (i = 0; i < 32 * 20; i++) {
-    bg0[i] = 0x03C0;
+    bg0[i] = 0x03C0;  // blank ASCII space
   }
 
-  // Header + Sonic Icon
-  printAsciiRow(bg0, 5, 1, "== SONIC PAUSED ==");
+  printAsciiRow(bg0, 5, 1, "== SONIC ==");
   drawSonicIcon(bg0, 4, 3);
   lives = (gScore.total != NULL) ? gScore.total->extraLife : 3;
   if (lives > 99) lives = 99;
   putTile(bg0, 6, 4, HUD_ENTRY(T_CROSS));
   drawNumber(bg0, 7, 4, lives, 2, FALSE);
-
-  // Live Stats
   for (i = 0; i < 5; i++) putTile(bg0, 11 + i, 3, HUD_ENTRY(T_RINGS_W_START + i));
   drawNumber(bg0, 17, 3, gSonic.rings, 3, FALSE);
   for (i = 0; i < 5; i++) putTile(bg0, 11 + i, 4, HUD_ENTRY(T_SCORE_START + i));
   drawNumber(bg0, 17, 4, gSonic.score, 6, FALSE);
 
-  // Options
-  for (i = 0; i < SONIC_MENU_COUNT; i++) {
-    if ((i == SONIC_MENU_ESCAPE) && !canEscape()) {
-      printAsciiRow(bg0, 6, 6 + i * 2, "(NO ESCAPE)");
-    } else {
-      printAsciiRow(bg0, 6, 6 + i * 2, sSonicMenuItems[i]);
+  printAsciiRow(bg0, 2, 7, "A: JUMP / HOMING");
+  printAsciiRow(bg0, 2, 8, "B: SOMERSAULT / AIRDASH");
+  printAsciiRow(bg0, 2, 9, "DOWN+A: SPIN DASH");
+  printAsciiRow(bg0, 2, 10, "  ON LADDER: DROP DOWN");
+  printAsciiRow(bg0, 2, 11, "WALL: SLIDE + WALL JUMP");
+  printAsciiRow(bg0, 2, 18, "SELECT/B: BACK TO MENU");
+}
+
+// Called from EachMenuLoop_MainMenu while the main page is idle.
+// Returns TRUE while the Sonic page owns the menu.
+bool8 Sonic_PauseMenuUpdate(struct GameState* g) {
+  u16 pressed = gJoypad[0].pressed & 0x03FF;
+
+  if (!gSonic.menuInfo) {
+    if (!(pressed & SELECT_BUTTON)) {
+      return FALSE;
     }
-  }
-  printAsciiRow(bg0, 4, 6 + gSonic.menuCursor * 2, ">");
-
-  if (gSonic.menuConfirm) {
-    printAsciiRow(bg0, 4, 13, "ESCAPE? A: YES  B: NO");
-  } else {
-    // Sonic Moveset Reference
-    printAsciiRow(bg0, 2, 13, "A: JUMP / HOMING");
-    printAsciiRow(bg0, 2, 14, "B: SOMERSAULT / AIRDASH");
-    printAsciiRow(bg0, 2, 15, "DOWN+A: SPIN DASH");
-    printAsciiRow(bg0, 2, 16, "  ON LADDER: DROP DOWN");
-    printAsciiRow(bg0, 2, 17, "WALL: SLIDE + WALL JUMP");
-    printAsciiRow(bg0, 2, 18, "START: RESUME");
-  }
-
-  // Input only during active update, not on the init frame
-  if (g->mode[2] != 1) {
-    return;
-  }
-
-  if (gSonic.menuConfirm) {
-    if (pressed & A_BUTTON) {
-      // Same as vanilla MainMenuFocusLoop_Escape
-      gStageRun.missionStatus &= ~MISSION_STAY;
-      gStageRun.missionStatus |= MISSION_ESCAPE;
-      PlaySound(SE_YES);
-      closeMenu(g);
-    } else if (pressed & B_BUTTON) {
-      gSonic.menuConfirm = FALSE;
-      PlaySound(SE_NO);
-    }
-    return;
-  }
-
-  if (pressed & START_BUTTON) {
+    gSonic.menuInfo = TRUE;
+    CpuCopy32(&gWindowRegBuffer, gSonic.menuSavedWin, sizeof(gSonic.menuSavedWin));
     PlaySound(SE_YES);
-    closeMenu(g);
-    return;
-  }
-  if (pressed & DPAD_UP) {
-    gSonic.menuCursor = (gSonic.menuCursor == 0) ? (SONIC_MENU_COUNT - 1) : (gSonic.menuCursor - 1);
-    PlaySound(SE_CURSOR);
-  } else if (pressed & DPAD_DOWN) {
-    gSonic.menuCursor = (gSonic.menuCursor + 1) % SONIC_MENU_COUNT;
-    PlaySound(SE_CURSOR);
-  } else if (pressed & B_BUTTON) {
+  } else if (pressed & (SELECT_BUTTON | B_BUTTON | START_BUTTON)) {
+    gSonic.menuInfo = FALSE;
+    CpuCopy32(gSonic.menuSavedWin, &gWindowRegBuffer, sizeof(gSonic.menuSavedWin));
     PlaySound(SE_NO);
-    closeMenu(g);
-  } else if (pressed & A_BUTTON) {
-    switch (gSonic.menuCursor) {
-      case SONIC_MENU_RESUME:
-        PlaySound(SE_YES);
-        closeMenu(g);
-        break;
-      case SONIC_MENU_ESCAPE:
-        if (canEscape()) {
-          gSonic.menuConfirm = TRUE;
-          PlaySound(SE_YES);
-        } else {
-          PlaySound(SE_NO);
-        }
-        break;
-      case SONIC_MENU_MMZ3:
-        PlaySound(SE_YES);
-        for (i = 0; i < 32 * 20; i++) {
-          bg0[i] = 0;
-        }
-        gPaletteManager.buf[0] = g->savedColor0;
-        // Restart the pause menu from MenuLoop_InitMenu so the original menu
-        // reloads its graphics and fades in as if it had been opened directly
-        gSonic.vanillaMenu = SONIC_VANILLA_MENU_PENDING;
-        g->mode[1] = g->mode[2] = 0;
-        return;
+    gPaletteManager.buf[0] = g->savedColor0;
+    g->mode[1] = g->mode[2] = 0;  // restart: MenuLoop_InitMenu -> MainMenuLoop_Init
+    MENU->unk_51 = 1;             // keep MenuLoop_Update from closing the menu on START
+    return TRUE;
+  }
+  MENU->unk_51 = 1;
+  drawInfoPage();
+  return TRUE;
+}
+
+// Replace Zero's face in the status panel (BG1, palette 5) with Sonic's.
+// Map positions of the 6x6 portrait; the bottom-right tile is panel frame.
+void Sonic_PatchMenuPortrait(void) {
+  static const u8 sRows[6] = {0x14, 0x34, 0x54, 0x1A, 0x3A, 0x5A};
+  u32 r, c;
+
+  for (r = 0; r < 6; r++) {
+    for (c = 0; c < 6; c++) {
+      if (r == 5 && c == 5) {
+        continue;
+      }
+      CpuFastCopy(gSonicMenuPortrait + (r * 6 + c) * 32,
+                  (void*)(VRAM + 0x4000 + (0x100 + sRows[r] + c) * 32), 32);
     }
   }
-  return;
+  CpuFastCopy(gSonicMenuPortrait_Pal, &gPaletteManager.buf[5 * 16], 32);
 }

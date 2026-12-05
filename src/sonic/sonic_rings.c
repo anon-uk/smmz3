@@ -1,4 +1,5 @@
 #include "sonic.h"
+#include "constants/armor.h"
 
 #include "gfx.h"
 #include "global.h"
@@ -65,6 +66,9 @@ static void ensureRingPalette(void) {
 void Sonic_ResetStageObjects(void) {
   s32 i;
   sRingVramFrame = 0;
+  gSonic.bossDropCount = 0;
+  gSonic.regenTimer = 0;
+  gSonic.airActionDouble = FALSE;
   sRingBoxVramLoaded = 0;
   for (i = 0; i < SONIC_MAX_SCATTER_RINGS; i++) {
     gSonic.scatteredRings[i].active = FALSE;
@@ -226,6 +230,19 @@ void Sonic_UpdateScatteredRings(struct Zero* z) {
       r->pickupDelay--;
     }
 
+    // Thunder body chip: rings within 80px fly to Sonic
+    if (Sonic_RingMagnet(z) && (r->pickupDelay == 0)) {
+      s32 dx = (z->s).coord.x - r->coord.x;
+      s32 dy = ((z->s).coord.y - PIXEL(14)) - r->coord.y;
+      if ((dx < PIXEL(80)) && (dx > -PIXEL(80)) && (dy < PIXEL(80)) && (dy > -PIXEL(80))) {
+        r->vx = dx >> 3;
+        r->vy = dy >> 3;
+        r->coord.x += r->vx;
+        r->coord.y += r->vy;
+        goto collect;
+      }
+    }
+
     // Ring gravity & motion
     r->vy += 0x0024;
     if (r->vy > 0x0500) {
@@ -254,6 +271,7 @@ void Sonic_UpdateScatteredRings(struct Zero* z) {
       }
     }
 
+  collect:
     // Check Sonic collection
     if ((r->pickupDelay == 0) && (gSonic.state != SM_HURT) && (gSonic.state != SM_DEAD)) {
       s32 dx = r->coord.x - (z->s).coord.x;
@@ -435,7 +453,14 @@ void Sonic_TriggerHurt(struct Zero* z, bool8 hitFromRight) {
     return;
   }
 
-  if (gSonic.rings > 0) {
+  if ((gSonic.rings > 0) && ((z->unk_b4).status.body == BODY_CHIP_ABSORBER)) {
+    // Absorber body chip: lose the rings but keep going (no knockback)
+    Sonic_ScatterRings(z);
+    gSonic.invulnTimer = SONIC_INVULN_FRAMES;
+    (z->body).hp = GetMaxHP(z);
+    (z->body).invincibleTime = SONIC_INVULN_FRAMES;
+    Sonic_PlaySfx(SONIC_SFX_RINGS_LOST);
+  } else if (gSonic.rings > 0) {
     // Classic Sonic Ring Scatter + Knockback!
     Sonic_ScatterRings(z);
     gSonic.state = SM_HURT;

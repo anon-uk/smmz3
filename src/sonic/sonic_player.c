@@ -1,4 +1,5 @@
 #include "sonic.h"
+#include "constants/armor.h"
 
 #include "animation.h"
 #include "collision.h"
@@ -293,19 +294,33 @@ bool8 Sonic_IsAttacking(void) {
     case SM_AIRDASH:
     case SM_INSTASHIELD:
     case SM_HOMING:
+    case SM_STOMP:
       return TRUE;
     default:
       return FALSE;
   }
 }
 
+// Copies an attack template to RAM with the chip's element and power applied
+static const struct Collision* chipAttack(struct Zero* z, const struct Collision* c, u32 count) {
+  u32 i;
+  for (i = 0; i < count; i++) {
+    gSonic.attackCol[i] = c[i];
+  }
+  gSonic.attackCol[0].element = Sonic_ChipElement(z);
+  if ((z->unk_b4).status.body == BODY_CHIP_PROTO) {
+    gSonic.attackCol[0].damage += gSonic.attackCol[0].damage >> 1;
+  }
+  return gSonic.attackCol;
+}
+
 void Sonic_ApplyAttackHitbox(struct Zero* z) {
   if (gSonic.state == SM_INSTASHIELD) {
-    SetDDP(&z->body, sSonicInstaShieldCollision);
+    SetDDP(&z->body, chipAttack(z, sSonicInstaShieldCollision, 1));
   } else if (gSonic.state == SM_HOMING) {
-    SetDDP(&z->body, sSonicHomingCollision);
+    SetDDP(&z->body, chipAttack(z, sSonicHomingCollision, 1));
   } else if (Sonic_IsAttacking()) {
-    SetDDP(&z->body, sSonicSpinCollision);
+    SetDDP(&z->body, chipAttack(z, sSonicSpinCollision, 2));
   } else {
     // Use vanilla gZeroCollisions[POSTURE_IDLE] for 100% compatible enemy damage, doors, and NPCs!
     SetDDP(&z->body, &gZeroCollisions[POSTURE_IDLE]);
@@ -573,6 +588,9 @@ static s32 getSlopeGravity(struct Zero* z) {
 }
 
 static bool8 isUnderwater(struct Zero* z) {
+  if (Sonic_HasFoot(z, FOOT_CHIP_SPLASH)) {
+    return FALSE;  // Splash/Frog: full speed and jump under water
+  }
   return (gOverworld.sea < ((z->s).coord.y - PIXEL(12))) ? TRUE : FALSE;
 }
 
@@ -586,6 +604,9 @@ static void startJump(struct Zero* z) {
   gSonic.homingTarget = NULL;
   (z->s).d.x = gSonic.groundSpeed;
   (z->s).d.y = uw ? SONIC_JUMP_FORCE_UW : SONIC_JUMP_FORCE;
+  if ((z->unk_b4).status.body == BODY_CHIP_LIGHT) {
+    (z->s).d.y += (z->s).d.y >> 3;  // Light body: higher jump
+  }
   (z->s).mode[1] = ZERO_AIR;
   (z->s).mode[2] = 0;
   Sonic_PlaySfx(SONIC_SFX_JUMP);
@@ -617,8 +638,14 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
     fric = 0x0004;
   }
 
+  if (Sonic_HasFoot(z, FOOT_CHIP_QUICK)) {
+    maxSpd += maxSpd >> 2;
+    accel += accel >> 1;
+  }
+
   gSonic.enemyChain = 0;
   gSonic.airActionUsed = FALSE;
+  gSonic.airActionDouble = FALSE;
   gSonic.homingTarget = NULL;
 
   // Down+Jump on a ladder: drop through it (takes priority over starting a Spin Dash)
@@ -650,7 +677,7 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
     } else {
       if (jumpPressed || atkPressed) {
         if (gSonic.spindashRev < 8) {
-          gSonic.spindashRev += 2;
+          gSonic.spindashRev += Sonic_HasHead(z, HEAD_CHIP_QKCHARGE) ? 4 : 2;
           if (gSonic.spindashRev > 8) gSonic.spindashRev = 8;
         }
         Sonic_PlaySfx(SONIC_SFX_SPINDASH_REV);
@@ -738,7 +765,7 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
   if (gSonic.state == SM_CROUCH) {
     if (jumpPressed) {
       gSonic.state = SM_SPINDASH;
-      gSonic.spindashRev = 2;
+      gSonic.spindashRev = Sonic_HasHead(z, 1) ? 8 : 2;  // Auto Charge head chip
       gSonic.groundSpeed = 0;
       Sonic_PlaySfx(SONIC_SFX_SPINDASH_REV);
       goto apply_ground_motion;
@@ -893,7 +920,7 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
   const struct Rect* range;
   s32 grav = isUnderwater(z) ? SONIC_GRAVITY_UW : SONIC_GRAVITY;
   s32 airAccel = isUnderwater(z) ? (SONIC_AIR_ACCEL >> 1) : SONIC_AIR_ACCEL;
-  s32 maxAirX = isUnderwater(z) ? 0x0300 : SONIC_MAX_SPEED;
+  s32 maxAirX = isUnderwater(z) ? 0x0300 : (Sonic_HasFoot(z, FOOT_CHIP_QUICK) ? (SONIC_MAX_SPEED + (SONIC_MAX_SPEED >> 2)) : SONIC_MAX_SPEED);
   s32 jumpCut = isUnderwater(z) ? SONIC_JUMP_CUT_UW : SONIC_JUMP_CUT;
   metatile_attr_t floorAttr;
   metatile_attr_t wallAttr;
@@ -952,6 +979,13 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
     goto apply_air_motion;
   }
 
+  // Ice Stomp: straight down until landing
+  if (gSonic.state == SM_STOMP) {
+    (z->s).d.x = 0;
+    (z->s).d.y = SONIC_STOMP_SPEED;
+    goto apply_air_motion;
+  }
+
   // 3. SA1 Air Dash
   if (gSonic.state == SM_AIRDASH) {
     if (gSonic.actionTimer > 0) {
@@ -1001,36 +1035,51 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
         }
       }
 
-      if (!gSonic.airActionUsed) {
+      if (Sonic_CanAirAction(z)) {
         struct Entity* target = findHomingTarget(z);
+        Sonic_ConsumeAirAction(z);
         if (target != NULL) {
           gSonic.state = SM_HOMING;
           gSonic.homingTarget = target;
           gSonic.actionTimer = SONIC_HOMING_MAX_TIME;
-          gSonic.airActionUsed = TRUE;
           Sonic_PlaySfx(SONIC_SFX_SPINDASH);
+        } else if (Sonic_HasBody(z, BODY_CHIP_THUNDER)) {
+          // Thunder Jump: a second jump with an insta-shield hitbox around it
+          gSonic.state = SM_INSTASHIELD;
+          gSonic.actionTimer = SONIC_INSTASHIELD_TIME;
+          gSonic.jumpHeld = TRUE;
+          (z->s).d.y = (SONIC_JUMP_FORCE * 7) >> 3;
+          Sonic_PlaySfx(SONIC_SFX_JUMP);
         } else {
           gSonic.state = SM_INSTASHIELD;
           gSonic.actionTimer = SONIC_INSTASHIELD_TIME;
-          gSonic.airActionUsed = TRUE;
           Sonic_PlaySfx(SONIC_SFX_SPIN);
         }
       }
-    } else if (airDashPressed && !gSonic.airActionUsed) {
+    } else if (airDashPressed && ((held & DPAD_DOWN) != 0) && Sonic_HasBody(z, BODY_CHIP_ICE) && Sonic_CanAirAction(z)) {
+      // Ice Stomp
+      Sonic_ConsumeAirAction(z);
+      gSonic.state = SM_STOMP;
+      gSonic.homingTarget = NULL;
+      Sonic_PlaySfx(SONIC_SFX_SPINDASH);
+      goto apply_air_motion;
+    } else if (airDashPressed && Sonic_CanAirAction(z)) {
+      bool8 fire = Sonic_HasBody(z, BODY_CHIP_FLAME);
       s32 boost = (SONIC_MAX_SPEED >> 2);
+      s32 minSpeed = fire ? 0x0600 : 0x0400;  // Fire Boost: faster and longer
       if (left) gSonic.facingLeft = TRUE;
       else if (right) gSonic.facingLeft = FALSE;
       if (gSonic.facingLeft) {
         (z->s).d.x -= boost;
-        if ((z->s).d.x > -0x0400) (z->s).d.x = -0x0400;
+        if ((z->s).d.x > -minSpeed) (z->s).d.x = -minSpeed;
       } else {
         (z->s).d.x += boost;
-        if ((z->s).d.x < 0x0400) (z->s).d.x = 0x0400;
+        if ((z->s).d.x < minSpeed) (z->s).d.x = minSpeed;
       }
       (z->s).d.y = 0;
       gSonic.state = SM_AIRDASH;
-      gSonic.actionTimer = SONIC_AIRDASH_TIME;
-      gSonic.airActionUsed = TRUE;
+      gSonic.actionTimer = fire ? (SONIC_AIRDASH_TIME * 3 / 2) : SONIC_AIRDASH_TIME;
+      Sonic_ConsumeAirAction(z);
       Sonic_PlaySfx(SONIC_SFX_TAIL_SWIPE);
     }
   }
@@ -1081,7 +1130,7 @@ apply_air_motion:
     if ((z->s).d.y < 0) {
       (z->s).d.y = 0;
     } else {
-      gSonic.groundSpeed = (z->s).d.x;
+      gSonic.groundSpeed = (gSonic.state == SM_STOMP) ? 0 : (z->s).d.x;
       (z->s).d.y = 0;
       gSonic.ladderDrop = FALSE;
       gSonic.airActionUsed = FALSE;
@@ -1150,6 +1199,7 @@ static void syncSonicAnimation(struct Zero* z) {
     case SM_ROLL:
     case SM_JUMP:
     case SM_HOMING:
+    case SM_STOMP:
     case SM_INSTASHIELD: Sonic_SetAnim(z, SONIC_ANIM_SPIN); break;
     case SM_FALL:        Sonic_SetAnim(z, SONIC_ANIM_FALL); break;
     case SM_SOMERSAULT:  Sonic_SetAnim(z, SONIC_ANIM_SOMERSAULT); break;
@@ -1188,6 +1238,7 @@ void Sonic_Update(struct Zero* z) {
   // Update scattered/dropped Rings and stage Ring Boxes!
   Sonic_UpdateScatteredRings(z);
   Sonic_UpdateRingBoxes(z);
+  Sonic_UpdateChips(z);
 
   if ((mode != ZERO_GROUND) && (mode != ZERO_AIR) && (mode != ZERO_WALL)) {
     // Vanilla mode handlers (teleport, doors, talk, ladder, bind, cyber door) wait on
@@ -1311,7 +1362,10 @@ void Sonic_OnCollision(struct Zero* z, struct Body* body) {
 
   // Case 2: Contact/projectile damage on Sonic's DRP from an enemy or hazard
   if ((body->hitboxFlags & (BODY_STATUS_WHITE | BODY_STATUS_DEAD)) != 0) {
-    if ((gSonic.hitBounceTimer == 0) && (gSonic.homingGrace == 0) && (gSonic.state != SM_INSTASHIELD) && (gSonic.state != SM_HOMING)) {
+    bool8 shielded = (Sonic_HasFoot(z, FOOT_CHIP_SHADOW) && Sonic_IsAttacking()) ||
+                     ((gSonic.state == SM_AIRDASH) && Sonic_HasBody(z, BODY_CHIP_FLAME)) ||
+                     (gSonic.state == SM_STOMP);
+    if (!shielded && (gSonic.hitBounceTimer == 0) && (gSonic.homingGrace == 0) && (gSonic.state != SM_INSTASHIELD) && (gSonic.state != SM_HOMING)) {
       Sonic_TriggerHurt(z, hitFromRight);
     }
   }
