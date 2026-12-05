@@ -371,6 +371,24 @@ static bool8 objectAt(s32 x, s32 y) {
   return FALSE;
 }
 
+// Antlion sand (Twilight Desert pits, scrap heaps): a terrain tile or object
+// flagged MTATTR_ANTTRAP that the player sinks into instead of standing on
+static metatile_attr_t sandAt(s32 x, s32 y) {
+  s32 i;
+  metatile_attr_t a = GetGroundMetatileAttr(x, y);
+  if (a & MTATTR_ANTTRAP) {
+    return a;
+  }
+  for (i = 0; i < gOverworld.terrain.objectLen; i++) {
+    const struct Hazard* o = &gOverworld.terrain.objects[i];
+    if ((o->attr & MTATTR_ANTTRAP) && ((u32)(x - o->center.x + o->hw) < ((u32)o->hw << 1)) &&
+        ((u32)(y - o->center.y + o->hh) < ((u32)o->hh << 1))) {
+      return o->attr;
+    }
+  }
+  return 0;
+}
+
 // A ladder is a ladder tile in the terrain map with no object over it
 static bool8 isLadderAt(s32 x, s32 y) {
   // y is usually Sonic's feet, which pushout leaves just above an object's top
@@ -405,6 +423,17 @@ static metatile_attr_t landOnLadder(struct Zero* z, s32 prevY) {
 static metatile_attr_t floorPushout(struct Zero* z, const struct Rect* range) {
   s32 y = (z->s).coord.y;
   metatile_attr_t a = PushoutByFloor1(z, range, TRUE);
+  metatile_attr_t sand = sandAt((z->s).coord.x, (z->s).coord.y);
+  if (sand & MTATTR_ANTTRAP) {
+    // Antlion sand: vanilla pushout lets the player sink in, and the trap then
+    // drags Sonic under. Sonic stands on the sand's surface like solid ground.
+    s32 top = (z->s).coord.y & ~0xFFF;
+    while (sandAt((z->s).coord.x, top - 1) & MTATTR_ANTTRAP) {
+      top -= 0x1000;
+    }
+    (z->s).coord.y = top - 1;
+    return (sand & ~MTATTR_ANTTRAP) | SHAPE_BLOCK;
+  }
   // pushout leaves the feet 1 subpixel above the tile it hit: probe that tile
   if (isLadderAttr(a) && isLadderAt((z->s).coord.x, (z->s).coord.y + 1)) {
     (z->s).coord.y = y;
