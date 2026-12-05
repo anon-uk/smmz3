@@ -3,6 +3,10 @@
 #include "gba/m4a.h"
 #include "global.h"
 #include "sound_wave.h"
+#include "sonic.h"
+#include "sonic_patch.h"
+#include "gba/m4a_internal.h"
+#include "constants/song.h"
 
 #define MUSIC_PLAYER_LENGTH 15
 
@@ -110,23 +114,34 @@ bool32 _isSoundPlaying(SoundID n) {
   return FALSE;
 }
 
-NON_MATCH s16 PlaySound(SoundID id) {
-#if MODERN
+// Zero's voice clips become Sonic sounds (or silence); everything else plays as before
+SONIC_TRAMPOLINE_GLOBAL(PlaySound, SonicPatch_PlaySound, 76);
+SONIC_PATCH s16 SonicPatch_PlaySound(SoundID id) {
+  switch (id) {
+    case SE_MISSION_VOICE:  // "Mission!"
+      Sonic_PlaySfx(SONIC_SFX_GOAL);
+      return id;
+    case SE_ZERO_STUN:
+    case SE_ZERO_DEATH:
+      Sonic_PlaySfx(SONIC_SFX_HURT);
+      return id;
+    case SE_CHARGE_SAVER_VOICE:
+    case SE_CHARGE_SHIELD_VOICE:
+      return id;
+  }
+
+  // Vanilla PlaySound (0x080045a0)
   if (gSongTable[id].ms == gSongTable[SE_ZAKO_STUN].ms) {
     if ((SoundID2 == MUS_DUMMY) || (SoundID2 == SE_ZAKO_STUN)) {
       SoundID2 = id;
     }
     return id;
   }
-
   if (id == MUS_DUMMY) {
     return MUS_DUMMY;
   }
   m4aSongNumStart(id);
   return id;
-#else
-  INCCODE("asm/wip/PlaySound.inc");
-#endif
 }
 
 void StopSound(s16 n) {

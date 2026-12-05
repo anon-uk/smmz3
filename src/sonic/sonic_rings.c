@@ -115,7 +115,7 @@ void Sonic_AddRings(struct Zero* z, u16 amount) {
     if ((gScore.total != NULL) && (gScore.total->extraLife < 99)) {
       gScore.total->extraLife++;
     }
-    PlaySound(SE_SUBTANK_FILLED);
+    Sonic_PlaySfx(SONIC_SFX_ITEM_BOX);
   }
   (void)z;
 }

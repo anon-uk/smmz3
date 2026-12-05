@@ -156,7 +156,7 @@ static void updateBossDrops(struct Zero* z) {
       gScore.total->extraLife++;
     }
     Sonic_AddScore(5000);
-    PlaySound(SE_NOTIFICATION);
+    Sonic_PlaySfx(SONIC_SFX_ITEM_BOX);
   }
 }
 
@@ -248,6 +248,6 @@ bool8 Sonic_OrbitShieldBlock(struct Zero* z) {
   gSonic.invulnTimer = SONIC_INVULN_FRAMES / 2;
   (z->body).hp = GetMaxHP(z);
   (z->body).invincibleTime = SONIC_INVULN_FRAMES / 2;
-  PlaySound(SE_REFLECT_LASER);
+  Sonic_PlaySfx(SONIC_SFX_SHIELD);
   return TRUE;
 }

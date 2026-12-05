@@ -30,6 +30,9 @@ SFX_LIST = [
     ("TAILS_FLY",    120, 5, 20, 120),
     ("TAIL_SWIPE",   121, 5, 20, 110),
     ("SPINDASH_REV", 122, 5, 20, 120),
+    ("GOAL",         135, 4, 20, 120),
+    ("ITEM_BOX",     138, 0, 20, 127),
+    ("SHIELD",       168, 0, 20, 100),
 ]
 
 def parse_direct_sound_map():
