@@ -8,6 +8,7 @@
 #include "physics.h"
 #include "player/zero.h"
 #include "score.h"
+#include "sonic.h"
 #include "sound.h"
 #include "vfx.h"
 #include "weapon.h"
@@ -27,8 +28,8 @@ static void Zero_Init(struct Zero* z);
 static void Zero_Update(struct Zero* z);
 
 // 0x08028fd8
-NON_MATCH static void Zero_Init(struct Zero* z) {
-#if MODERN
+static void Zero_Init(struct Zero* z) {
+#if 1
   s32 i;
   struct Zero_b4* b4;
 
@@ -63,7 +64,6 @@ NON_MATCH static void Zero_Init(struct Zero* z) {
   // Unreached?
   if ((b4->status).weapons[0] == (b4->status).weapons[1]) {
     u8 i;
-    u16 unlocked;
     (b4->status).satelites[0] = ELF_NONE;
     (b4->status).satelites[1] = ELF_NONE;
 
@@ -114,6 +114,7 @@ NON_MATCH static void Zero_Init(struct Zero* z) {
   CreateSateliteElf(z, SATELITE_2, 1);
   LoadZeroPalette(&z->s, GetZeroColor(z));
   RequestElementEffectGraphic((b4->status).element);
+  Sonic_Init(z);
   Zero_Update(z);
 #else
   INCCODE("asm/wip/Zero_Init.inc");
@@ -121,10 +122,11 @@ NON_MATCH static void Zero_Init(struct Zero* z) {
 }
 
 // 0x080292c0
-NON_MATCH static void Zero_Update(struct Zero* z) {
-#if MODERN
+static void Zero_Update(struct Zero* z) {
+#if 1
   s32 x = (z->s).coord.x;
   s32 y = (z->s).coord.y;
+  bool8 sonicOwned;
 
   if (!((z->s).flags & DISPLAY)) resetSateliteElfPosition(z);
 
@@ -153,9 +155,7 @@ NON_MATCH static void Zero_Update(struct Zero* z) {
         break;
       }
       case 2: {
-        z->isRightDir = ((z->s).flags & X_FLIP) != 0;
-        (z->body).hp = 0;
-        (z->s).mode[1] = ZERO_DAMAGED, (z->s).mode[2] = 0;
+        Sonic_TriggerHurt(z, ((z->s).flags & X_FLIP) != 0);
         break;
       }
     }
@@ -163,9 +163,7 @@ NON_MATCH static void Zero_Update(struct Zero* z) {
     if ((z->body).hp != 0) {
       switch (RecoilFromHazards(z, &gZeroRanges[z->posture])) {
         case 1: {
-          z->isRightDir = ((z->s).flags & X_FLIP) != 0;
-          (z->body).hp = 0;
-          (z->s).mode[1] = ZERO_DAMAGED, (z->s).mode[2] = 0;
+          Sonic_TriggerHurt(z, ((z->s).flags & X_FLIP) != 0);
           break;
         }
         case 2: {
@@ -198,30 +196,21 @@ NON_MATCH static void Zero_Update(struct Zero* z) {
   if (((z->s).mode[1] != ZERO_DAMAGED) || ((z->s).mode[2] != 0)) {
     z->isGround = FALSE;
   }
-  z->animDisabled = FALSE;
+  z->animDisabled = TRUE;
 
-  // 落下死
+  // Pitfall death
   if ((z->body).hp != 0) {
     u8 action = (z->s).mode[1];
     if ((action != ZERO_DOOR_2D) && (action != ZERO_DOOR_3D) && (action != ZERO_TELEPORT)) {
       s32 y1 = (z->s).coord.y;
       s32 y2 = y1 - gZeroRanges[z->posture].h - PIXEL(8);
       if (((z->border).bottom < y2) || (IsVoidSpace((z->s).coord.x, y1) && IsVoidSpace((z->s).coord.x, y2))) {
-        metatile_attr_t attr = GetGroundMetatileAttr((z->s).coord.x, (z->s).coord.y - PIXEL(30));
-        // Bird elf doesn't work for antlion
-        if ((!(attr & MTATTR_ANTTRAP)) && ((SATELITE_1 == ELF_BIRAID) || (SATELITE_1 == ELF_BIRLEAF) || (SATELITE_2 == ELF_BIRAID) || (SATELITE_2 == ELF_BIRLEAF))) {
-          (z->s).mode[1] = ZERO_FLOAT, (z->s).mode[2] = 0;
-        } else {
-          z->isRightDir = ((z->s).flags & X_FLIP) != 0;
-          (z->body).hp = 0;
-          (z->s).mode[1] = ZERO_DAMAGED, (z->s).mode[2] = 0;
-        }
+        Sonic_TriggerDeath(z);
       }
     }
   }
 
   if (z->unk_136 != 0) {
-    // z->unk_136 の bit7が立っていたら、bit7のみクリア(bit0..6はそのまま), そうでないなら z->unk_136 を 0にする
     u8 val = z->unk_136 & (1 << 7);
     if (z->unk_136 & (1 << 7)) {
       val = z->unk_136 ^ (1 << 7);
@@ -229,86 +218,34 @@ NON_MATCH static void Zero_Update(struct Zero* z) {
     z->unk_136 = val;
   }
 
-  (sHandlePlayerInputs[(z->s).mode[1]])(z);
+  sonicOwned = (((z->s).mode[1] == ZERO_GROUND) || ((z->s).mode[1] == ZERO_AIR) || ((z->s).mode[1] == ZERO_WALL));
 
-  if ((z->unk_b4).softPlatform) {
-    if ((z->unk_b4).softPlatformY < (z->s).coord.y) {
-      metatile_attr_t attr = GetGroundMetatileAttr((z->s).coord.x, (z->s).coord.y);
-      if (((attr & 0x8000) == 0) || ((attr & 0x0F) == 0) || ((attr & 0x0F) == 0x0F)) {
-        (z->unk_b4).softPlatform = FALSE;
-      }
-    }
-    if ((z->s).coord.y < (u32)((z->unk_b4).softPlatformY - PIXEL(32))) {
-      (z->unk_b4).softPlatform = FALSE;
-    }
-  }
-
-  if ((z->s).mode[1] != ZERO_BINDED) {
-    z->unk_143_lo = 0;
-    z->unk_143_hi = 0;
-  }
-  if (((z->s).mode[1] != ZERO_DAMAGED) && ((z->body).hp == 0)) {
-    (z->s).mode[1] = ZERO_DAMAGED, (z->s).mode[2] = 0;
-  }
-
-  (sZeroUpdates[(z->s).mode[1]])(z);
-  z->unk_12e = 0xFF;
-
-  {
-    bool8 tmp = FALSE;
-    if ((z->restriction).shield) {
-      if (((z->s).mode[1] != (z->unk_b4).prevMode) || (((z->s).mode[1] == ZERO_GROUND) && ((z->s).mode[2] != (z->unk_b4).prevPhase))) {
-        if (z->chargeSaber != 0) {
-          tmp = TRUE;
-        } else {
-          (z->unk_b4).attackState8[0] = 0;  // Cancel Attack (e.g. Air saber at landing)
-        }
-      }
-    }
-    (z->restriction).move = FALSE;
-    (z->restriction).dash = FALSE;
-    (z->restriction).shield = FALSE;
-    (z->restriction).b3 = FALSE;
-    z->chargeSaber = 0;
-    (z->restriction).b6 = tmp;
-    z->rodID = 0xFF;
-    z->unk_127 = 0xFF;
-    if (z->rodToggle != 0) z->rodToggle--;
-  }
-
-  if ((((z->posture == POSTURE_DASH) && (!((z->input).raw & INPUT_DISABLED))) && (((FOOT == FOOT_CHIP_SHADOW) || (FOOT == FOOT_CHIP_ULTIMA)))) && (z->prevPosture == POSTURE_SHADOW)) {
-    z->posture = POSTURE_SHADOW;
-  }
-
-  // Attack
-  if ((z->s).mode[1] < 4) {
-    (sZeroAttacks[(z->s).mode[1]])(z);
-    if (z->elfMotion != 0) {
-      z->elfMotion--;
-      if (z->elfMotion == 0) {
-        CreateSateliteElf(z, SATELITE_1, 0);
-        CreateSateliteElf(z, SATELITE_2, 1);
-      }
-    }
+  if (sonicOwned) {
+    Sonic_Update(z);
   } else {
-    (z->unk_b4).attackState8[0] = 0;
-  }
-  (z->restriction).mainCharge = (z->restriction).subCharge = FALSE;
-
-  if (z->prevPosture != z->posture) {
-    SetDDP(&z->body, &gZeroCollisions[z->posture]);
-    if (z->posture == POSTURE_SHADOW) {
-      LoadShadowDashPalette(z, GetZeroColor(z));
-    } else {
-      LoadZeroPalette(&z->s, GetZeroColor(z));
+    (sHandlePlayerInputs[(z->s).mode[1]])(z);
+    if (((z->s).mode[1] != ZERO_DAMAGED) && ((z->body).hp == 0)) {
+      (z->s).mode[1] = ZERO_DAMAGED, (z->s).mode[2] = 0;
     }
+    (sZeroUpdates[(z->s).mode[1]])(z);
+    Sonic_Update(z);
   }
+
+  z->unk_12e = 0xFF;
+  (z->restriction).move = FALSE;
+  (z->restriction).dash = FALSE;
+  (z->restriction).shield = FALSE;
+  (z->restriction).b3 = FALSE;
+  z->chargeSaber = 0;
+  (z->restriction).b6 = FALSE;
+  z->rodID = 0xFF;
+  z->unk_127 = 0xFF;
+  if (z->rodToggle != 0) z->rodToggle--;
+  (z->restriction).mainCharge = (z->restriction).subCharge = FALSE;
 
   if (((z->s).mode[1] != ZERO_DOOR_2D) && ((z->s).mode[1] != ZERO_DOOR_3D) && ((z->s).mode[1] != ZERO_TELEPORT)) {
     if (PushoutByBorder(z, &gZeroRanges[z->posture], TRUE)) {
-      z->isRightDir = ((z->s).flags & X_FLIP) != 0;
-      (z->body).hp = 0;
-      (z->s).mode[1] = ZERO_DAMAGED, (z->s).mode[2] = 0;
+      Sonic_TriggerDeath(z);
       (z->s).coord.x = x, (z->s).coord.y = y;
     }
   }
@@ -325,24 +262,19 @@ NON_MATCH static void Zero_Update(struct Zero* z) {
   z->canSplashJump = FALSE;
   if ((((z->input).raw & INPUT_DISABLED) == 0) && ((z->body).hp != 0)) {
     s32 dx = abs(x - (z->s).coord.x);
-    if (dx > PIXEL(16)) {
-      z->isRightDir = ((z->s).flags & X_FLIP) != 0;
-      (z->body).hp = 0;
-      (z->s).mode[1] = ZERO_DAMAGED, (z->s).mode[2] = 0;
+    if (dx > PIXEL(24)) {
+      Sonic_TriggerDeath(z);
       (z->s).coord.x = x, (z->s).coord.y = y;
     }
   }
   if (z->pushedOut && ((z->body).hp != 0)) {
     s32 dy = abs(y - (z->s).coord.y);
-    if (dy > PIXEL(16)) {
-      z->isRightDir = ((z->s).flags & X_FLIP) != 0;
-      (z->body).hp = 0;
-      (z->s).mode[1] = ZERO_DAMAGED, (z->s).mode[2] = 0;
+    if (dy > PIXEL(24)) {
+      Sonic_TriggerDeath(z);
       (z->s).coord.x = x, (z->s).coord.y = y;
     }
   }
 
-  if (!z->animDisabled) UpdateSpriteAnimation(z);
   setStageElfFlags(z);
   z->unk_149 = 0;
   (z->unk_b4).deltaX = (z->s).coord.x - x;
@@ -365,33 +297,10 @@ static void Zero_Disappear(struct Zero* z) {
 }
 
 // 0x08029a10
-// Zero take damages
+// Sonic collision handler (combat hits + Ring scatter damage)
 static void onCollision(struct Body* body, Coords32* r1 UNUSED, Coords32* r2 UNUSED) {
   struct Zero* z = (struct Zero*)body->parent;
-  struct Entity* q = (struct Entity*)body->enemy->parent;
-  if (body->hitboxFlags & BODY_STATUS_WHITE) {
-    AddMissionDamage(CalcDamage(body->enemy, body));
-    z->unk_149 = 1;
-  }
-
-  if ((body->hitboxFlags & BODY_STATUS_DEAD) == 0) {
-    if ((z->s).mode[1] == ZERO_BINDED) {
-      return;
-    }
-    if (body->hitboxFlags & BODY_STATUS_BINDED) {
-      z->isRightDir = (q->coord).x > (z->s).coord.x;
-      (z->s).mode[1] = ZERO_BINDED, (z->s).mode[2] = 0;
-      return;
-    }
-  }
-
-  if (body->hitboxFlags & BODY_STATUS_WHITE) {
-    const u8 mode = (z->s).mode[1];
-    if ((mode != ZERO_DOOR_2D) && (mode != ZERO_CYBER)) {
-      z->isRightDir = (q->coord).x > (z->s).coord.x;
-      (z->s).mode[1] = ZERO_DAMAGED, (z->s).mode[2] = 0;
-    }
-  }
+  Sonic_OnCollision(z, body);
 }
 
 // ------------------------------------------------------------------------------------------------------------------------------------

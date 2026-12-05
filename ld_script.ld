@@ -3,7 +3,7 @@ OUTPUT_ARCH(arm)
 MEMORY {
     ewram   : ORIGIN = 0x02000000, LENGTH = 4M - 4k
     iwram   : ORIGIN = 0x03000000, LENGTH = 32k
-		rom     : ORIGIN = (0x08000000), LENGTH = 8M
+		rom     : ORIGIN = (0x08000000), LENGTH = 16M
 }
 
 gMaxLines = 0;
@@ -15,6 +15,7 @@ SECTIONS {
 	ALIGN(4)
     {
       INCLUDE "linker/ewram.txt"
+      src/sonic/*.o (.bss COMMON ewram_data);
     } >ewram = 0x00
 
 	. = 0x3000000;
@@ -57,10 +58,17 @@ SECTIONS {
 		*libc.a:*memset*.o(.text);
 	} >rom = 0x00
 
-	.rodata :
+	.rodata 0x080FEA74 :
 	ALIGN(4)
 	{
 			INCLUDE "linker/rodata.txt"
+	} >rom = 0x00
+
+	.sonic_rom :
+	ALIGN(4)
+	{
+			src/sonic/*.o (.text);
+			src/sonic/*.o (.rodata .rodata.*);
 	} >rom = 0x00
 
     /* Discard everything not specifically mentioned above. */

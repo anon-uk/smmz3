@@ -1250,9 +1250,7 @@ static bool32 Cmd_eventflag(struct VM* vm) {
     case 0: {  // cutscene_start, イベント区間の開始を示す
       vm->eventID = c->val2;
       if (!FLAG(gCurStory.s.gameflags, DEMO_PLAY)) {
-        if (FLAG(gSystemSavedata.flags, vm->eventID)) {  // すでに見たことのあるイベントならスキップ可能にする
-          gStageRun.missionStatus |= SKIPPABLE_CUTSCENE;
-        }
+        gStageRun.missionStatus |= SKIPPABLE_CUTSCENE;
       }
       break;
     }

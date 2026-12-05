@@ -3,6 +3,7 @@
 #include "gfx.h"
 #include "global.h"
 #include "gpu_regs.h"
+#include "sonic.h"
 #include "story.h"
 
 static void drawZeroHPWeaponIcon(void* p);
@@ -33,6 +34,7 @@ void DrawStatus(void) {
       LoadPalette(&gPalette_Unk17, 0);
       LoadGraphic(&gGraphic_HUD, (void*)CHAR_BASE(0));
       LoadPalette(&gPalette_HUD, 0);
+      Sonic_LoadHudGraphics();
     } else {
       LoadGraphic(&gGraphic_LogoDemo, (void*)CHAR_BASE(0));
       LoadPalette(&gPalette_LogoDemo, 0);
@@ -41,7 +43,7 @@ void DrawStatus(void) {
   }
 
   if (!FLAG(gCurStory.s.gameflags, DEMO_PLAY)) {
-    drawZeroHPWeaponIcon(&gHUD.bg0);
+    Sonic_DrawHud(gHUD.bg0, gHUD.z);
     FUN_080ea3c8(&gHUD.bg0);
   } else {
     gVideoRegBuffer.dispcnt |= DISPCNT_BG0_ON;

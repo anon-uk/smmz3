@@ -74,7 +74,7 @@ BUILD_DIR := build/$(RONNAME)
 ROM = $(RONNAME).gba
 ELF = $(RONNAME).elf
 
-all: $(ROM) compare
+all: $(ROM)
 
 # Tools
 TOOL = $(DEVKITARM)/bin

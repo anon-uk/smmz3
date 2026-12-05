@@ -2,6 +2,7 @@
 #include "gfx.h"
 #include "overworld.h"
 #include "physics.h"
+#include "sonic.h"
 #include "sound.h"
 #include "zero.h"
 
@@ -98,8 +99,8 @@ void LoadZeroPalette(struct Entity* _, u32 c) {
     return;
   }
 
-  CpuFastCopy(sZeroPalettes[c], &gPaletteManager.buf[256 + 0], 32);
-  CpuFastCopy(sZeroShadowPalettes[c], &gPaletteManager.buf[256 + 192], 32);
+  CpuFastCopy(gSonicSpritePalette, &gPaletteManager.buf[256 + 0], 32);
+  CpuFastCopy(gSonicSpritePalette, &gPaletteManager.buf[256 + 192], 32);
   return;
 }
 
@@ -212,9 +213,9 @@ u8 getMaxHP1x(struct Zero* z) {
  */
 bool8 AddECrystal(struct Zero* z, u16 amount) {
   struct ZeroAsset* a = (struct ZeroAsset*)&((z->unk_b4).status);
+  Sonic_AddRings(z, (amount >= 10) ? 5 : 1);
   if (a->EC < 10000) {
     a->EC += amount;
-    PlaySound(SE_GAIN_ECRYSTAL);
     if (a->EC < 10000) {
       return TRUE;
     }
@@ -233,6 +234,7 @@ bool8 incrementSubtankHP(struct Zero* z) {
   u8 hp;
 
   u32 i;
+  Sonic_AddRings(z, 1);
   for (i = 0; i < 4; i++) {
     tanks = (z->unk_b4.status).subtankHP;
     tank = &tanks[i];
