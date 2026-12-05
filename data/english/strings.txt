@@ -198,33 +198,33 @@
 197	Insufficient E-Crystals.
 198	Can't upgrade when equipped.
 199	Elf converted to Sub Tank！
-200	I double\nyour\nvitality.
-201	I increase\nvitality\nslightly.
-202	I can raise\nvitality\na tiny bit.
-203	Use my power\nto boost\nvitality！
-204	Let me boost\nyour\nvitality！
-205	I become\na Sub Tank\nto help you.
-206	If you need\na Sub Tank{e8}\nI can help！
-207	Use my power\nto increase\nlives by 3！
-208	If you want\n3 more lives\ncall on me！
-209	My energy\ncan heal\n8 vitality.
-210	I heal 8\nvitality\nfor you.
-211	Let me heal\n8 vitality\nfor you.
-212	Wounded？\nI can heal\n8 vitality.
-213	If you get\nhurt{e8} I heal\n8 vitality.
-214	Use me when\nyou need\n8 vitality！
-215	My powers\ncan heal\n8 vitality.
-216	Just for\nyou{e8} I heal\n8 vitality.
-217	I can heal\nall of your\nvitality！
-218	I can heal\nvitality\ncompletely！
-219	Let me heal\nall of your\nvitality.
-220	Let me help！\nI heal all\nvitality！
-221	It's my job\nto heal you\ncompletely！
-222	My powers\ncan heal you\ncompletely.
+200	I double\nSonic's\nstarting\nrings！
+201	Sonic starts\nwith more\nrings！
+202	Sonic starts\nwith more\nrings！
+203	Sonic starts\nwith more\nrings！
+204	Sonic starts\nwith more\nrings！
+205	I become\na Sub Tank\nof rings！
+206	I become\na Sub Tank\nof rings！
+207	Use my power\nfor 3 more\nlives！
+208	Use my power\nfor 3 more\nlives！
+209	I give\nSonic 8\nrings！
+210	I give\nSonic 8\nrings！
+211	I give\nSonic 8\nrings！
+212	I give\nSonic 8\nrings！
+213	I give\nSonic 8\nrings！
+214	I give\nSonic 8\nrings！
+215	I give\nSonic 8\nrings！
+216	I give\nSonic 8\nrings！
+217	I give\nSonic a\npile of\nrings！
+218	I give\nSonic a\npile of\nrings！
+219	I give\nSonic a\npile of\nrings！
+220	I give\nSonic a\npile of\nrings！
+221	I give\nSonic a\npile of\nrings！
+222	I give\nSonic a\npile of\nrings！
 223	Damage down.\nBullets into\n1 vitality.
 224	Damage down.\nBullets into\n1 vitality.
-225	I drop Life\nEnergy (S)\naround you！
-226	I scatter\nLife Energy\n(S)！
+225	I drop\nrings\naround you！
+226	I drop\nrings\naround you！
 227	I'll make\ndeadly traps\nnon-lethal.
 228	I can make\nyou run\nfaster！
 229	I can boost\nyour speed\nup ladders！
@@ -240,17 +240,17 @@
 239	My shots\nhit the\nground！
 240	I double\nthe items\nyou get！
 241	Enemies will\ndrop more\nitems！
-242	Press Up\nduring \nTRIPLE ATK.
-243	Press Down\nduring\nTRIPLE ATK.
-244	Four shots\nfor your\nBuster Shot！
-245	Dash + Up/\nDown or jump\n+ Up: spin.
+242	Zero only.\nNo effect\non Sonic.
+243	Zero only.\nNo effect\non Sonic.
+244	Zero only.\nNo effect\non Sonic.
+245	Zero only.\nNo effect\non Sonic.
 246	Slash at\nbullets to\nstop them.
 247	Block shots\nand you'll\nget EC (S).
-248	+1 to your\nBuster Shot.
-249	+1 to your\nZ Saber.
-250	+1 to your\nRod.
-251	+1 to your\nShield.
-252	Speed up\nyour weapon\ncharge.
+248	Zero only.\nNo effect\non Sonic.
+249	Zero only.\nNo effect\non Sonic.
+250	Zero only.\nNo effect\non Sonic.
+251	Zero only.\nNo effect\non Sonic.
+252	Zero only.\nNo effect\non Sonic.
 253	Certain foes\nbecome\nMettaurs.
 254	I can turn\nfoes into\nMettaurs.
 255	I'll turn\nfoes into\nMettaurs.
@@ -272,26 +272,26 @@
 271	I'll boost\nyou to\nlevel A.
 272	My energies\nwill boost\nyou to Lv.A.
 273	Lv.A？ Sure{e8}\nbut it will\nonly last\nthe mission！
-274	Use my power\nto increase\nlives by 5！
-275	If you want\n5 more lives\ncall on me！
-276	My energy\ncan heal\n16 vitality.
-277	I heal 16\nvitality\nfor you.
-278	Let me heal\n16 vitality\nfor you.
-279	Wounded？\nI can heal\n16 vitality.
-280	If you get\nhurt{e8} I heal\n16 vitality.
-281	Use me when\nyou need\n16 vitality！
-282	My powers\ncan heal\n16 vitality.
-283	Just for\nyou{e8} I heal\n16 vitality.
-284	I can heal\nall of your\nvitality\nand 1 tank！
-285	I can heal\nall vitality\nand 1 tank！
-286	Let me heal\nall of your\nvitality\nand 1 tank.
-287	Let me help！\nI heal all\nvitality\nand 1 tank！
-288	It's my job\nto heal you\nand 1 tank\ncompletely！
-289	My powers\ncan heal you\nand 1 tank\ncompletely.
+274	Use my power\nfor 5 more\nlives！
+275	Use my power\nfor 5 more\nlives！
+276	I give\nSonic 16\nrings！
+277	I give\nSonic 16\nrings！
+278	I give\nSonic 16\nrings！
+279	I give\nSonic 16\nrings！
+280	I give\nSonic 16\nrings！
+281	I give\nSonic 16\nrings！
+282	I give\nSonic 16\nrings！
+283	I give\nSonic 16\nrings！
+284	I give\nSonic a pile\nof rings\nand a tank！
+285	I give\nSonic a pile\nof rings\nand a tank！
+286	I give\nSonic a pile\nof rings\nand a tank！
+287	I give\nSonic a pile\nof rings\nand a tank！
+288	I give\nSonic a pile\nof rings\nand a tank！
+289	I give\nSonic a pile\nof rings\nand a tank！
 290	Damage down.\nBullets into\n2 vitality.
 291	Damage down.\nBullets into\n2 vitality.
-292	I drop Life\nEnergy (S)\nfaster！
-293	I scatter\nLife Energy\n(S) faster！
+292	I drop\nrings\nfaster！
+293	I drop\nrings\nfaster！
 294	I'll shoot\nyour enemies\nto help you！
 295	My bullets\nwill pick\noff enemies！
 296	Block shots\nand you'll\nget EC (L)\nsometimes.
@@ -327,7 +327,7 @@
 326	Extra air action per jump.
 327	Invincible while attacking.
 328	Boosts running speed.
-329	Spikes do not kill.
+329	No death on spikes at 0 rings.
 330	Works like Splash Jump.
 331	All Foot Chip traits on.
 332	{f2}Job Complete{f1}

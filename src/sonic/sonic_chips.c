@@ -196,15 +196,17 @@ void Sonic_UpdateChips(struct Zero* z) {
 // (with no rings Sonic is only knocked back) and TRUE is returned; otherwise
 // FALSE and the caller kills as usual.
 bool8 Sonic_SpikeHit(struct Zero* z) {
-  if (!Sonic_HasFoot(z, FOOT_CHIP_SPIKE)) {
-    return FALSE;
-  }
   if ((gSonic.state == SM_DEAD) || (gSonic.state == SM_HURT) || (gSonic.invulnTimer > 0)) {
     return TRUE;
   }
+  // Spikes and lava are a normal hit while Sonic holds rings
   if (gSonic.rings > 0) {
     Sonic_TriggerHurt(z, !gSonic.facingLeft);
     return TRUE;
+  }
+  // With no rings they kill, unless the Spike chip is equipped
+  if (!Sonic_HasFoot(z, FOOT_CHIP_SPIKE)) {
+    return FALSE;
   }
   AddMissionDamage(SONIC_RANK_HIT_DAMAGE);
   gSonic.state = SM_HURT;
