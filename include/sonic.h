@@ -154,8 +154,10 @@ struct SonicState {
   u8 hudFlashFrame;
   u8 deadTimer;
   u8 initialized;
+  u8 ladderDrop;  // Down+Jump: falling through ladder platforms
   u16 rings;
   u16 nextExtraLifeRings;
+  s32 ladderDropY;
   u32 score;
   u32 stageTimerFrames;
   struct Entity* homingTarget;

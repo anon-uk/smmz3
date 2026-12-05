@@ -2,6 +2,7 @@
 
 #include "animation.h"
 #include "collision.h"
+#include "constants/metatile.h"
 #include "gfx.h"
 #include "global.h"
 #include "input.h"
@@ -285,9 +286,85 @@ void Sonic_ApplyAttackHitbox(struct Zero* z) {
 // ============================================================================
 // Rock-Solid Sub-Stepped Terrain Collision (Front + Back Wall Pushout!)
 // ============================================================================
+// ============================================================================
+// Ladders as one-way platforms
+// ----------------------------------------------------------------------------
+// Sonic can't climb, so every ladder metatile (MT_LADDER / MT_LADDER_FLOOR) acts
+// as a semi-solid platform: Sonic jumps up through it and lands on its top edge.
+// Ladders are 5-17 tiles tall and a jump reaches ~4.5, so each rung must hold
+// him. Down+Jump drops through; keep holding Down to fall past further rungs.
+// Vanilla pushout results on ladder tiles are discarded and handled here.
+// ============================================================================
+static bool8 isLadderAttr(metatile_attr_t a) {
+  u8 shape = a & 0x0F;
+  return ((a & MTATTR_SOFT_PLATFORM) != 0) && ((shape == SHAPE_14) || (shape == SHAPE_15));
+}
+
+static metatile_attr_t rawMetatileAttr(s32 x, s32 y) {
+  if ((x < 0) || (y < 0)) {
+    return 0;
+  }
+  return MAP_ATTR(&gOverworld.terrain, METACOORD(x), METACOORD(y));
+}
+
+// TRUE if Sonic's feet rest exactly on the top edge of a ladder tile
+static bool8 isOnLadderTop(struct Zero* z) {
+  s32 y = (z->s).coord.y;
+  if ((y & 0xFFF) != 0) {
+    return FALSE;
+  }
+  return isLadderAttr(rawMetatileAttr((z->s).coord.x, y));
+}
+
+// After falling from prevY to the current Y, snap onto a ladder rung that was crossed
+static metatile_attr_t landOnLadder(struct Zero* z, s32 prevY) {
+  s32 y = (z->s).coord.y;
+  s32 top = y & ~0xFFF;
+  metatile_attr_t a;
+  if (gSonic.ladderDrop || (prevY > top) || (y < top)) {
+    return 0;
+  }
+  a = rawMetatileAttr((z->s).coord.x, top);
+  if (!isLadderAttr(a)) {
+    return 0;
+  }
+  (z->s).coord.y = top;
+  return a;
+}
+
+static metatile_attr_t floorPushout(struct Zero* z, const struct Rect* range) {
+  s32 y = (z->s).coord.y;
+  metatile_attr_t a = PushoutByFloor1(z, range, TRUE);
+  if (isLadderAttr(a)) {
+    (z->s).coord.y = y;
+    return 0;
+  }
+  return a;
+}
+
+static metatile_attr_t ceilingPushout(struct Zero* z, const struct Rect* range) {
+  s32 y = (z->s).coord.y;
+  metatile_attr_t a = PushoutByCeiling(z, range, TRUE);
+  if (isLadderAttr(a)) {
+    (z->s).coord.y = y;
+    return 0;
+  }
+  return a;
+}
+
+static metatile_attr_t wallPushout(struct Zero* z, const struct Rect* range, bool8 back) {
+  s32 x = (z->s).coord.x;
+  metatile_attr_t a = PushoutWallX(z, range, back);
+  if (isLadderAttr(a)) {
+    (z->s).coord.x = x;
+    return 0;
+  }
+  return a;
+}
+
 static metatile_attr_t pushoutBothWalls(struct Zero* z, const struct Rect* range) {
-  metatile_attr_t a1 = PushoutWallX(z, range, FALSE);  // Front wall!
-  metatile_attr_t a2 = PushoutWallX(z, range, TRUE);   // Back wall!
+  metatile_attr_t a1 = wallPushout(z, range, FALSE);  // Front wall!
+  metatile_attr_t a2 = wallPushout(z, range, TRUE);   // Back wall!
   return (a1 != 0) ? a1 : a2;
 }
 
@@ -328,12 +405,15 @@ static metatile_attr_t sonicMoveY(struct Zero* z, s32 dy, const struct Rect* ran
     rem -= step;
 
     if (step < 0) {
-      hit = PushoutByCeiling(z, range, TRUE);
+      hit = ceilingPushout(z, range);
       if (hit != 0) {
         break;
       }
     } else {
-      hit = PushoutByFloor1(z, range, TRUE);
+      hit = floorPushout(z, range);
+      if (hit == 0) {
+        hit = landOnLadder(z, (z->s).coord.y - step);
+      }
       if (hit != 0) {
         break;
       }
@@ -419,6 +499,7 @@ void Sonic_Init(struct Zero* z) {
   gSonic.facingLeft = FALSE;
   gSonic.homingTarget = NULL;
   gSonic.deadTimer = 0;
+  gSonic.ladderDrop = FALSE;
 
   if (!gSonic.initialized) {
     gSonic.initialized = TRUE;
@@ -503,6 +584,21 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
   gSonic.enemyChain = 0;
   gSonic.airActionUsed = FALSE;
   gSonic.homingTarget = NULL;
+
+  // Down+Jump on a ladder: drop through it (takes priority over starting a Spin Dash)
+  if (down && jumpPressed && (gSonic.state != SM_SPINDASH) && isOnLadderTop(z)) {
+    gSonic.ladderDrop = TRUE;
+    gSonic.ladderDropY = (z->s).coord.y;
+    gSonic.state = SM_FALL;
+    gSonic.jumpHeld = FALSE;
+    gSonic.spindashRev = 0;
+    (z->s).coord.y += PIXEL(1);
+    (z->s).d.x = gSonic.groundSpeed;
+    (z->s).d.y = 0;
+    (z->s).mode[1] = ZERO_AIR;
+    (z->s).mode[2] = 0;
+    return;
+  }
 
   // 1. Spin Dash Charging State
   if (gSonic.state == SM_SPINDASH) {
@@ -732,9 +828,14 @@ apply_ground_motion:
 
   // Floor adhesion (step down slopes up to 6px, otherwise enter air)
   (z->s).coord.y += PIXEL(6);
-  floorAttr = PushoutByFloor1(z, range, TRUE);
+  floorAttr = floorPushout(z, range);
   if (floorAttr == 0) {
     (z->s).coord.y -= PIXEL(6);
+    if (isOnLadderTop(z)) {
+      floorAttr = rawMetatileAttr((z->s).coord.x, (z->s).coord.y);
+    }
+  }
+  if (floorAttr == 0) {
     (z->s).d.x = gSonic.groundSpeed;
     (z->s).d.y = 0;
     gSonic.state = (gSonic.state == SM_ROLL) ? SM_JUMP : SM_FALL;
@@ -910,6 +1011,11 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
     }
   }
 
+  // Ladder drop ends once Down is released and Sonic is past the rung he left
+  if (gSonic.ladderDrop && ((held & DPAD_DOWN) == 0) && ((z->s).coord.y >= gSonic.ladderDropY + PIXEL(16))) {
+    gSonic.ladderDrop = FALSE;
+  }
+
   // Gravity
   (z->s).d.y += grav;
   if ((z->s).d.y > SONIC_AIR_SPEED_MAX) {
@@ -937,6 +1043,7 @@ apply_air_motion:
     } else {
       gSonic.groundSpeed = (z->s).d.x;
       (z->s).d.y = 0;
+      gSonic.ladderDrop = FALSE;
       gSonic.airActionUsed = FALSE;
       gSonic.homingTarget = NULL;
       gSonic.enemyChain = 0;
