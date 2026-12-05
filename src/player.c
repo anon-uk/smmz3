@@ -99,13 +99,9 @@ void LoadZeroPalette(struct Entity* _, u32 c) {
     return;
   }
 
-  if (gSonic.character == CHAR_TAILS) {
-    CpuFastCopy(gTailsSpritePalette, &gPaletteManager.buf[256 + 0], 32);
-    CpuFastCopy(gTailsSpritePalette, &gPaletteManager.buf[256 + 192], 32);
-  } else {
-    CpuFastCopy(gSonicSpritePalette, &gPaletteManager.buf[256 + 0], 32);
-    CpuFastCopy(gSonicSpritePalette, &gPaletteManager.buf[256 + 192], 32);
-  }
+  CpuFastCopy(gSonicSpritePalette, &gPaletteManager.buf[256 + 0], 32);
+  CpuFastCopy(gSonicRingPalette, &gPaletteManager.buf[256 + 16], 32);
+  CpuFastCopy(gSonicSpritePalette, &gPaletteManager.buf[256 + 192], 32);
   return;
 }
 

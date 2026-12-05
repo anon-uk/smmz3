@@ -64,164 +64,58 @@ extern const AnimCmd* const gSonicAnimSeq_DEAD[];
 extern const AnimCmd* const gSonicAnimSeq_WALL[];
 extern const AnimCmd* const gSonicAnimSeq_DOOR[];
 
-// Tails sprite tables (src/sonic/sonic_sprites.s)
-extern const struct Graphic gSonicGraphicHeader_TAILS_IDLE[];
-extern const struct Graphic gSonicGraphicHeader_TAILS_WALK[];
-extern const struct Graphic gSonicGraphicHeader_TAILS_RUN[];
-extern const struct Graphic gSonicGraphicHeader_TAILS_SPIN[];
-extern const struct Graphic gSonicGraphicHeader_TAILS_SPINDASH[];
-extern const struct Graphic gSonicGraphicHeader_TAILS_BRAKE[];
-extern const struct Graphic gSonicGraphicHeader_TAILS_CROUCH[];
-extern const struct Graphic gSonicGraphicHeader_TAILS_FALL[];
-extern const struct Graphic gSonicGraphicHeader_TAILS_SWIPE[];
-extern const struct Graphic gSonicGraphicHeader_TAILS_SLIDE[];
-extern const struct Graphic gSonicGraphicHeader_TAILS_FLY[];
-extern const struct Graphic gSonicGraphicHeader_TAILS_HURT[];
-extern const struct Graphic gSonicGraphicHeader_TAILS_DEAD[];
-extern const struct Graphic gSonicGraphicHeader_TAILS_WALL[];
-extern const struct Graphic gSonicGraphicHeader_TAILS_DOOR[];
-
-extern const struct MetaspriteHeader gSonicMetaSprite_TAILS_IDLE[];
-extern const struct MetaspriteHeader gSonicMetaSprite_TAILS_WALK[];
-extern const struct MetaspriteHeader gSonicMetaSprite_TAILS_RUN[];
-extern const struct MetaspriteHeader gSonicMetaSprite_TAILS_SPIN[];
-extern const struct MetaspriteHeader gSonicMetaSprite_TAILS_SPINDASH[];
-extern const struct MetaspriteHeader gSonicMetaSprite_TAILS_BRAKE[];
-extern const struct MetaspriteHeader gSonicMetaSprite_TAILS_CROUCH[];
-extern const struct MetaspriteHeader gSonicMetaSprite_TAILS_FALL[];
-extern const struct MetaspriteHeader gSonicMetaSprite_TAILS_SWIPE[];
-extern const struct MetaspriteHeader gSonicMetaSprite_TAILS_SLIDE[];
-extern const struct MetaspriteHeader gSonicMetaSprite_TAILS_FLY[];
-extern const struct MetaspriteHeader gSonicMetaSprite_TAILS_HURT[];
-extern const struct MetaspriteHeader gSonicMetaSprite_TAILS_DEAD[];
-extern const struct MetaspriteHeader gSonicMetaSprite_TAILS_WALL[];
-extern const struct MetaspriteHeader gSonicMetaSprite_TAILS_DOOR[];
-
-extern const AnimCmd* const gSonicAnimSeq_TAILS_IDLE[];
-extern const AnimCmd* const gSonicAnimSeq_TAILS_WALK[];
-extern const AnimCmd* const gSonicAnimSeq_TAILS_RUN[];
-extern const AnimCmd* const gSonicAnimSeq_TAILS_SPIN[];
-extern const AnimCmd* const gSonicAnimSeq_TAILS_SPINDASH[];
-extern const AnimCmd* const gSonicAnimSeq_TAILS_BRAKE[];
-extern const AnimCmd* const gSonicAnimSeq_TAILS_CROUCH[];
-extern const AnimCmd* const gSonicAnimSeq_TAILS_FALL[];
-extern const AnimCmd* const gSonicAnimSeq_TAILS_SWIPE[];
-extern const AnimCmd* const gSonicAnimSeq_TAILS_SLIDE[];
-extern const AnimCmd* const gSonicAnimSeq_TAILS_FLY[];
-extern const AnimCmd* const gSonicAnimSeq_TAILS_HURT[];
-extern const AnimCmd* const gSonicAnimSeq_TAILS_DEAD[];
-extern const AnimCmd* const gSonicAnimSeq_TAILS_WALL[];
-extern const AnimCmd* const gSonicAnimSeq_TAILS_DOOR[];
-
-static const struct Graphic* const sCharGraphics[2][15] = {
-  [CHAR_SONIC] = {
-    gSonicGraphicHeader_IDLE,
-    gSonicGraphicHeader_WALK,
-    gSonicGraphicHeader_RUN,
-    gSonicGraphicHeader_SPIN,
-    gSonicGraphicHeader_SPINDASH,
-    gSonicGraphicHeader_BRAKE,
-    gSonicGraphicHeader_CROUCH,
-    gSonicGraphicHeader_FALL,
-    gSonicGraphicHeader_SOMERSAULT,
-    gSonicGraphicHeader_SLIDE,
-    gSonicGraphicHeader_AIRDASH,
-    gSonicGraphicHeader_HURT,
-    gSonicGraphicHeader_DEAD,
-    gSonicGraphicHeader_WALL,
-    gSonicGraphicHeader_DOOR,
-  },
-  [CHAR_TAILS] = {
-    gSonicGraphicHeader_TAILS_IDLE,
-    gSonicGraphicHeader_TAILS_WALK,
-    gSonicGraphicHeader_TAILS_RUN,
-    gSonicGraphicHeader_TAILS_SPIN,
-    gSonicGraphicHeader_TAILS_SPINDASH,
-    gSonicGraphicHeader_TAILS_BRAKE,
-    gSonicGraphicHeader_TAILS_CROUCH,
-    gSonicGraphicHeader_TAILS_FALL,
-    gSonicGraphicHeader_TAILS_SWIPE,
-    gSonicGraphicHeader_TAILS_SLIDE,
-    gSonicGraphicHeader_TAILS_FLY,
-    gSonicGraphicHeader_TAILS_HURT,
-    gSonicGraphicHeader_TAILS_DEAD,
-    gSonicGraphicHeader_TAILS_WALL,
-    gSonicGraphicHeader_TAILS_DOOR,
-  },
+static const struct Graphic* const sSonicGraphics[15] = {
+  gSonicGraphicHeader_IDLE,
+  gSonicGraphicHeader_WALK,
+  gSonicGraphicHeader_RUN,
+  gSonicGraphicHeader_SPIN,
+  gSonicGraphicHeader_SPINDASH,
+  gSonicGraphicHeader_BRAKE,
+  gSonicGraphicHeader_CROUCH,
+  gSonicGraphicHeader_FALL,
+  gSonicGraphicHeader_SOMERSAULT,
+  gSonicGraphicHeader_SLIDE,
+  gSonicGraphicHeader_AIRDASH,
+  gSonicGraphicHeader_HURT,
+  gSonicGraphicHeader_DEAD,
+  gSonicGraphicHeader_WALL,
+  gSonicGraphicHeader_DOOR,
 };
 
-static const struct MetaspriteHeader* const sCharMetasprites[2][15] = {
-  [CHAR_SONIC] = {
-    gSonicMetaSprite_IDLE,
-    gSonicMetaSprite_WALK,
-    gSonicMetaSprite_RUN,
-    gSonicMetaSprite_SPIN,
-    gSonicMetaSprite_SPINDASH,
-    gSonicMetaSprite_BRAKE,
-    gSonicMetaSprite_CROUCH,
-    gSonicMetaSprite_FALL,
-    gSonicMetaSprite_SOMERSAULT,
-    gSonicMetaSprite_SLIDE,
-    gSonicMetaSprite_AIRDASH,
-    gSonicMetaSprite_HURT,
-    gSonicMetaSprite_DEAD,
-    gSonicMetaSprite_WALL,
-    gSonicMetaSprite_DOOR,
-  },
-  [CHAR_TAILS] = {
-    gSonicMetaSprite_TAILS_IDLE,
-    gSonicMetaSprite_TAILS_WALK,
-    gSonicMetaSprite_TAILS_RUN,
-    gSonicMetaSprite_TAILS_SPIN,
-    gSonicMetaSprite_TAILS_SPINDASH,
-    gSonicMetaSprite_TAILS_BRAKE,
-    gSonicMetaSprite_TAILS_CROUCH,
-    gSonicMetaSprite_TAILS_FALL,
-    gSonicMetaSprite_TAILS_SWIPE,
-    gSonicMetaSprite_TAILS_SLIDE,
-    gSonicMetaSprite_TAILS_FLY,
-    gSonicMetaSprite_TAILS_HURT,
-    gSonicMetaSprite_TAILS_DEAD,
-    gSonicMetaSprite_TAILS_WALL,
-    gSonicMetaSprite_TAILS_DOOR,
-  },
+static const struct MetaspriteHeader* const sSonicMetasprites[15] = {
+  gSonicMetaSprite_IDLE,
+  gSonicMetaSprite_WALK,
+  gSonicMetaSprite_RUN,
+  gSonicMetaSprite_SPIN,
+  gSonicMetaSprite_SPINDASH,
+  gSonicMetaSprite_BRAKE,
+  gSonicMetaSprite_CROUCH,
+  gSonicMetaSprite_FALL,
+  gSonicMetaSprite_SOMERSAULT,
+  gSonicMetaSprite_SLIDE,
+  gSonicMetaSprite_AIRDASH,
+  gSonicMetaSprite_HURT,
+  gSonicMetaSprite_DEAD,
+  gSonicMetaSprite_WALL,
+  gSonicMetaSprite_DOOR,
 };
 
-static const AnimCmd* const* const sCharAnimSeqs[2][15] = {
-  [CHAR_SONIC] = {
-    gSonicAnimSeq_IDLE,
-    gSonicAnimSeq_WALK,
-    gSonicAnimSeq_RUN,
-    gSonicAnimSeq_SPIN,
-    gSonicAnimSeq_SPINDASH,
-    gSonicAnimSeq_BRAKE,
-    gSonicAnimSeq_CROUCH,
-    gSonicAnimSeq_FALL,
-    gSonicAnimSeq_SOMERSAULT,
-    gSonicAnimSeq_SLIDE,
-    gSonicAnimSeq_AIRDASH,
-    gSonicAnimSeq_HURT,
-    gSonicAnimSeq_DEAD,
-    gSonicAnimSeq_WALL,
-    gSonicAnimSeq_DOOR,
-  },
-  [CHAR_TAILS] = {
-    gSonicAnimSeq_TAILS_IDLE,
-    gSonicAnimSeq_TAILS_WALK,
-    gSonicAnimSeq_TAILS_RUN,
-    gSonicAnimSeq_TAILS_SPIN,
-    gSonicAnimSeq_TAILS_SPINDASH,
-    gSonicAnimSeq_TAILS_BRAKE,
-    gSonicAnimSeq_TAILS_CROUCH,
-    gSonicAnimSeq_TAILS_FALL,
-    gSonicAnimSeq_TAILS_SWIPE,
-    gSonicAnimSeq_TAILS_SLIDE,
-    gSonicAnimSeq_TAILS_FLY,
-    gSonicAnimSeq_TAILS_HURT,
-    gSonicAnimSeq_TAILS_DEAD,
-    gSonicAnimSeq_TAILS_WALL,
-    gSonicAnimSeq_TAILS_DOOR,
-  },
+static const AnimCmd* const* const sSonicAnimSeqs[15] = {
+  gSonicAnimSeq_IDLE,
+  gSonicAnimSeq_WALK,
+  gSonicAnimSeq_RUN,
+  gSonicAnimSeq_SPIN,
+  gSonicAnimSeq_SPINDASH,
+  gSonicAnimSeq_BRAKE,
+  gSonicAnimSeq_CROUCH,
+  gSonicAnimSeq_FALL,
+  gSonicAnimSeq_SOMERSAULT,
+  gSonicAnimSeq_SLIDE,
+  gSonicAnimSeq_AIRDASH,
+  gSonicAnimSeq_HURT,
+  gSonicAnimSeq_DEAD,
+  gSonicAnimSeq_WALL,
+  gSonicAnimSeq_DOOR,
 };
 
 // Exact SA1 Spin Dash launch speeds (from SAT-R/sa2 sSpinDashSpeeds[9])
@@ -236,23 +130,7 @@ static const u16 sEnemyChainPoints[4] = { 100, 200, 500, 1000 };
 static const struct Rect sSonicStandRange = { 0, -PIXEL(15), PIXEL(16), PIXEL(30) };
 static const struct Rect sSonicCurlRange  = { 0, -PIXEL(11), PIXEL(16), PIXEL(22) };
 
-// Native MMZ3 collision templates:
-static const struct Collision sSonicNormalCollision[1] = {
-  {
-    kind : DRP,
-    faction : FACTION_ALLY,
-    special : 0,
-    damage : 0,
-    LAYER(0xFFFFFFFF),
-    hitzone : 1,
-    hardness : 0,
-    unk_0a : 0,
-    remaining : 0,
-    layer : 0x00000001,
-    range : { 0, -PIXEL(14), PIXEL(14), PIXEL(24) },
-  },
-};
-
+// Native MMZ3 attack collision templates (paired with vanilla-compatible DRP!)
 static const struct Collision sSonicSpinCollision[2] = {
   {
     kind : DDP,
@@ -273,15 +151,14 @@ static const struct Collision sSonicSpinCollision[2] = {
   {
     kind : DRP,
     faction : FACTION_ALLY,
-    special : 0,
+    special : HALFABLE,
     damage : 0,
     LAYER(0xFFFFFFFF),
     hitzone : 1,
-    hardness : 0,
-    unk_0a : 0,
+    hardness : HARDNESS_B3,
+    unk_0a : 0x04,
     remaining : 0,
-    layer : 0x00000001,
-    range : { 0, -PIXEL(10), PIXEL(10), PIXEL(16) },
+    range : { -PIXEL(1), -PIXEL(12), PIXEL(12), PIXEL(18) },
   },
 };
 
@@ -305,30 +182,9 @@ static const struct Collision sSonicInstaShieldCollision[1] = {
 };
 
 // ============================================================================
-// Character Switching (Sonic <-> Tails)
-// ============================================================================
-void Sonic_SetCharacter(struct Zero* z, u8 charId) {
-  if (charId > CHAR_TAILS) {
-    charId = CHAR_SONIC;
-  }
-  gSonic.character = charId;
-  gSonic.animId = 0xFF;
-  gSonic.animTexture = 0xFF;
-  gSonic.flyTimer = 0;
-  gSonic.homingTarget = NULL;
-  if (gSonic.state == SM_FLY) {
-    gSonic.state = SM_FALL;
-  }
-  if (z != NULL) {
-    LoadZeroPalette(&z->s, 0);
-  }
-}
-
-// ============================================================================
-// Dynamic Sprite Animation Driver (Sonic or Tails)
+// Dynamic Sprite Animation Driver
 // ============================================================================
 void Sonic_SetAnim(struct Zero* z, u8 animId) {
-  u8 ch = (gSonic.character <= CHAR_TAILS) ? gSonic.character : CHAR_SONIC;
   if (animId >= 15) {
     animId = SONIC_ANIM_IDLE;
   }
@@ -337,13 +193,12 @@ void Sonic_SetAnim(struct Zero* z, u8 animId) {
   }
   gSonic.animId = animId;
   gSonic.animTexture = 0xFF;
-  ResetAnimState(&(z->s).motion, sCharAnimSeqs[ch][animId]);
-  (z->s).spr.sprites = (struct MetaspriteHeader*)sCharMetasprites[ch][animId];
+  ResetAnimState(&(z->s).motion, sSonicAnimSeqs[animId]);
+  (z->s).spr.sprites = (struct MetaspriteHeader*)sSonicMetasprites[animId];
   SetAnimSubID(&(z->s).motion, 0);
 }
 
 void Sonic_UpdateAnim(struct Zero* z) {
-  u8 ch = (gSonic.character <= CHAR_TAILS) ? gSonic.character : CHAR_SONIC;
   u8 animId = gSonic.animId;
   u8 spriteIdx;
   u8 texture;
@@ -359,13 +214,13 @@ void Sonic_UpdateAnim(struct Zero* z) {
   spriteIdx = (z->s).motion.table[(z->s).motion.id][(z->s).motion.cmdIdx].param;
   spr->spriteIdx = spriteIdx;
 
-  meta = sCharMetasprites[ch][animId];
+  meta = sSonicMetasprites[animId];
   spr->sprites = (struct MetaspriteHeader*)meta;
 
   texture = meta[spriteIdx].texture;
   if (texture != gSonic.animTexture) {
     gSonic.animTexture = texture;
-    RequestGraphicTransfer((void*)&sCharGraphics[ch][animId][texture], (void*)(((z->s).tileNum) * 32 + 0x10000));
+    RequestGraphicTransfer((void*)&sSonicGraphics[animId][texture], (void*)(((z->s).tileNum) * 32 + 0x10000));
   }
 
   spr->oam.tileNum = (z->s).tileNum;
@@ -416,7 +271,8 @@ void Sonic_ApplyAttackHitbox(struct Zero* z) {
   } else if (Sonic_IsAttacking()) {
     SetDDP(&z->body, sSonicSpinCollision);
   } else {
-    SetDDP(&z->body, sSonicNormalCollision);
+    // Use vanilla gZeroCollisions[POSTURE_IDLE] for 100% compatible enemy damage, doors, and NPCs!
+    SetDDP(&z->body, &gZeroCollisions[POSTURE_IDLE]);
   }
 }
 
@@ -557,12 +413,9 @@ void Sonic_Init(struct Zero* z) {
   gSonic.facingLeft = FALSE;
   gSonic.homingTarget = NULL;
   gSonic.deadTimer = 0;
-  gSonic.flyTimer = 0;
-  gSonic.flySfxTimer = 0;
 
   if (!gSonic.initialized) {
     gSonic.initialized = TRUE;
-    gSonic.character = CHAR_SONIC;
     gSonic.score = 0;
     Sonic_ResetStageState();
   } else if (wasDead || (gSonic.rings < SONIC_START_RINGS)) {
@@ -608,7 +461,6 @@ static void startJump(struct Zero* z) {
   gSonic.airActionUsed = FALSE;
   gSonic.jumpHeld = TRUE;
   gSonic.homingTarget = NULL;
-  gSonic.flyTimer = 0;
   (z->s).d.x = gSonic.groundSpeed;
   (z->s).d.y = uw ? SONIC_JUMP_FORCE_UW : SONIC_JUMP_FORCE;
   (z->s).mode[1] = ZERO_AIR;
@@ -645,7 +497,6 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
   gSonic.enemyChain = 0;
   gSonic.airActionUsed = FALSE;
   gSonic.homingTarget = NULL;
-  gSonic.flyTimer = 0;
 
   // 1. Spin Dash Charging State
   if (gSonic.state == SM_SPINDASH) {
@@ -671,7 +522,7 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
     goto apply_ground_motion;
   }
 
-  // 2. SA1 Ground Attack Combo (Sonic: Somersault -> Slide; Tails: Tail Swipe)
+  // 2. SA1 Ground Attack Combo (Somersault -> Slide)
   if ((gSonic.state == SM_SOMERSAULT) || (gSonic.state == SM_SLIDE)) {
     s32 stepDecel = (gSonic.state == SM_SLIDE) ? 0x0020 : 0x0008;
     if (gSonic.groundSpeed > 0) {
@@ -686,7 +537,7 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
       startJump(z);
       return;
     }
-    if ((gSonic.character == CHAR_SONIC) && (gSonic.state == SM_SOMERSAULT) && atkPressed && (gSonic.comboStep < 2)) {
+    if ((gSonic.state == SM_SOMERSAULT) && atkPressed && (gSonic.comboStep < 2)) {
       gSonic.state = SM_SLIDE;
       gSonic.comboStep = 2;
       gSonic.actionTimer = SONIC_SLIDE_TIME;
@@ -772,7 +623,7 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
     gSonic.comboStep = 1;
     gSonic.actionTimer = SONIC_SOMERSAULT_TIME;
     gSonic.groundSpeed = gSonic.facingLeft ? -0x0300 : 0x0300;
-    Sonic_PlaySfx((gSonic.character == CHAR_TAILS) ? SONIC_SFX_TAIL_SWIPE : SONIC_SFX_SPIN);
+    Sonic_PlaySfx(SONIC_SFX_SPIN);
     goto apply_ground_motion;
   }
 
@@ -891,7 +742,7 @@ apply_ground_motion:
 }
 
 // ============================================================================
-// Air State Update (SA1 Air Physics, Tails Flight, Homing Attack, Wall Kick)
+// Air State Update (SA1 Air Physics, Homing Attack, Air Dash, Wall Kick)
 // ============================================================================
 static void updateAir(struct Zero* z, u16 held, u16 pressed) {
   const struct Rect* range;
@@ -929,58 +780,7 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
     return;
   }
 
-  // 2. Tails Propeller Flight!
-  if (gSonic.state == SM_FLY) {
-    if (gSonic.flyTimer > 0) {
-      gSonic.flyTimer--;
-      if (jumpPressed) {
-        (z->s).d.y += TAILS_FLY_LIFT;
-        if ((z->s).d.y < TAILS_FLY_MAX_UP) {
-          (z->s).d.y = TAILS_FLY_MAX_UP;
-        }
-      }
-      (z->s).d.y += TAILS_FLY_GRAVITY;
-      if ((z->s).d.y > TAILS_FLY_MAX_DOWN) {
-        (z->s).d.y = TAILS_FLY_MAX_DOWN;
-      }
-      if (gSonic.flySfxTimer == 0) {
-        Sonic_PlaySfx(SONIC_SFX_TAILS_FLY);
-        gSonic.flySfxTimer = 18;
-      } else {
-        gSonic.flySfxTimer--;
-      }
-    } else {
-      // Flight stamina depleted -> gentle fall
-      (z->s).d.y += (grav >> 1);
-      if ((z->s).d.y > 0x0300) (z->s).d.y = 0x0300;
-    }
-
-    // Horizontal flight control
-    if (left && !right) {
-      gSonic.facingLeft = TRUE;
-      if ((z->s).d.x > -0x0280) {
-        (z->s).d.x -= airAccel;
-        if ((z->s).d.x < -0x0280) (z->s).d.x = -0x0280;
-      }
-    } else if (right && !left) {
-      gSonic.facingLeft = FALSE;
-      if ((z->s).d.x < 0x0280) {
-        (z->s).d.x += airAccel;
-        if ((z->s).d.x > 0x0280) (z->s).d.x = 0x0280;
-      }
-    } else {
-      if ((z->s).d.x > 0) {
-        (z->s).d.x -= 0x0008;
-        if ((z->s).d.x < 0) (z->s).d.x = 0;
-      } else if ((z->s).d.x < 0) {
-        (z->s).d.x += 0x0008;
-        if ((z->s).d.x > 0) (z->s).d.x = 0;
-      }
-    }
-    goto apply_air_motion;
-  }
-
-  // 3. Sonic Homing Attack Rocket!
+  // 2. Sonic Homing Attack Rocket!
   if (gSonic.state == SM_HOMING) {
     if (gSonic.actionTimer > 0) {
       gSonic.actionTimer--;
@@ -1006,7 +806,7 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
     goto apply_air_motion;
   }
 
-  // 4. SA1 Air Dash
+  // 3. SA1 Air Dash
   if (gSonic.state == SM_AIRDASH) {
     if (gSonic.actionTimer > 0) {
       gSonic.actionTimer--;
@@ -1017,7 +817,7 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
     goto apply_air_motion;
   }
 
-  // 5. SA1 Insta-Shield timer
+  // 4. SA1 Insta-Shield timer
   if (gSonic.state == SM_INSTASHIELD) {
     if (gSonic.actionTimer > 0) {
       gSonic.actionTimer--;
@@ -1037,22 +837,13 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
   // Mid-air Actions
   if ((gSonic.state == SM_JUMP) || (gSonic.state == SM_FALL)) {
     if (jumpPressed) {
-      if (gSonic.character == CHAR_TAILS) {
-        // TAILS PROPELLER FLIGHT!
-        gSonic.state = SM_FLY;
-        gSonic.flyTimer = TAILS_FLY_DURATION;
-        gSonic.flySfxTimer = 0;
-        (z->s).d.y = TAILS_FLY_LIFT;
-        Sonic_PlaySfx(SONIC_SFX_TAILS_FLY);
-        goto apply_air_motion;
-      }
-
       // Check Wall Kick first if right next to a wall!
       {
-        metatile_attr_t wR = GetGroundMetatileAttr((z->s).coord.x + PIXEL(11), (z->s).coord.y - PIXEL(14));
-        metatile_attr_t wL = GetGroundMetatileAttr((z->s).coord.x - PIXEL(11), (z->s).coord.y - PIXEL(14));
-        if (((wR & 0x0F) == 1) || ((wL & 0x0F) == 1)) {
-          bool8 wallOnRight = ((wR & 0x0F) == 1);
+        bool8 wallOnRight = ((GetGroundMetatileAttr((z->s).coord.x + PIXEL(12), (z->s).coord.y - PIXEL(10)) & 0x0F) == 1) ||
+                            ((GetGroundMetatileAttr((z->s).coord.x + PIXEL(12), (z->s).coord.y - PIXEL(22)) & 0x0F) == 1);
+        bool8 wallOnLeft  = ((GetGroundMetatileAttr((z->s).coord.x - PIXEL(12), (z->s).coord.y - PIXEL(10)) & 0x0F) == 1) ||
+                            ((GetGroundMetatileAttr((z->s).coord.x - PIXEL(12), (z->s).coord.y - PIXEL(22)) & 0x0F) == 1);
+        if (wallOnRight || wallOnLeft) {
           gSonic.facingLeft = wallOnRight;
           (z->s).d.x = wallOnRight ? -0x0380 : 0x0380;
           (z->s).d.y = SONIC_JUMP_FORCE;
@@ -1120,7 +911,7 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
   }
 
 apply_air_motion:
-  range = ((gSonic.state == SM_FALL) || (gSonic.state == SM_FLY)) ? &sSonicStandRange : &sSonicCurlRange;
+  range = (gSonic.state == SM_FALL) ? &sSonicStandRange : &sSonicCurlRange;
 
   // Sub-stepped front + back wall collision!
   wallAttr = sonicMoveX(z, (z->s).d.x, range);
@@ -1143,7 +934,6 @@ apply_air_motion:
       gSonic.airActionUsed = FALSE;
       gSonic.homingTarget = NULL;
       gSonic.enemyChain = 0;
-      gSonic.flyTimer = 0;
       (z->s).mode[1] = ZERO_GROUND;
       (z->s).mode[2] = 0;
       z->isGround = TRUE;
@@ -1193,8 +983,7 @@ static void syncSonicAnimation(struct Zero* z) {
     case SM_FALL:        Sonic_SetAnim(z, SONIC_ANIM_FALL); break;
     case SM_SOMERSAULT:  Sonic_SetAnim(z, SONIC_ANIM_SOMERSAULT); break;
     case SM_SLIDE:       Sonic_SetAnim(z, SONIC_ANIM_SLIDE); break;
-    case SM_AIRDASH:
-    case SM_FLY:         Sonic_SetAnim(z, SONIC_ANIM_AIRDASH); break;
+    case SM_AIRDASH:     Sonic_SetAnim(z, SONIC_ANIM_AIRDASH); break;
     case SM_HURT:        Sonic_SetAnim(z, SONIC_ANIM_HURT); break;
     case SM_DEAD:        Sonic_SetAnim(z, SONIC_ANIM_DEAD); break;
     case SM_WALL_SLIDE:  Sonic_SetAnim(z, SONIC_ANIM_WALL); break;
@@ -1229,7 +1018,24 @@ void Sonic_Update(struct Zero* z) {
   if ((mode != ZERO_GROUND) && (mode != ZERO_AIR) && (mode != ZERO_WALL)) {
     if (mode == ZERO_DAMAGED) {
       gSonic.state = SM_DEAD;
+    } else if ((mode == ZERO_DOOR_2D) || (mode == ZERO_DOOR_3D)) {
+      SetDDP(&z->body, &gZeroCollisions[POSTURE_DOOR_2D]);
     }
+    syncSonicAnimation(z);
+    Sonic_UpdateAnim(z);
+    return;
+  }
+
+  // 2D Boss Door / Area Transition Trigger!
+  // (Door's onCollision sets z->isAreaChange = TRUE; vanilla Zero checks this in HandlePlayerInput)
+  if (z->isAreaChange) {
+    (z->s).mode[1] = ZERO_DOOR_2D;
+    (z->s).mode[2] = 0;
+    (z->s).mode[3] = 0;
+    gSonic.groundSpeed = 0;
+    (z->s).d.x = 0;
+    (z->s).d.y = 0;
+    SetDDP(&z->body, &gZeroCollisions[POSTURE_DOOR_2D]);
     syncSonicAnimation(z);
     Sonic_UpdateAnim(z);
     return;
@@ -1244,18 +1050,13 @@ void Sonic_Update(struct Zero* z) {
     pressed = 0;
   }
 
-  // Quick-swap Sonic <-> Tails anytime with L button!
-  if ((pressed & L_BUTTON) != 0) {
-    Sonic_SetCharacter(z, (gSonic.character == CHAR_SONIC) ? CHAR_TAILS : CHAR_SONIC);
-    Sonic_PlaySfx(SONIC_SFX_RING);
-  }
-
   // 3D door / NPC talk interaction on Up
   if ((mode == ZERO_GROUND) && ((pressed & DPAD_UP) != 0)) {
     if (gCollisionManager.door != NULL) {
       (z->s).mode[1] = ZERO_DOOR_3D;
       (z->s).mode[2] = 0;
       gSonic.groundSpeed = 0;
+      SetDDP(&z->body, &gZeroCollisions[POSTURE_DOOR_3D]);
       syncSonicAnimation(z);
       Sonic_UpdateAnim(z);
       return;
@@ -1295,8 +1096,8 @@ void Sonic_OnCollision(struct Zero* z, struct Body* body) {
     }
   }
 
-  // Case 1: Attack hitbox hit an enemy or boss!
-  if (((body->processing != NULL) && (body->processing->kind == DDP)) || (Sonic_IsAttacking() && ((body->hitboxFlags & BODY_STATUS_WHITE) == 0))) {
+  // Case 1: Sonic's attack DDP hitbox hit an enemy or boss!
+  if ((body->processing != NULL) && (body->processing->kind == DDP)) {
     if (Sonic_IsAttacking()) {
       u8 chainIdx = gSonic.enemyChain;
       if (chainIdx > 3) chainIdx = 3;
@@ -1327,8 +1128,8 @@ void Sonic_OnCollision(struct Zero* z, struct Body* body) {
     }
   }
 
-  // Case 2: Contact/projectile damage from enemy
-  if (body->hitboxFlags & BODY_STATUS_WHITE) {
+  // Case 2: Contact/projectile damage on Sonic's DRP from an enemy or hazard
+  if ((body->hitboxFlags & (BODY_STATUS_WHITE | BODY_STATUS_DEAD)) != 0) {
     if ((gSonic.hitBounceTimer > 0) || (gSonic.state == SM_INSTASHIELD) || (gSonic.state == SM_HOMING)) {
       (z->body).hp = GetMaxHP(z);
       return;

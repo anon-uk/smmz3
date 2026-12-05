@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Converts Sonic Advance 1 sprites, palette, Ring sprite, and HUD tiles from
-SAT-R/sa2 into Mega Man Zero 3 (rmz3) native assembly format (src/sonic/sonic_sprites.s).
+Converts Sonic Advance 1 sprites, palettes (Sonic + Ring/Monitor), Ring sprite,
+Ring Box monitor sprite, and HUD tiles from SAT-R/sa2 into Mega Man Zero 3 (rmz3)
+native assembly format (src/sonic/sonic_sprites.s).
 """
 import glob
 import os
-import sys
 from PIL import Image
 
 SA2_REF = "/home/antigravity/sa2-ref"
@@ -13,7 +13,7 @@ TILES_DIR = os.path.join(SA2_REF, "graphics/sa1/obj_tiles/4bpp")
 PAL_PATH = os.path.join(SA2_REF, "graphics/sa1/obj_palettes/pal_000.pal")
 OUT_PATH = "/home/antigravity/anon-uk/smmz3/src/sonic/sonic_sprites.s"
 
-# rmz3 SUPRITE_SIZE index table (must match tools/dev/metasprite.ts)
+# rmz3 SUBSPRITE_SIZE index table (must match include/motion.h / tools/dev/metasprite.ts)
 OAM_SIZES = [
     (8, 8), (16, 16), (32, 32), (64, 64),
     (16, 8), (32, 8), (32, 16), (64, 32),
@@ -30,6 +30,21 @@ def load_jasc_pal(path):
     for l in lines[3:19]:
         r, g, b = map(int, l.split())
         colors.append((r, g, b))
+    return colors
+
+def load_ring_palette():
+    """Extract authentic SA1 golden Ring palette from a0707_f000.png + metallic Monitor grays in 11..15."""
+    im = Image.open(os.path.join(TILES_DIR, "a0707_f000.png"))
+    pal = im.getpalette()
+    colors = []
+    for i in range(16):
+        colors.append((pal[i * 3], pal[i * 3 + 1], pal[i * 3 + 2]))
+    # Indices 11..15 are unused by a0707; populate with crisp Sonic Monitor casing grays!
+    colors[11] = (24, 24, 32)     # 11: CRT dark screen / outline black
+    colors[12] = (72, 80, 96)     # 12: dark metallic bevel shadow
+    colors[13] = (144, 152, 168)  # 13: mid metallic casing
+    colors[14] = (208, 216, 224)  # 14: light metallic bevel
+    colors[15] = (248, 248, 255)  # 15: bright specular highlight
     return colors
 
 def img_to_4bpp_tiles(im, x0, y0, w, h):
@@ -50,7 +65,7 @@ def img_to_4bpp_tiles(im, x0, y0, w, h):
     return bytes(out)
 
 def choose_oam_layout(bw, bh):
-    """Choose a compact list of (ox, oy, sw, sh) covering (bw, bh) within <= 24 tiles."""
+    """Choose a compact OAM layout covering (bw, bh) up to 48x48 (<= 36 tiles, fits in Zero's 48-tile VRAM slot)."""
     if bw <= 16 and bh <= 16:
         return [(0, 0, 16, 16)]
     if bw <= 32 and bh <= 16:
@@ -65,19 +80,28 @@ def choose_oam_layout(bw, bh):
         return [(0, 0, 32, 32), (0, 32, 32, 16)]
     if bw <= 48 and bh <= 32:
         return [(0, 0, 32, 32), (32, 0, 16, 32)]
-    # Fallback: clamp to 32x32 centered
-    return [(0, 0, 32, 32)]
+    if bw <= 48 and bh <= 40:
+        return [(0, 0, 32, 32), (32, 0, 16, 32), (0, 32, 32, 8), (32, 32, 16, 8)]
+    # Up to 48x48 (36 tiles)
+    return [(0, 0, 32, 32), (32, 0, 16, 32), (0, 32, 32, 16), (32, 32, 16, 16)]
 
-def convert_animation(name, anim_id, max_frames, durations, loop=True, center_y=False):
-    files = sorted(glob.glob(os.path.join(TILES_DIR, f"a{anim_id:04d}_f*.png")))
-    if not files:
+def convert_animation(name, anim_id, frame_indices, durations, loop=True, center_y=False):
+    all_files = sorted(glob.glob(os.path.join(TILES_DIR, f"a{anim_id:04d}_f*.png")))
+    if not all_files:
         raise RuntimeError(f"No frames found for anim {anim_id}")
-    files = files[:max_frames]
+
+    # Build unique sheet list for referenced frame indices
+    unique_fidxs = []
+    for fi in frame_indices:
+        if fi < len(all_files) and fi not in unique_fidxs:
+            unique_fidxs.append(fi)
 
     sheets_bytes = []
-    metasprites = []  # list of (sheet_idx, [(attr, x_s8, y_s8), ...])
+    metasprites = []  # indexed by sheet_idx
+    fidx_to_sheet = {}
 
-    for fidx, fpath in enumerate(files):
+    for fi in unique_fidxs:
+        fpath = all_files[fi]
         im = Image.open(fpath)
         px = im.load()
         iw, ih = im.size
@@ -98,12 +122,18 @@ def convert_animation(name, anim_id, max_frames, durations, loop=True, center_y=
         total_w = max(ox + sw for ox, oy, sw, sh in layout)
         total_h = max(oy + sh for ox, oy, sw, sh in layout)
 
-        # Center crop box around bounding box
-        crop_x0 = min_x - (total_w - bw) // 2
+        # Anchor horizontally to canvas center (eliminates per-frame bounding-box jitter),
+        # nudging only if non-zero pixels would extend past total_w.
+        crop_x0 = (iw - total_w) // 2
+        if crop_x0 > min_x:
+            crop_x0 = min_x
+        if crop_x0 + total_w < max_x + 1:
+            crop_x0 = (max_x + 1) - total_w
+
         if center_y:
             crop_y0 = min_y - (total_h - bh) // 2
         else:
-            # Align bottom of Sonic's feet (max_y + 1) to bottom of total_h
+            # Align bottom of Sonic's feet (max_y + 1) flush to bottom of total_h
             crop_y0 = (max_y + 1) - total_h
 
         # OAM position relative to entity origin (MMZ3 player feet baseline is y = +4)
@@ -126,13 +156,15 @@ def convert_animation(name, anim_id, max_frames, durations, loop=True, center_y=
             subsprites.append((attr, sx & 0xFF, sy & 0xFF))
             tile_cursor += (sw // 8) * (sh // 8)
 
+        sheet_idx = len(sheets_bytes)
+        fidx_to_sheet[fi] = sheet_idx
         sheets_bytes.append(bytes(sheet_data))
-        metasprites.append((fidx, subsprites))
+        metasprites.append((sheet_idx, subsprites))
 
     # Build assembly
     lines = []
     lines.append(f"\n@ ==========================================")
-    lines.append(f"@ Sonic Animation: {name} (SA1 a{anim_id:04d}, {len(files)} frames)")
+    lines.append(f"@ Sonic Animation: {name} (SA1 a{anim_id:04d}, {len(sheets_bytes)} unique sheets)")
     lines.append(f"@ ==========================================")
 
     # Graphic headers
@@ -152,15 +184,14 @@ def convert_animation(name, anim_id, max_frames, durations, loop=True, center_y=
             chunk = sb[off:off+16]
             lines.append("\t.byte " + ",".join(f"0x{b:02x}" for b in chunk))
 
-    # Metasprite
+    # Metasprite table
     lines.append(".balign 4, 0")
     lines.append(f".global gSonicMetaSprite_{name}")
     lines.append(f"gSonicMetaSprite_{name}:")
-    num_frames = len(metasprites)
-    # Header table: 4 bytes per frame
+    num_sheets = len(metasprites)
     sub_sizes = [len(subs) * 4 for _, subs in metasprites]
     for i, (sheet_idx, subs) in enumerate(metasprites):
-        ofs = 4 * num_frames + sum(sub_sizes[:i])
+        ofs = 4 * num_sheets + sum(sub_sizes[:i])
         lines.append(f"\t.2byte {ofs}")
         lines.append(f"\t.byte {len(subs)}, {sheet_idx}")
     for _, subs in metasprites:
@@ -173,9 +204,12 @@ def convert_animation(name, anim_id, max_frames, durations, loop=True, center_y=
     lines.append(f".global gSonicAnimSeq_{name}")
     lines.append(f"gSonicAnimSeq_{name}:")
     lines.append("\t.4byte .+4")
-    for i in range(num_frames):
-        dur = durations[i] if i < len(durations) else durations[-1]
-        lines.append(f"\t.byte {i}, {dur}")
+    for step_i, fi in enumerate(frame_indices):
+        if fi not in fidx_to_sheet:
+            continue
+        sidx = fidx_to_sheet[fi]
+        dur = durations[step_i] if step_i < len(durations) else durations[-1]
+        lines.append(f"\t.byte {sidx}, {dur}")
     if loop:
         lines.append("\t.byte 0, 254 @ AC_GOTO 0")
     else:
@@ -184,25 +218,7 @@ def convert_animation(name, anim_id, max_frames, durations, loop=True, center_y=
     return "\n".join(lines)
 
 
-# Crisp 8x8 bitmap font for SA1 HUD (digits, letters, punctuation)
-# Palette indices for HUD (BG palette 15):
-#   0: transparent
-#   1: dark outline / shadow (black #101018)
-#   2: white (#F8F8F8)
-#   3: light gray shadow (#B8C0D0)
-#   4: bright gold/yellow (#F8D800)
-#   5: deep orange/gold (#E88800)
-#   6: bright red (#F82820)
-#   7: dark red (#A80808)
-#   8: sonic blue (#0040E8)
-#   9: sonic dark blue (#002098)
-#  10: sonic light blue (#0098F8)
-#  11: sonic peach (#F8A850)
-#  12: sonic brown (#985010)
-#  13: green (#00B828)
-#  14: pale yellow (#F8F898)
-#  15: gray (#707078)
-
+# Crisp 8x8 bitmap font for SA1 HUD (BG palette 15)
 HUD_PALETTE_RGB = [
     (0, 0, 0),        # 0 transparent
     (16, 16, 24),     # 1 outline black
@@ -249,15 +265,12 @@ FONT_5X6 = {
 }
 
 def render_glyph_tile(ch, col_top, col_bot):
-    """Render a 5x6 glyph into an 8x8 4bpp tile with 1px black outline."""
     grid = [[0]*8 for _ in range(8)]
     pat = FONT_5X6[ch]
-    # Draw glyph at (1, 1)
     for y in range(6):
         for x in range(5):
             if pat[y][x] == '1':
                 grid[y + 1][x + 1] = col_top if y < 3 else col_bot
-    # Add 1px black outline around non-zero pixels
     out = [row[:] for row in grid]
     for y in range(8):
         for x in range(8):
@@ -267,7 +280,6 @@ def render_glyph_tile(ch, col_top, col_bot):
                     if 0 <= ny < 8 and 0 <= nx < 8 and grid[ny][nx] != 0:
                         out[y][x] = 1
                         break
-    # Encode 4bpp
     b = bytearray()
     for y in range(8):
         for x in range(0, 8, 2):
@@ -285,70 +297,24 @@ def map_pal_color_to_hud(r, g, b):
             best_i = i
     return best_i
 
-def extract_sa1_icon_2x2(png_path, pal_rgb):
-    """Extract a 16x16 icon (4 tiles) from an SA1 4bpp PNG and remap to HUD palette."""
-    im = Image.open(png_path)
-    px = im.load()
-    iw, ih = im.size
-    # Find bounding box
-    min_x, min_y, max_x, max_y = iw, ih, -1, -1
-    for y in range(ih):
-        for x in range(iw):
-            if (px[x, y] & 0xF) != 0:
-                min_x = min(min_x, x); min_y = min(min_y, y)
-                max_x = max(max_x, x); max_y = max(max_y, y)
-    # Build 16x16 grid centered on bbox (downscale if > 16)
-    bw = max_x - min_x + 1
-    bh = max_y - min_y + 1
-    grid = [[0]*16 for _ in range(16)]
-    for y in range(16):
-        for x in range(16):
-            if bw <= 16 and bh <= 16:
-                sx = min_x + x - (16 - bw)//2
-                sy = min_y + y - (16 - bh)//2
-            else:
-                sx = min_x + (x * bw) // 16
-                sy = min_y + (y * bh) // 16
-            if 0 <= sx < iw and 0 <= sy < ih:
-                idx = px[sx, sy] & 0xF
-                if idx != 0:
-                    r, g, b = pal_rgb[idx]
-                    grid[y][x] = map_pal_color_to_hud(r, g, b)
-    # Emit 4 tiles (TL, TR, BL, BR)
-    tiles = bytearray()
-    for ty in (0, 8):
-        for tx in (0, 8):
-            for py in range(8):
-                for px_i in range(0, 8, 2):
-                    c0 = grid[ty + py][tx + px_i]
-                    c1 = grid[ty + py][tx + px_i + 1]
-                    tiles.append((c0 & 0xF) | ((c1 & 0xF) << 4))
-    return bytes(tiles)
-
 def build_hud_section(sa1_pal_rgb):
     tiles = bytearray()
-    # 0..9: white digits
     for d in "0123456789":
         tiles.extend(render_glyph_tile(d, 2, 3))
-    # 10..19: red digits (for 0 RINGS flash)
     for d in "0123456789":
         tiles.extend(render_glyph_tile(d, 6, 7))
-    # 20: ':', 21: '.', 22: 'x'
     tiles.extend(render_glyph_tile(':', 4, 5))
     tiles.extend(render_glyph_tile('.', 4, 5))
     tiles.extend(render_glyph_tile('x', 4, 5))
-    # 23..27: SCORE (yellow/gold)
     for ch in "SCORE":
         tiles.extend(render_glyph_tile(ch, 4, 5))
-    # 28..31: TIME (yellow/gold)
     for ch in "TIME":
         tiles.extend(render_glyph_tile(ch, 4, 5))
-    # 32..36: RINGS (yellow/gold)
     for ch in "RINGS":
         tiles.extend(render_glyph_tile(ch, 4, 5))
-    # 37..41: RINGS (red warning flash)
     for ch in "RINGS":
         tiles.extend(render_glyph_tile(ch, 6, 7))
+
     # 42..45: Sonic life icon (2x2 tiles cropped from Sonic's head in SA1 a0000_f000.png)
     sonic_head_path = os.path.join(TILES_DIR, "a0000_f000.png")
     if os.path.exists(sonic_head_path):
@@ -361,53 +327,17 @@ def build_hud_section(sa1_pal_rgb):
                 if (px[x, y] & 0xF) != 0:
                     min_x = min(min_x, x); min_y = min(min_y, y)
                     max_x = max(max_x, x); max_y = max(max_y, y)
-        # Crop Sonic's head (top 18px, flipped right-facing) into 16x16
         head_h = min(18, max_y - min_y + 1)
         head_w = min(20, max_x - min_x + 1)
         grid = [[0]*16 for _ in range(16)]
         for y in range(16):
             for x in range(16):
-                # Flip horizontally so Sonic's face looks right!
                 sx = min_x + ((15 - x) * head_w) // 16
                 sy = min_y + (y * head_h) // 16
                 if 0 <= sx < iw and 0 <= sy < ih:
                     idx = px[sx, sy] & 0xF
                     if idx != 0:
                         r, g, b = sa1_pal_rgb[idx]
-                        grid[y][x] = map_pal_color_to_hud(r, g, b)
-        for ty in (0, 8):
-            for tx in (0, 8):
-                for py in range(8):
-                    for px_i in range(0, 8, 2):
-                        c0 = grid[ty + py][tx + px_i]
-                        c1 = grid[ty + py][tx + px_i + 1]
-                        tiles.append((c0 & 0xF) | ((c1 & 0xF) << 4))
-    else:
-        tiles.extend(bytes(128))
-    # 46..49: Tails life icon (2x2 tiles cropped from Tails' head in SA1 a0099_f000.png)
-    tails_pal_rgb = load_jasc_pal(os.path.join(SA2_REF, "graphics/sa1/obj_palettes/pal_002.pal"))
-    tails_head_path = os.path.join(TILES_DIR, "a0099_f000.png")
-    if os.path.exists(tails_head_path):
-        im = Image.open(tails_head_path)
-        px = im.load()
-        iw, ih = im.size
-        min_x, min_y, max_x, max_y = iw, ih, -1, -1
-        for y in range(ih):
-            for x in range(iw):
-                if (px[x, y] & 0xF) != 0:
-                    min_x = min(min_x, x); min_y = min(min_y, y)
-                    max_x = max(max_x, x); max_y = max(max_y, y)
-        head_h = min(18, max_y - min_y + 1)
-        head_w = min(20, max_x - min_x + 1)
-        grid = [[0]*16 for _ in range(16)]
-        for y in range(16):
-            for x in range(16):
-                sx = min_x + ((15 - x) * head_w) // 16
-                sy = min_y + (y * head_h) // 16
-                if 0 <= sx < iw and 0 <= sy < ih:
-                    idx = px[sx, sy] & 0xF
-                    if idx != 0:
-                        r, g, b = tails_pal_rgb[idx]
                         grid[y][x] = map_pal_color_to_hud(r, g, b)
         for ty in (0, 8):
             for tx in (0, 8):
@@ -448,39 +378,37 @@ def build_hud_section(sa1_pal_rgb):
     lines.append(".balign 4, 0")
     return "\n".join(lines)
 
-def build_ringbox_sprite(sa1_pal_rgb):
-    """Build a crisp 16x16 SA1 Ring Box monitor sprite using gSonicSpritePalette."""
-    # Draw a classic Sonic Item Box (metallic gray frame + dark screen + golden ring inside)
-    # Using Sonic pal_000 indices:
-    #  0=trans, 1=light gray(180), 4=dark blue/outline, 6=pale yellow, 7=gold yellow,
-    #  8=brown/gold shadow, 12=dark charcoal(32), 13=white, 14=mid gray(115)
+def build_ringbox_sprite():
+    """Build a crisp 16x16 SA1 Ring Box monitor sprite using gSonicRingPalette (OBJ pal 1)."""
+    # gSonicRingPalette indices:
+    #   1=white, 2=pale gold, 3=bright yellow, 4=rich gold, 6=warm orange, 7=amber, 8=bronze
+    #   11=CRT black/outline, 12=dark metallic, 13=mid metallic, 14=light metallic, 15=specular white
     grid = [[0]*16 for _ in range(16)]
     for y in range(16):
         for x in range(16):
             if y == 0 or y == 15 or x == 0 or x == 15:
-                grid[y][x] = 12  # black outline
+                grid[y][x] = 11  # black outline
             elif y == 1 or x == 1:
-                grid[y][x] = 13  # white bevel highlight
+                grid[y][x] = 15  # bright bevel highlight
             elif y == 14 or x == 14 or y == 13:
-                grid[y][x] = 14  # gray bevel shadow
+                grid[y][x] = 12  # dark metallic bevel shadow
             elif y == 2 or x == 2 or x == 13 or y == 12:
-                grid[y][x] = 1   # metallic gray casing
+                grid[y][x] = 14 if (y == 2 or x == 2) else 13  # metallic casing
             else:
-                grid[y][x] = 12  # dark CRT screen
-    # Draw golden Ring inside screen (center 7.5, 7.0, radius ~3.5)
+                grid[y][x] = 11  # dark CRT screen
+    # Draw gleaming golden SA1 Ring inside monitor screen
     ring_pixels = [
-        (6,4,6),(7,4,7),(8,4,7),(9,4,6),
-        (5,5,7),(6,5,6),(9,5,7),(10,5,8),
-        (5,6,7),(10,6,8),
-        (5,7,7),(10,7,8),
-        (5,8,8),(10,8,8),
-        (5,9,8),(6,9,7),(9,9,8),(10,9,8),
-        (6,10,8),(7,10,7),(8,10,8),(9,10,8),
+        (6,4,2),(7,4,3),(8,4,3),(9,4,2),
+        (5,5,3),(6,5,1),(9,5,4),(10,5,6),
+        (5,6,3),(10,6,6),
+        (5,7,4),(10,7,7),
+        (5,8,6),(10,8,7),
+        (5,9,6),(6,9,4),(9,9,7),(10,9,8),
+        (6,10,7),(7,10,4),(8,10,6),(9,10,8),
     ]
     for rx, ry, col in ring_pixels:
         grid[ry][rx] = col
 
-    # Encode 16x16 -> 4 tiles (128 bytes)
     sb = bytearray()
     for ty in (0, 8):
         for tx in (0, 8):
@@ -492,7 +420,7 @@ def build_ringbox_sprite(sa1_pal_rgb):
 
     lines = []
     lines.append("\n@ ==========================================")
-    lines.append("@ SA1 Ring Box Monitor Sprite (16x16, 4 tiles)")
+    lines.append("@ SA1 Ring Box Monitor Sprite (16x16, 4 tiles, OBJ pal 1)")
     lines.append("@ ==========================================")
     lines.append(".balign 4, 0")
     lines.append(".global gSonicGraphicHeader_RINGBOX")
@@ -510,7 +438,7 @@ def build_ringbox_sprite(sa1_pal_rgb):
     lines.append("gSonicMetaSprite_RINGBOX:")
     lines.append("\t.2byte 4")
     lines.append("\t.byte 1, 0")
-    # 16x16 (size_idx=1), tile 0, x=-8 (0xF8), y=-12 (0xF4 -> feet +4)
+    # 16x16 (size_idx=1), tile 0, x=-8 (248), y=-12 (244 -> bottom flush with ground at +4)
     lines.append("\t.2byte 0x1000")
     lines.append("\t.byte 248, 244")
     lines.append(".balign 4, 0")
@@ -520,8 +448,8 @@ def main():
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     sa1_pal_rgb = load_jasc_pal(PAL_PATH)
     sa1_pal_555 = [rgb_to_rgb555(r, g, b) for r, g, b in sa1_pal_rgb]
-    tails_pal_rgb = load_jasc_pal(os.path.join(SA2_REF, "graphics/sa1/obj_palettes/pal_002.pal"))
-    tails_pal_555 = [rgb_to_rgb555(r, g, b) for r, g, b in tails_pal_rgb]
+    ring_pal_rgb = load_ring_palette()
+    ring_pal_555 = [rgb_to_rgb555(r, g, b) for r, g, b in ring_pal_rgb]
 
     out = []
     out.append("@ Auto-generated by tools/convert_sa1_assets.py from SAT-R/sa2 (SA1)")
@@ -532,53 +460,36 @@ def main():
     out.append("gSonicSpritePalette:")
     out.append("\t.2byte " + ",".join(f"0x{c:04x}" for c in sa1_pal_555))
     out.append(".balign 4, 0")
-    out.append(".global gTailsSpritePalette")
-    out.append("gTailsSpritePalette:")
-    out.append("\t.2byte " + ",".join(f"0x{c:04x}" for c in tails_pal_555))
+    out.append(".global gSonicRingPalette")
+    out.append("gSonicRingPalette:")
+    out.append("\t.2byte " + ",".join(f"0x{c:04x}" for c in ring_pal_555))
 
+    # (name, sa1_anim_id, frame_indices, durations, loop, center_y)
     sonic_anims = [
-        ("IDLE",       0,  13, [70, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], True,  False),
-        ("WALK",       4,   8, [5], True,  False),
-        ("RUN",        5,   4, [3], True,  False),
-        ("SPIN",       8,   4, [2], True,  True),
-        ("SPINDASH",  18,   8, [2], True,  False),
-        ("BRAKE",      9,   3, [4], False, False),
-        ("CROUCH",     2,   5, [4], False, False),
-        ("FALL",      10,   8, [4], True,  False),
-        ("SOMERSAULT",52,  11, [2], False, False),
-        ("SLIDE",     53,   6, [3], False, False),
-        ("AIRDASH",   49,  10, [2], True,  False),
-        ("HURT",      17,   2, [6], True,  False),
-        ("DEAD",      21,   5, [5], False, False),
-        ("WALL",      37,   4, [6], True,  False),
-        ("DOOR",      29,   3, [6], False, False),
-        ("RING",     707,   4, [4], True,  True),
+        # Authentic calm standing + subtle breathing + natural blink (no erratic jumping!)
+        ("IDLE",       0,  [0, 1, 2, 3, 2, 1, 0, 6, 7, 8, 9, 6],
+                           [36, 8, 8, 10, 8, 8, 28, 6, 5, 5, 5, 6], True, False),
+        ("WALK",       4,  list(range(8)),  [5], True,  False),
+        ("RUN",        5,  list(range(4)),  [3], True,  False),
+        ("SPIN",       8,  list(range(4)),  [2], True,  True),
+        ("SPINDASH",  18,  list(range(8)),  [2], True,  False),
+        ("BRAKE",      9,  list(range(3)),  [4], False, False),
+        ("CROUCH",     2,  list(range(5)),  [4], False, False),
+        ("FALL",      10,  list(range(8)),  [4], True,  False),
+        ("SOMERSAULT",52,  list(range(11)), [2], False, False),
+        ("SLIDE",     53,  list(range(6)),  [3], False, False),
+        ("AIRDASH",   49,  list(range(10)), [2], True,  False),
+        ("HURT",      17,  list(range(2)),  [6], True,  False),
+        ("DEAD",      21,  list(range(5)),  [5], False, False),
+        ("WALL",      37,  list(range(4)),  [6], True,  False),
+        ("DOOR",      29,  list(range(3)),  [6], False, False),
+        ("RING",     707,  list(range(4)),  [4], True,  True),
     ]
 
-    tails_anims = [
-        ("TAILS_IDLE",     99,  8, [10], True,  False),
-        ("TAILS_WALK",    103,  8, [5],  True,  False),
-        ("TAILS_RUN",     104,  4, [3],  True,  False),
-        ("TAILS_SPIN",    107,  4, [2],  True,  True),
-        ("TAILS_SPINDASH",117,  6, [2],  True,  False),
-        ("TAILS_BRAKE",   108,  4, [4],  False, False),
-        ("TAILS_CROUCH",  101,  4, [4],  False, False),
-        ("TAILS_FALL",    109,  6, [4],  True,  False),
-        ("TAILS_SWIPE",   145,  8, [2],  False, False),
-        ("TAILS_SLIDE",   108,  4, [3],  False, False),
-        ("TAILS_FLY",     155,  8, [2],  True,  False),
-        ("TAILS_HURT",    116,  2, [6],  True,  False),
-        ("TAILS_DEAD",    120,  5, [5],  False, False),
-        ("TAILS_WALL",    136,  4, [6],  True,  False),
-        ("TAILS_DOOR",    128,  3, [6],  False, False),
-    ]
+    for name, aid, fidxs, durs, loop, cy in sonic_anims:
+        out.append(convert_animation(name, aid, fidxs, durs, loop=loop, center_y=cy))
 
-    for name, aid, mf, durs, loop, cy in sonic_anims:
-        out.append(convert_animation(name, aid, mf, durs, loop=loop, center_y=cy))
-    for name, aid, mf, durs, loop, cy in tails_anims:
-        out.append(convert_animation(name, aid, mf, durs, loop=loop, center_y=cy))
-
-    out.append(build_ringbox_sprite(sa1_pal_rgb))
+    out.append(build_ringbox_sprite())
     out.append(build_hud_section(sa1_pal_rgb))
 
     with open(OUT_PATH, "w") as f:
