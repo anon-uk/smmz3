@@ -3,6 +3,7 @@
 #include "gfx.h"
 #include "global.h"
 #include "menu.h"
+#include "sonic.h"
 
 // 08547280 のidx
 const u8 u8_ARRAY_08386378[16] = {
@@ -86,7 +87,8 @@ const MenuLoopFunc gMainMenuFocusLoops[8] = {
 
 // 01 02 xx xx
 void EachMenuLoop_MainMenu(struct GameState* g) {
-  (sMainManuLoops[g->mode[2]])(g);
+  (void)sMainManuLoops;
+  Sonic_PauseMenuUpdate(g);
   return;
 }
 

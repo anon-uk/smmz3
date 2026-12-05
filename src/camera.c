@@ -239,8 +239,7 @@ static void CameraMode2Callback(struct Camera* cam) {
 }
 
 // レジスタンスベース、 バイル研究所 の　ボスラッシュ部屋のうち横幅が画面1枚に収まる部屋(ブレイジンフリザード、チルドレイナラビッタ、デスタンツマンティスク、キュービットフォクスター戦) で使用
-NON_MATCH static void CameraMode3Callback(struct Camera* cam) {
-#if MODERN
+static void CameraMode3Callback(struct Camera* cam) {
   s32 zx, zy, tmp;
   Coords32 c, d, target;
   if (cam->isCallbackOnce == 0) {
@@ -277,31 +276,27 @@ NON_MATCH static void CameraMode3Callback(struct Camera* cam) {
     (cam->target).y = target.y;
     (cam->target).x = target.x;
   } else {
-    // 最大でも動くのは 4px
-    if ((cam->target).x + PIXEL(4) < target.x) {
-      (cam->target).x = (cam->target).x + PIXEL(4);
-    } else if ((cam->target).x - PIXEL(4) > target.x) {
-      (cam->target).x = (cam->target).x - PIXEL(4);
+    // Raised from PIXEL(4) to PIXEL(16) to keep up with Sonic's Spin Dash / top speed
+    if ((cam->target).x + PIXEL(16) < target.x) {
+      (cam->target).x = (cam->target).x + PIXEL(16);
+    } else if ((cam->target).x - PIXEL(16) > target.x) {
+      (cam->target).x = (cam->target).x - PIXEL(16);
     } else {
       (cam->target).x = target.x;
     }
 
-    // 7 : 1 の割合
+    // 3 : 1 vertical smoothing (faster tracking for Sonic jumps & Tails flight)
     if ((cam->target).y - target.y >= 0) {
-      (cam->target).y = ((cam->target).y * 7 + target.y) >> 3;
+      (cam->target).y = ((cam->target).y * 3 + target.y) >> 2;
     } else {
-      (cam->target).y = ((cam->target).y * 7 + target.y + 7) >> 3;
+      (cam->target).y = ((cam->target).y * 3 + target.y + 3) >> 2;
     }
   }
   focus(cam, cam->chaseMode);
-#else
-  INCCODE("asm/wip/CameraMode3Callback.inc");
-#endif
 }
 
 // 0x0801a9e0
-WIP static void CameraMode4Callback(struct Camera* cam) {
-#ifdef ALWAYS_FALSE
+static void CameraMode4Callback(struct Camera* cam) {
   s32 zx, zy, tmp;
   Coords32 c, d, target;
   if (cam->isCallbackOnce == 0) {
@@ -339,26 +334,23 @@ WIP static void CameraMode4Callback(struct Camera* cam) {
     (cam->target).y = target.y;
     (cam->target).x = target.x;
   } else {
-    // 最大でも動くのは 4px
-    if ((cam->target).x + PIXEL(4) < target.x) {
-      (cam->target).x = (cam->target).x + PIXEL(4);
-    } else if ((cam->target).x - PIXEL(4) > target.x) {
-      (cam->target).x = (cam->target).x - PIXEL(4);
+    // Raised from PIXEL(4) to PIXEL(16) to keep up with Sonic's Spin Dash / top speed
+    if ((cam->target).x + PIXEL(16) < target.x) {
+      (cam->target).x = (cam->target).x + PIXEL(16);
+    } else if ((cam->target).x - PIXEL(16) > target.x) {
+      (cam->target).x = (cam->target).x - PIXEL(16);
     } else {
       (cam->target).x = target.x;
     }
 
-    // 7 : 1 の割合
+    // 3 : 1 vertical smoothing (faster tracking for Sonic jumps & Tails flight)
     if ((cam->target).y - target.y >= 0) {
-      (cam->target).y = ((cam->target).y * 7 + target.y) >> 3;
+      (cam->target).y = ((cam->target).y * 3 + target.y) >> 2;
     } else {
-      (cam->target).y = ((cam->target).y * 7 + target.y + 7) >> 3;
+      (cam->target).y = ((cam->target).y * 3 + target.y + 3) >> 2;
     }
   }
   focus(cam, cam->chaseMode);
-#else
-  INCCODE("asm/wip/CameraMode4Callback.inc");
-#endif
 }
 
 static void CameraMode7Callback(struct Camera* _) {}

@@ -1,6 +1,7 @@
 #include "enemy.h"
 #include "global.h"
 #include "pickup.h"
+#include "sonic.h"
 #include "stagerun.h"
 #include "story.h"
 
@@ -42,18 +43,11 @@ u32 TryDropItem(u32 table, Coords32* c) {
     return TRUE;
   }
 
-  if (FLAG(gCurStory.s.gameflags, IN_CYBERSPACE)) table = 8;
-  if (FLAG(gCurStory.s.gameflags, DYLPHINA_ENABLED)) table = 5;
-
-  for (n = 0; n < 6; n++) {
-    if (rng < sItemDropRates[table][n]) {
-      break;
-    }
+  // Sonic port: enemies drop bouncing SA1 Rings instead of MMZ3 energy capsules
+  if (c != NULL) {
+    Sonic_SpawnDroppedRings(c, 2);
   }
-  if (n != 0) {
-    CreatePickupItem(n - 1, c, 0);
-  }
-  return n;
+  return 1;
 }
 
 NAKED void TryDropZakoDisk(struct Enemy* p, Coords32* c) {

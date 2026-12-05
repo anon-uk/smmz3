@@ -384,22 +384,50 @@ def build_hud_section(sa1_pal_rgb):
                         tiles.append((c0 & 0xF) | ((c1 & 0xF) << 4))
     else:
         tiles.extend(bytes(128))
-    # 46..49: Ring icon (2x2 tiles from SA1 a0707_f000.png)
-    ring_icon_path = os.path.join(TILES_DIR, "a0707_f000.png")
-    if os.path.exists(ring_icon_path):
-        tiles.extend(extract_sa1_icon_2x2(ring_icon_path, sa1_pal_rgb))
+    # 46..49: Tails life icon (2x2 tiles cropped from Tails' head in SA1 a0099_f000.png)
+    tails_pal_rgb = load_jasc_pal(os.path.join(SA2_REF, "graphics/sa1/obj_palettes/pal_002.pal"))
+    tails_head_path = os.path.join(TILES_DIR, "a0099_f000.png")
+    if os.path.exists(tails_head_path):
+        im = Image.open(tails_head_path)
+        px = im.load()
+        iw, ih = im.size
+        min_x, min_y, max_x, max_y = iw, ih, -1, -1
+        for y in range(ih):
+            for x in range(iw):
+                if (px[x, y] & 0xF) != 0:
+                    min_x = min(min_x, x); min_y = min(min_y, y)
+                    max_x = max(max_x, x); max_y = max(max_y, y)
+        head_h = min(18, max_y - min_y + 1)
+        head_w = min(20, max_x - min_x + 1)
+        grid = [[0]*16 for _ in range(16)]
+        for y in range(16):
+            for x in range(16):
+                sx = min_x + ((15 - x) * head_w) // 16
+                sy = min_y + (y * head_h) // 16
+                if 0 <= sx < iw and 0 <= sy < ih:
+                    idx = px[sx, sy] & 0xF
+                    if idx != 0:
+                        r, g, b = tails_pal_rgb[idx]
+                        grid[y][x] = map_pal_color_to_hud(r, g, b)
+        for ty in (0, 8):
+            for tx in (0, 8):
+                for py in range(8):
+                    for px_i in range(0, 8, 2):
+                        c0 = grid[ty + py][tx + px_i]
+                        c1 = grid[ty + py][tx + px_i + 1]
+                        tiles.append((c0 & 0xF) | ((c1 & 0xF) << 4))
     else:
         tiles.extend(bytes(128))
 
     lines = []
     lines.append("\n@ ==========================================")
-    lines.append("@ Sonic Advance 1 HUD Tiles & Palette (BG0 tile 704 = 0x2C0, pal 15)")
+    lines.append("@ Sonic Advance 1 HUD Tiles & Palette (BG0 tile 624 = 0x270, pal 15)")
     lines.append("@ ==========================================")
     lines.append(".balign 4, 0")
     lines.append(".global gSonicHudGraphic")
     lines.append("gSonicHudGraphic:")
     lines.append("\t.4byte gSonicHudTiles-.")
-    lines.append(f"\t.4byte {len(tiles)} | (704 << 22)")
+    lines.append(f"\t.4byte {len(tiles)} | (624 << 22)")
     lines.append(f"\t.2byte {len(tiles)//4}, 0 @ BPP4")
     lines.append(".global gSonicHudPalette")
     lines.append("gSonicHudPalette:")
@@ -420,10 +448,80 @@ def build_hud_section(sa1_pal_rgb):
     lines.append(".balign 4, 0")
     return "\n".join(lines)
 
+def build_ringbox_sprite(sa1_pal_rgb):
+    """Build a crisp 16x16 SA1 Ring Box monitor sprite using gSonicSpritePalette."""
+    # Draw a classic Sonic Item Box (metallic gray frame + dark screen + golden ring inside)
+    # Using Sonic pal_000 indices:
+    #  0=trans, 1=light gray(180), 4=dark blue/outline, 6=pale yellow, 7=gold yellow,
+    #  8=brown/gold shadow, 12=dark charcoal(32), 13=white, 14=mid gray(115)
+    grid = [[0]*16 for _ in range(16)]
+    for y in range(16):
+        for x in range(16):
+            if y == 0 or y == 15 or x == 0 or x == 15:
+                grid[y][x] = 12  # black outline
+            elif y == 1 or x == 1:
+                grid[y][x] = 13  # white bevel highlight
+            elif y == 14 or x == 14 or y == 13:
+                grid[y][x] = 14  # gray bevel shadow
+            elif y == 2 or x == 2 or x == 13 or y == 12:
+                grid[y][x] = 1   # metallic gray casing
+            else:
+                grid[y][x] = 12  # dark CRT screen
+    # Draw golden Ring inside screen (center 7.5, 7.0, radius ~3.5)
+    ring_pixels = [
+        (6,4,6),(7,4,7),(8,4,7),(9,4,6),
+        (5,5,7),(6,5,6),(9,5,7),(10,5,8),
+        (5,6,7),(10,6,8),
+        (5,7,7),(10,7,8),
+        (5,8,8),(10,8,8),
+        (5,9,8),(6,9,7),(9,9,8),(10,9,8),
+        (6,10,8),(7,10,7),(8,10,8),(9,10,8),
+    ]
+    for rx, ry, col in ring_pixels:
+        grid[ry][rx] = col
+
+    # Encode 16x16 -> 4 tiles (128 bytes)
+    sb = bytearray()
+    for ty in (0, 8):
+        for tx in (0, 8):
+            for py in range(8):
+                for px_i in range(0, 8, 2):
+                    c0 = grid[ty + py][tx + px_i]
+                    c1 = grid[ty + py][tx + px_i + 1]
+                    sb.append((c0 & 0xF) | ((c1 & 0xF) << 4))
+
+    lines = []
+    lines.append("\n@ ==========================================")
+    lines.append("@ SA1 Ring Box Monitor Sprite (16x16, 4 tiles)")
+    lines.append("@ ==========================================")
+    lines.append(".balign 4, 0")
+    lines.append(".global gSonicGraphicHeader_RINGBOX")
+    lines.append("gSonicGraphicHeader_RINGBOX:")
+    lines.append("\t.4byte gSonicSheet_RINGBOX_0-.")
+    lines.append(f"\t.4byte {len(sb)} | (0 << 22)")
+    lines.append(f"\t.2byte {len(sb)//4}, 0 @ BPP4")
+    lines.append(".balign 4, 0")
+    lines.append("gSonicSheet_RINGBOX_0:")
+    for off in range(0, len(sb), 16):
+        chunk = sb[off:off+16]
+        lines.append("\t.byte " + ",".join(f"0x{b:02x}" for b in chunk))
+    lines.append(".balign 4, 0")
+    lines.append(".global gSonicMetaSprite_RINGBOX")
+    lines.append("gSonicMetaSprite_RINGBOX:")
+    lines.append("\t.2byte 4")
+    lines.append("\t.byte 1, 0")
+    # 16x16 (size_idx=1), tile 0, x=-8 (0xF8), y=-12 (0xF4 -> feet +4)
+    lines.append("\t.2byte 0x1000")
+    lines.append("\t.byte 248, 244")
+    lines.append(".balign 4, 0")
+    return "\n".join(lines)
+
 def main():
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     sa1_pal_rgb = load_jasc_pal(PAL_PATH)
     sa1_pal_555 = [rgb_to_rgb555(r, g, b) for r, g, b in sa1_pal_rgb]
+    tails_pal_rgb = load_jasc_pal(os.path.join(SA2_REF, "graphics/sa1/obj_palettes/pal_002.pal"))
+    tails_pal_555 = [rgb_to_rgb555(r, g, b) for r, g, b in tails_pal_rgb]
 
     out = []
     out.append("@ Auto-generated by tools/convert_sa1_assets.py from SAT-R/sa2 (SA1)")
@@ -433,8 +531,12 @@ def main():
     out.append(".global gSonicSpritePalette")
     out.append("gSonicSpritePalette:")
     out.append("\t.2byte " + ",".join(f"0x{c:04x}" for c in sa1_pal_555))
+    out.append(".balign 4, 0")
+    out.append(".global gTailsSpritePalette")
+    out.append("gTailsSpritePalette:")
+    out.append("\t.2byte " + ",".join(f"0x{c:04x}" for c in tails_pal_555))
 
-    anims = [
+    sonic_anims = [
         ("IDLE",       0,  13, [70, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], True,  False),
         ("WALK",       4,   8, [5], True,  False),
         ("RUN",        5,   4, [3], True,  False),
@@ -453,9 +555,30 @@ def main():
         ("RING",     707,   4, [4], True,  True),
     ]
 
-    for name, aid, mf, durs, loop, cy in anims:
+    tails_anims = [
+        ("TAILS_IDLE",     99,  8, [10], True,  False),
+        ("TAILS_WALK",    103,  8, [5],  True,  False),
+        ("TAILS_RUN",     104,  4, [3],  True,  False),
+        ("TAILS_SPIN",    107,  4, [2],  True,  True),
+        ("TAILS_SPINDASH",117,  6, [2],  True,  False),
+        ("TAILS_BRAKE",   108,  4, [4],  False, False),
+        ("TAILS_CROUCH",  101,  4, [4],  False, False),
+        ("TAILS_FALL",    109,  6, [4],  True,  False),
+        ("TAILS_SWIPE",   145,  8, [2],  False, False),
+        ("TAILS_SLIDE",   108,  4, [3],  False, False),
+        ("TAILS_FLY",     155,  8, [2],  True,  False),
+        ("TAILS_HURT",    116,  2, [6],  True,  False),
+        ("TAILS_DEAD",    120,  5, [5],  False, False),
+        ("TAILS_WALL",    136,  4, [6],  True,  False),
+        ("TAILS_DOOR",    128,  3, [6],  False, False),
+    ]
+
+    for name, aid, mf, durs, loop, cy in sonic_anims:
+        out.append(convert_animation(name, aid, mf, durs, loop=loop, center_y=cy))
+    for name, aid, mf, durs, loop, cy in tails_anims:
         out.append(convert_animation(name, aid, mf, durs, loop=loop, center_y=cy))
 
+    out.append(build_ringbox_sprite(sa1_pal_rgb))
     out.append(build_hud_section(sa1_pal_rgb))
 
     with open(OUT_PATH, "w") as f:
