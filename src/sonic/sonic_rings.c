@@ -125,10 +125,12 @@ void Sonic_ScatterRings(struct Zero* z) {
   s32 count = (s32)gSonic.rings;
   s32 i;
 
+  // Cap ring loss per hit to SONIC_MAX_SCATTER_RINGS (16) so players with
+  // lots of rings don't lose all of them on a single hit!
   if (count > SONIC_MAX_SCATTER_RINGS) {
     count = SONIC_MAX_SCATTER_RINGS;
   }
-  gSonic.rings = 0;
+  gSonic.rings -= (u16)count;
 
   for (i = 0; i < SONIC_MAX_SCATTER_RINGS; i++) {
     gSonic.scatteredRings[i].active = FALSE;
@@ -316,16 +318,22 @@ void Sonic_UpdateScatteredRings(struct Zero* z) {
 // - Bounces Sonic upward if broken from midair + spawns rising Ring icon + 10 Rings!
 // ============================================================================
 void Sonic_UpdateRingBoxes(struct Zero* z) {
-  s32 i;
+  struct EntityHeader* h = gPickupHeaderPtr;
+  struct Entity* e;
+  s32 sprIdx = 0;
   bool8 anyBox = FALSE;
 
-  for (i = 0; i < 10; i++) {
-    Pickup* p = &gPickups[i];
+  if (h == NULL) {
+    return;
+  }
+
+  for (e = h->head; (e != (struct Entity*)&h->tail) && (e != NULL) && (sprIdx < 10); e = e->next) {
+    Pickup* p = (Pickup*)e;
     u8 itemID;
     s32 dx;
     s32 dy;
 
-    if (p->mode[0] == 0) {
+    if (p->mode[0] != ENTITY_UPDATE) {
       continue;
     }
     // Pickup id 0 is MapItem; work[0] 0..2 are Life Energy (small/med/large)
@@ -341,17 +349,18 @@ void Sonic_UpdateRingBoxes(struct Zero* z) {
     // Hide vanilla MMZ3 health pack sprite & disable its vanilla auto-pickup collision
     p->flags &= ~(DISPLAY | COLLIDABLE);
 
-    InitNonAffineSprite(&sRingBoxSprites[i], (struct MetaspriteHeader*)gSonicMetaSprite_RINGBOX, &p->coord);
-    sRingBoxSprites[i].spriteIdx = 0;
-    sRingBoxSprites[i].oam.tileNum = SONIC_RINGBOX_VRAM_TILE;
-    sRingBoxSprites[i].oam.paletteNum = SONIC_RING_PAL_ID;
-    sRingBoxSprites[i].oam.priority = 1;
-    sRingBoxSprites[i].xflip = FALSE;
-    sRingBoxSprites[i].yflip = FALSE;
+    InitNonAffineSprite(&sRingBoxSprites[sprIdx], (struct MetaspriteHeader*)gSonicMetaSprite_RINGBOX, &p->coord);
+    sRingBoxSprites[sprIdx].spriteIdx = 0;
+    sRingBoxSprites[sprIdx].oam.tileNum = SONIC_RINGBOX_VRAM_TILE;
+    sRingBoxSprites[sprIdx].oam.paletteNum = SONIC_RING_PAL_ID;
+    sRingBoxSprites[sprIdx].oam.priority = 1;
+    sRingBoxSprites[sprIdx].xflip = FALSE;
+    sRingBoxSprites[sprIdx].yflip = FALSE;
 
     if (gStageRun.renderer != NULL) {
-      Renderer_SendTask(gStageRun.renderer, (void*)&sRingBoxSprites[i], 1, 8);
+      Renderer_SendTask(gStageRun.renderer, (void*)&sRingBoxSprites[sprIdx], 1, 8);
     }
+    sprIdx++;
 
     if ((z == NULL) || (gSonic.state == SM_DEAD)) {
       continue;
@@ -364,11 +373,11 @@ void Sonic_UpdateRingBoxes(struct Zero* z) {
 
     if ((dx < PIXEL(16)) && (dy < PIXEL(20))) {
       if (Sonic_IsAttacking()) {
-        // Break the Ring Box!
+        // Break the Ring Box cleanly via ENTITY_DIE (MapItem_Die calls EXIT_BODY + DeleteEntity)!
         spawnRingBoxPopup(&p->coord);
         Sonic_AddRings(z, 10);
         PlaySound(SE_ZAKO_STUN);
-        SET_ITEM_ROUTINE(p, ENTITY_EXIT);
+        SET_ITEM_ROUTINE(p, ENTITY_DIE);
 
         // Bounce Sonic upward if broken while airborne!
         if ((z->s).mode[1] == ZERO_AIR) {

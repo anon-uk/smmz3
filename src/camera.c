@@ -246,6 +246,10 @@ static void CameraMode3Callback(struct Camera* cam) {
     cam->counter = 0;
     cam->isCallbackOnce++;
   }
+  if (cam->player == NULL) {
+    focus(cam, cam->chaseMode);
+    return;
+  }
   zx = (cam->player)->x + cam->dx;
   zy = (cam->player)->y + cam->dy;
 
@@ -302,6 +306,10 @@ static void CameraMode4Callback(struct Camera* cam) {
   if (cam->isCallbackOnce == 0) {
     cam->counter = 0;
     cam->isCallbackOnce++;
+  }
+  if (cam->player == NULL) {
+    focus(cam, cam->chaseMode);
+    return;
   }
   zx = (cam->player)->x + cam->dx;
   zy = (cam->player)->y + cam->dy;

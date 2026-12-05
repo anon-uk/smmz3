@@ -210,6 +210,14 @@ void Sonic_UpdateAnim(struct Zero* z) {
     gSonic.animId = animId;
   }
 
+  // Guard: if a stage cutscene/script overwrote Zero's motion table with a vanilla
+  // animation, immediately restore Sonic's table to prevent out-of-bounds spriteIdx!
+  if ((z->s).motion.table != sSonicAnimSeqs[animId]) {
+    ResetAnimState(&(z->s).motion, sSonicAnimSeqs[animId]);
+    SetAnimSubID(&(z->s).motion, 0);
+    gSonic.animTexture = 0xFF;
+  }
+
   StepAnimState(&(z->s).motion);
   spriteIdx = (z->s).motion.table[(z->s).motion.id][(z->s).motion.cmdIdx].param;
   spr->spriteIdx = spriteIdx;
@@ -347,7 +355,7 @@ static struct Entity* findHomingTarget(struct Zero* z) {
   s32 zy = (z->s).coord.y - PIXEL(14);
   s32 dir = gSonic.facingLeft ? -1 : 1;
 
-  for (hb = gCollisionManager.list[FACTION_ENEMY][DRP]; hb != NULL; hb = hb->next) {
+  for (hb = gCollisionManager.list[DRP][FACTION_ENEMY]; hb != NULL; hb = hb->next) {
     struct Body* b = hb->body;
     struct Entity* e;
     s32 dx;
