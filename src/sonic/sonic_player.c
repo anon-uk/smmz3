@@ -405,7 +405,8 @@ static metatile_attr_t landOnLadder(struct Zero* z, s32 prevY) {
 static metatile_attr_t floorPushout(struct Zero* z, const struct Rect* range) {
   s32 y = (z->s).coord.y;
   metatile_attr_t a = PushoutByFloor1(z, range, TRUE);
-  if (isLadderAttr(a) && isLadderAt((z->s).coord.x, (z->s).coord.y)) {
+  // pushout leaves the feet 1 subpixel above the tile it hit: probe that tile
+  if (isLadderAttr(a) && isLadderAt((z->s).coord.x, (z->s).coord.y + 1)) {
     (z->s).coord.y = y;
     return 0;
   }
