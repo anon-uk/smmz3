@@ -166,7 +166,9 @@ struct SonicState {
   u8 bossDropCount;
   u8 bossDropIDs[4];   // uniqueIDs of bosses that already dropped their reward
   u16 regenTimer;      // Auto-recover head chip
-  u8 rankBonusDone;    // ring bonus applied at mission clear
+  u8 rankBonusDone;
+  u8 dropDash;         // Drop Dash charge frames
+  u8 orbitShield;      // Orbit Shield: a hit can be blocked this life    // ring bonus applied at mission clear
   struct Collision attackCol[2];  // attack hitbox with the equipped chip's element/power
   u8 homingGrace;  // frames of contact-damage immunity after a homing attack
   u8 onRingBox;    // set by Sonic_UpdateRingBoxes while Sonic stands on a Ring Box
@@ -232,6 +234,11 @@ bool8 Sonic_CanAirAction(struct Zero* z);
 void Sonic_UpdateChips(struct Zero* z);
 bool8 Sonic_RingMagnet(struct Zero* z);
 bool8 Sonic_SpikeHit(struct Zero* z);
+u16 Sonic_StartRings(struct Zero* z);
+bool8 Sonic_HasEx(struct Zero* z, u8 id);
+bool8 Sonic_OrbitShieldBlock(struct Zero* z);
+#define SONIC_DROPDASH_CHARGE 20
+#define SONIC_DROPDASH_SPEED 0x0800
 extern const u8 gSonicMenuPortrait[];
 extern const u8 gSonicMenuPortrait_Pal[];
 

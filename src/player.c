@@ -126,21 +126,12 @@ void LoadShadowDashPalette(struct Zero* _, u32 c) {
 
 // --------------------------------------------
 
-/**
- * @retval TRUE: recovered
- * @retval FALSE: not recovered
- */
-bool8 UseSubtank(struct Zero* z) {
-  s16* hp = &(z->body).hp;
-  if (*hp >= (u8)GetMaxHP(z)) {
-    return FALSE;
-  }
-
-  *hp = *hp + 1;
+// Sonic's HP is always full: each Sub Tank point becomes a ring instead.
+// The menu stops when the tank is empty, so returning TRUE is safe.
+SONIC_TRAMPOLINE_GLOBAL(UseSubtank, SonicPatch_UseSubtank, 68);
+SONIC_PATCH bool8 SonicPatch_UseSubtank(struct Zero* z) {
+  Sonic_AddRings(z, 1);
   PlaySound(SE_HP_RECOVER);
-  if (*hp == (u8)GetMaxHP(z)) {
-    return FALSE;
-  }
   return TRUE;
 }
 

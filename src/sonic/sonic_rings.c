@@ -68,6 +68,8 @@ void Sonic_ResetStageObjects(void) {
   sRingVramFrame = 0;
   gSonic.bossDropCount = 0;
   gSonic.rankBonusDone = FALSE;
+  gSonic.orbitShield = TRUE;
+  gSonic.dropDash = 0;
   gSonic.regenTimer = 0;
   gSonic.airActionDouble = FALSE;
   sRingBoxVramLoaded = 0;
@@ -493,6 +495,9 @@ void Sonic_UpdateRingBoxes(struct Zero* z) {
 // ============================================================================
 void Sonic_TriggerHurt(struct Zero* z, bool8 hitFromRight) {
   if ((gSonic.invulnTimer > 0) || (gSonic.state == SM_HURT) || (gSonic.state == SM_DEAD)) {
+    return;
+  }
+  if (Sonic_OrbitShieldBlock(z)) {
     return;
   }
 

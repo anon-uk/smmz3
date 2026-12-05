@@ -18,16 +18,29 @@
 //       ULTIMA        Splash + Double + Shadow + Quick + Spike
 //
 // Bosses scatter rings and give a 1-up when defeated.
+// Cyber Elves: Sonic's HP is always full, so healing (life pickups, healing
+// elves, Sub Tanks) gives rings instead, and max-HP elves (Nurse, Martina)
+// raise the starting rings.
+// EX Skills (equipped in the menu) unlock Sonic upgrades:
+//   Laser Shot: Thunder Jump + ring magnet   Burst Shot: Fire Boost   Blizzard Arrow: Ice Stomp
+//   V-Shot: +50% homing range                Gale Attack: +25% top speed
+//   Sundering Fist: Drop Dash                Split Heavens: Rising Spin (Up+B)
+//   Throw Blade: +25% Spin Dash              Thousand Slash: faster homing
+//   Soul Launcher: +1 ring per hit           Crawl Shield: bigger Insta-Shield
+//   Orbit Shield: blocks one hit per life
 // Rank: each hit adds mission damage; rings held at clear refund it (see sonic.h).
 
 #include "sonic.h"
 
 #include "global.h"
+#include "definition.h"
+#include "zero.h"
 #include "score.h"
 #include "stagerun.h"
 #include "sound.h"
 #include "constants/armor.h"
 #include "constants/constants.h"
+#include "constants/exskill.h"
 
 #define HEAD_CHIP_AUTOCHARGE 1
 #define HEAD_CHIP_AUTORECOVER 2
@@ -40,9 +53,19 @@ bool8 Sonic_HasHead(struct Zero* z, u8 chip) {
   return ((z->unk_b4).status.head == chip) ? TRUE : FALSE;
 }
 
+bool8 Sonic_HasEx(struct Zero* z, u8 id) {
+  return ((z->unk_b4).status.exSkill & (1 << id)) ? TRUE : FALSE;
+}
+
 bool8 Sonic_HasBody(struct Zero* z, u8 chip) {
   u8 body = ((z->unk_b4).status.body);
   if (body == chip) {
+    return TRUE;
+  }
+  // The elemental buster EX Skills give the elemental moves too
+  if (((chip == BODY_CHIP_THUNDER) && Sonic_HasEx(z, EXSKILL_ID_LASER)) ||
+      ((chip == BODY_CHIP_FLAME) && Sonic_HasEx(z, EXSKILL_ID_BURST)) ||
+      ((chip == BODY_CHIP_ICE) && Sonic_HasEx(z, EXSKILL_ID_BLIZZ))) {
     return TRUE;
   }
   // Ultima body has every elemental move
@@ -149,8 +172,11 @@ static void updateRankBonus(void) {
   Sonic_AddScore(gSonic.rings * 100);
 }
 
+static void updateLifeRecover(struct Zero* z);
+
 void Sonic_UpdateChips(struct Zero* z) {
   updateRankBonus();
+  updateLifeRecover(z);
   if (gSonic.state == SM_DEAD) {
     return;
   }
@@ -192,5 +218,36 @@ bool8 Sonic_SpikeHit(struct Zero* z) {
   (z->s).mode[2] = 0;
   (z->body).invincibleTime = SONIC_INVULN_FRAMES;
   Sonic_PlaySfx(SONIC_SFX_HURT);
+  return TRUE;
+}
+
+// 10 rings, +5 for every 4 HP that elves add to Zero's 16 (Martina doubles it)
+u16 Sonic_StartRings(struct Zero* z) {
+  s32 extra = (s32)GetMaxHP(z) - 16;
+  if (extra < 0) {
+    extra = 0;
+  }
+  return SONIC_START_RINGS + (extra / 4) * 5;
+}
+
+// Healing requested by elves or pickups becomes rings
+static void updateLifeRecover(struct Zero* z) {
+  if (gLifeRecoverAmount != 0) {
+    Sonic_AddRings(z, (u16)gLifeRecoverAmount);
+    gLifeRecoverAmount = 0;
+    PlaySound(SE_HP_RECOVER);
+  }
+}
+
+// Orbit Shield EX Skill: the first hit of each life only costs the shield
+bool8 Sonic_OrbitShieldBlock(struct Zero* z) {
+  if (!Sonic_HasEx(z, EXSKILL_ID_ORBIT) || !gSonic.orbitShield) {
+    return FALSE;
+  }
+  gSonic.orbitShield = FALSE;
+  gSonic.invulnTimer = SONIC_INVULN_FRAMES / 2;
+  (z->body).hp = GetMaxHP(z);
+  (z->body).invincibleTime = SONIC_INVULN_FRAMES / 2;
+  PlaySound(SE_REFLECT_LASER);
   return TRUE;
 }

@@ -1,5 +1,6 @@
 #include "sonic.h"
 #include "constants/armor.h"
+#include "constants/exskill.h"
 
 #include "animation.h"
 #include "collision.h"
@@ -316,7 +317,13 @@ static const struct Collision* chipAttack(struct Zero* z, const struct Collision
 
 void Sonic_ApplyAttackHitbox(struct Zero* z) {
   if (gSonic.state == SM_INSTASHIELD) {
-    SetDDP(&z->body, chipAttack(z, sSonicInstaShieldCollision, 1));
+    const struct Collision* c = chipAttack(z, sSonicInstaShieldCollision, 1);
+    if (Sonic_HasEx(z, EXSKILL_ID_SWEEP)) {
+      // Crawl Shield: bigger Insta-Shield
+      gSonic.attackCol[0].range.w += gSonic.attackCol[0].range.w >> 1;
+      gSonic.attackCol[0].range.h += gSonic.attackCol[0].range.h >> 1;
+    }
+    SetDDP(&z->body, c);
   } else if (gSonic.state == SM_HOMING) {
     SetDDP(&z->body, chipAttack(z, sSonicHomingCollision, 1));
   } else if (Sonic_IsAttacking()) {
@@ -495,6 +502,7 @@ static struct Entity* findHomingTarget(struct Zero* z) {
   s32 zx = (z->s).coord.x;
   s32 zy = (z->s).coord.y - PIXEL(14);
   s32 dir = gSonic.facingLeft ? -1 : 1;
+  s32 range = Sonic_HasEx(z, EXSKILL_ID_VSHOT) ? (SONIC_HOMING_RANGE * 3 / 2) : SONIC_HOMING_RANGE;  // V-Shot
 
   for (hb = gCollisionManager.list[DRP][FACTION_ENEMY]; hb != NULL; hb = hb->next) {
     struct Body* b = hb->body;
@@ -513,10 +521,10 @@ static struct Entity* findHomingTarget(struct Zero* z) {
     if ((dx * dir) < -PIXEL(16)) {
       continue;
     }
-    if ((dx > SONIC_HOMING_RANGE) || (dx < -SONIC_HOMING_RANGE)) {
+    if ((dx > range) || (dx < -range)) {
       continue;
     }
-    if ((dy > SONIC_HOMING_RANGE) || (dy < -SONIC_HOMING_RANGE)) {
+    if ((dy > range) || (dy < -range)) {
       continue;
     }
 
@@ -575,9 +583,10 @@ void Sonic_Init(struct Zero* z) {
     gSonic.initialized = TRUE;
     gSonic.score = 0;
     Sonic_ResetStageState();
-  } else if (wasDead || (gSonic.rings < SONIC_START_RINGS)) {
-    // Always spawn with at least 10 Rings!
-    gSonic.rings = SONIC_START_RINGS;
+    gSonic.rings = Sonic_StartRings(z);
+  } else if (wasDead || (gSonic.rings < Sonic_StartRings(z))) {
+    // Always spawn with at least the starting Rings
+    gSonic.rings = Sonic_StartRings(z);
     gSonic.nextExtraLifeRings = 100;
   }
 
@@ -661,6 +670,9 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
     maxSpd += maxSpd >> 2;
     accel += accel >> 1;
   }
+  if (Sonic_HasEx(z, EXSKILL_ID_GALE)) {
+    maxSpd += maxSpd >> 2;  // Gale Attack: higher top speed
+  }
 
   gSonic.enemyChain = 0;
   gSonic.airActionUsed = FALSE;
@@ -689,6 +701,9 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
       s32 launch;
       if (idx > 8) idx = 8;
       launch = sSpinDashSpeeds[idx];
+      if (Sonic_HasEx(z, EXSKILL_ID_THROW)) {
+        launch += launch >> 2;  // Throw Blade: stronger Spin Dash
+      }
       gSonic.groundSpeed = gSonic.facingLeft ? -launch : launch;
       gSonic.state = SM_ROLL;
       gSonic.spindashRev = 0;
@@ -799,6 +814,14 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
   // 5. Normal Ground Movement
   if (jumpPressed) {
     startJump(z);
+    return;
+  }
+
+  if (atkPressed && ((held & DPAD_UP) != 0) && Sonic_HasEx(z, EXSKILL_ID_SPLIT)) {
+    // Split Heavens: Rising Spin, a high attacking jump
+    startJump(z);
+    (z->s).d.y = (SONIC_JUMP_FORCE * 3) / 2;
+    gSonic.jumpHeld = FALSE;
     return;
   }
 
@@ -983,8 +1006,9 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
       s32 dy = ty - ((z->s).coord.y - PIXEL(14));
       s32 distPx = isqrt32((dx >> 8) * (dx >> 8) + (dy >> 8) * (dy >> 8));
       if (distPx > 2) {
-        (z->s).d.x = ((dx >> 8) * SONIC_HOMING_SPEED) / distPx;
-        (z->s).d.y = ((dy >> 8) * SONIC_HOMING_SPEED) / distPx;
+        s32 spd = Sonic_HasEx(z, EXSKILL_ID_THOUSAND) ? (SONIC_HOMING_SPEED * 3 / 2) : SONIC_HOMING_SPEED;
+        (z->s).d.x = ((dx >> 8) * spd) / distPx;
+        (z->s).d.y = ((dy >> 8) * spd) / distPx;
         gSonic.facingLeft = (dx < 0);
       }
     }
@@ -1103,6 +1127,17 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
     }
   }
 
+  // Sundering Fist (SMASH): Drop Dash. Release A after the jump, then hold it
+  // again; landing with a full charge launches a roll.
+  if (Sonic_HasEx(z, EXSKILL_ID_SMASH) && !gSonic.jumpHeld && jumpHeld &&
+      ((gSonic.state == SM_JUMP) || (gSonic.state == SM_INSTASHIELD))) {
+    if (gSonic.dropDash < 255) {
+      gSonic.dropDash++;
+    }
+  } else if (!jumpHeld) {
+    gSonic.dropDash = 0;
+  }
+
   // SA1 Air Horizontal Acceleration
   if (left && !right) {
     gSonic.facingLeft = TRUE;
@@ -1151,6 +1186,24 @@ apply_air_motion:
     } else {
       gSonic.groundSpeed = (gSonic.state == SM_STOMP) ? 0 : (z->s).d.x;
       (z->s).d.y = 0;
+      if (gSonic.dropDash >= SONIC_DROPDASH_CHARGE) {
+        s32 dir = gSonic.facingLeft ? -1 : 1;
+        if ((held & DPAD_LEFT) != 0) dir = -1, gSonic.facingLeft = TRUE;
+        if ((held & DPAD_RIGHT) != 0) dir = 1, gSonic.facingLeft = FALSE;
+        gSonic.groundSpeed = dir * SONIC_DROPDASH_SPEED;
+        gSonic.dropDash = 0;
+        gSonic.ladderDrop = FALSE;
+        gSonic.airActionUsed = FALSE;
+        gSonic.homingTarget = NULL;
+        gSonic.enemyChain = 0;
+        (z->s).mode[1] = ZERO_GROUND;
+        (z->s).mode[2] = 0;
+        z->isGround = TRUE;
+        gSonic.state = SM_ROLL;
+        Sonic_PlaySfx(SONIC_SFX_SPINDASH);
+        return;
+      }
+      gSonic.dropDash = 0;
       gSonic.ladderDrop = FALSE;
       gSonic.airActionUsed = FALSE;
       gSonic.homingTarget = NULL;
@@ -1360,6 +1413,9 @@ void Sonic_OnCollision(struct Zero* z, struct Body* body) {
       }
 
       // Rings for a kill come from the enemy's own death drop (TryDropItem)
+      if (Sonic_HasEx(z, EXSKILL_ID_SOUL) && (gSonic.hitBounceTimer == 0)) {
+        Sonic_AddRings(z, 1);  // Soul Launcher: a ring per hit
+      }
 
       // Bounce upward if airborne!
       if ((z->s).mode[1] == ZERO_AIR) {
