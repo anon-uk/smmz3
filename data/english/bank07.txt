@@ -1,41 +1,41 @@
-0	{f3}むOperator:\nMr. Zero！▼You can burn away\nthe ivy with Flame-\nbased attacks.▼The Recoil Rod{d0}s\ncharge attack can\ndestroy things too.▼Keep that in mind.
+0	{f3}むOperator:\nMr. Zero！▼You can burn away\nthe ivy with Flame-\nbased attacks.▼The Recoil Rod's\ncharge attack can\ndestroy things too.▼Keep that in mind.
 1	{f3}CI can cut anything\nwith my beautiful\nscythe！▼Chikachikachika！
 2	{f3}BChikachika...▼Even if you defeat\nme here...▼My associates will\ncut the old chains\nthat bind the world.▼And build...\nA new order...\nLord Weeeeiil！！！
 3	{f3}もMaaama.\nMaaama.
 4	{f3}もMaaama.\nMaaama.
-5	{f3}もHey{e8} Prea.\nMama{d0}s not here.
-6	{f3}ゅThat{d0}s right{e8} Crea.\nMama{d0}s not here.
-7	{f3}もHey{e8} Prea.\nLet{d0}s look a little\nfarther inside.
-8	{f3}ゅThat{d0}s right{e8} Crea.\nLet{d0}s look a little\nfarther inside.
+5	{f3}もHey{e8} Prea.\nMama's not here.
+6	{f3}ゅThat's right{e8} Crea.\nMama's not here.
+7	{f3}もHey{e8} Prea.\nLet's look a little\nfarther inside.
+8	{f3}ゅThat's right{e8} Crea.\nLet's look a little\nfarther inside.
 9	{f3}3...▼Those must be...
-10	{f3} Ciel: Zero！ I{d0}ve picked▼up some Baby Elf readings▼on that portable scanner▼I gave you！ They may be the▼same ones I was studying...
+10	{f3} Ciel: Zero！ I've picked▼up some Baby Elf readings▼on that portable scanner▼I gave you！ They may be the▼same ones I was studying...
 11	{f3}3Their mother...▼They must be looking\nfor the Dark Elf.
 12	{f3} Ciel: Hey Zero{e8} can you▼protect those babies？
-13	{f3}3Alright.▼I{d0}ll find them.
+13	{f3}3Alright.▼I'll find them.
 14	{f3} Ciel: Thank you{e8} Zero...
 15	{f3}もWho are you？▼You smell like Mama.
 16	{f3}ゅWho are you？▼You smell like us.
 17	{f3}SChikachika...▼So these are Baby\nElves？▼Lord Weil ordered me\nto find them.▼They really are just\nlittle elves. Are\nthey useful？
 18	{f3}3Hand over the\nBaby Elves.
 19	{f3}もOh{e8} I know him！▼He pushed Mama\naround！
-20	{f3}ゅI know him{e8} too！▼That{d0}s the guy who\npushed Mama around\na century ago！
+20	{f3}ゅI know him{e8} too！▼That's the guy who\npushed Mama around\na century ago！
 21	{f3}もYou faker！
 22	{f3}ゅYou faker！
-23	{f3}3Hmm？▼{f3}SChikachika...\nShut up{e8} you Baby\nElves！▼If you don{d0}t wanna\nget chopped up{e8} go\ninto that room！
+23	{f3}3Hmm？▼{f3}SChikachika...\nShut up{e8} you Baby\nElves！▼If you don't wanna\nget chopped up{e8} go\ninto that room！
 24	{f3}もWaaaaaah！
 25	{f3}ゅWaaaaaah！
-26	{f3}SThose two belong\nto Lord Weil. You\ncan{d0}t have them.
-27	{f3}CI{d0}m Deathtanz\nMantisk{e8} one of\nWeil{d0}s Numbers.▼Now{e8} time to slice\nyou into ribbons！
-28	{f3}もWho are you{e8} mister？▼I{d0}ve seen you\nsomewhere before.
-29	{f3}ゅWho are you{e8} mister？▼I{d0}ve seen him\nsomewhere before{e8}\ntoo.
-30	{f3}wHeheheheheee...\nMy name is Weil.▼I{d0}m the one who\nmade your mother{e8}\nthe Dark Elf.▼You might think of\nme as your Grandpa.
-31	{f3}もPrea{e8} did you hear\nthat？▼He{d0}s our Grandpa！
-32	{f3}ゅI heard{e8} Crea！▼He{d0}s our Grandpa！
-33	{f3}wI{d0}m looking for the\nDark Elf{e8} too.▼I need your help.▼You should come with\nme to Neo Arcadia.▼I{d0}ll give you new\npowers{e8} and a new\nbody...
-34	{f3}もOkay！ Let{d0}s go{e8}\nPrea！
-35	{f3}ゅOkay！ Let{d0}s go{e8}\nCrea！
+26	{f3}SThose two belong\nto Lord Weil. You\ncan't have them.
+27	{f3}CI'm Deathtanz\nMantisk{e8} one of\nWeil's Numbers.▼Now{e8} time to slice\nyou into ribbons！
+28	{f3}もWho are you{e8} mister？▼I've seen you\nsomewhere before.
+29	{f3}ゅWho are you{e8} mister？▼I've seen him\nsomewhere before{e8}\ntoo.
+30	{f3}wHeheheheheee...\nMy name is Weil.▼I'm the one who\nmade your mother{e8}\nthe Dark Elf.▼You might think of\nme as your Grandpa.
+31	{f3}もPrea{e8} did you hear\nthat？▼He's our Grandpa！
+32	{f3}ゅI heard{e8} Crea！▼He's our Grandpa！
+33	{f3}wI'm looking for the\nDark Elf{e8} too.▼I need your help.▼You should come with\nme to Neo Arcadia.▼I'll give you new\npowers{e8} and a new\nbody...
+34	{f3}もOkay！ Let's go{e8}\nPrea！
+35	{f3}ゅOkay！ Let's go{e8}\nCrea！
 36	{f3}3Wait！
 37	{f3}3Darn...▼Ciel{e8} can you follow\ntheir readings？
-38	{f3} Ciel: I{d0}m sorry{e8} Zero.▼That won{d0}t be possible▼with your scanner.
+38	{f3} Ciel: I'm sorry{e8} Zero.▼That won't be possible▼with your scanner.
 39	{f3}3...
 40	{f3} Operator: Mr. Zero{e8}▼please return to base.▼Commencing transfer.

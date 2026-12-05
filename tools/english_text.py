@@ -40,6 +40,9 @@ def load_charmap():
             dec.setdefault(int(m.group(2), 16), m.group(1))
     for i in range(26):
         dec[0x25 + i] = chr(ord("a") + i)
+    # the US font draws these codes as ASCII punctuation
+    dec[0xD0] = "'"
+    dec[0xD5] = ","
     # keep only characters that map back to one byte
     seen = {}
     for b, c in dec.items():

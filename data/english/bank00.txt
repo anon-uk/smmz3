@@ -15,14 +15,14 @@
 14	{f3}ま{fa}Your orders{e8} please.\n  Select mission\n  Transfer back
 15	{f3}ま{fa}Your orders{e8} please.\n  Select mission\n  Transfer back
 16	{f3}ま{fa}Displaying the\navailable missions:
-17	{f3}ま{fb}All right{e8} let{d0}s\nlook at something\nelse.
+17	{f3}ま{fb}All right{e8} let's\nlook at something\nelse.
 18	{f3}ま{fb}These are the only\navailable missions.\nReturn when ready.
 19	{f3}1{fb}
 20	{f3}ぽ{fb}The Neo Arcadian\narmy is building up\nat the base in Aegis▼Volcano.▼We do not know what\ntheir intention is.
 21	{f3}ま{fb}Do some scouting？\n  YES\n  NO
-22	{f3}ぽ{fb}We{d0}ve verified a\nreading similar to\nthe Dark Elf on the▼ruins of an inter-\ncontinental oceanic\nhighway...▼We have verified\nthat Neo Arcadia\nis pursuing this.▼We believe it will\ntake some time for\nthem to reach the▼source of this\nreading.▼If possible{e8} you\nshould verify\nthis signal{e8}▼and if it is indeed\nthe Dark Elf{e8}\nprotect it.
+22	{f3}ぽ{fb}We've verified a\nreading similar to\nthe Dark Elf on the▼ruins of an inter-\ncontinental oceanic\nhighway...▼We have verified\nthat Neo Arcadia\nis pursuing this.▼We believe it will\ntake some time for\nthem to reach the▼source of this\nreading.▼If possible{e8} you\nshould verify\nthis signal{e8}▼and if it is indeed\nthe Dark Elf{e8}\nprotect it.
 23	{f3}ま{fb}Do you accept？\n  YES\n  NO
-24	{f3}ぽ{fb}We have discovered a\nNeo Arcadian weapons\nfactory.▼They are fixing and\nrefitting broken\nweaponry.▼It seems this is\nmore efficient than\nmaking new ones.▼They have doubled\nweapon production\nrecently.▼Destroy this factory\nto cut Neo Arcadia{d0}s\nmilitary power.
+24	{f3}ぽ{fb}We have discovered a\nNeo Arcadian weapons\nfactory.▼They are fixing and\nrefitting broken\nweaponry.▼It seems this is\nmore efficient than\nmaking new ones.▼They have doubled\nweapon production\nrecently.▼Destroy this factory\nto cut Neo Arcadia's\nmilitary power.
 25	{f3}ま{fb}Do you accept？\n  YES\n  NO
 26	{f3}ぽ{fb}This was a resi-\ndential area where\nhumans once lived.▼We sent some people\nto investigate...▼And received news\nthat Dark Elf may\nhave been seen.▼For some reason{e8} we\nare unable to scan\nthis area.▼We would like you to\ngo there to investi-\ngate first-hand.
 27	{f3}ま{fb}Can you investigate？\n  YES\n  NO
@@ -32,13 +32,13 @@
 31	{f3}ま{fb}Can you intercept？\n  YES\n  NO
 32	{f3}ぽ{fb}We have detected\nNeo Arcadian units\nmoving through the▼northern tundra...▼The enemy is\nconstructing a\nfrontline base.▼There seems to be a\nreasonable amount of\ntime left to act.
 33	{f3}ま{fb}Can you intercept？\n  YES\n  NO
-34	{f3}ぽ{fb}We have analyzed the\nenemy{d0}s movements...▼As a result{e8} we have\nsucceeded in\ndetermining the▼location of the Neo\nArcadian HQ.▼It seems that Copy X\nand Weil are\ncommanding the▼entire army from\nthis base.▼{f3}3{fb}If you strike here{e8}\nyou may be able to\nstop Neo Arcadia.
+34	{f3}ぽ{fb}We have analyzed the\nenemy's movements...▼As a result{e8} we have\nsucceeded in\ndetermining the▼location of the Neo\nArcadian HQ.▼It seems that Copy X\nand Weil are\ncommanding the▼entire army from\nthis base.▼{f3}3{fb}If you strike here{e8}\nyou may be able to\nstop Neo Arcadia.
 35	{f3}ぽ{fb}Are you ready？\n  YES\n  NO
 36	{f3}ぽ{fb}This is a Neo\nArcadian energy\nplant. It is▼currently shut.▼What is so important\nthat they had to\nshut down the plant▼in the middle of an\nenergy crisis？▼The place was shut\ndown around the time\nWeil appeared{e8} so it▼bears investigation.
 37	{f3}ま{fb}Can you investigate？\n  YES\n  NO
 38	{f3}ぽ{fb}Containers have\nfallen out of a\nspace ship{e8}▼which fell onto\nsnowy plains.▼It is possible that\nthey contain data\nabout Omega or Weil.▼We sent a scouting\nparty{e8} but the\nNeo Arcadian forces▼are too strong{e8} and\nthey cannot pass.▼We would like you to\nreinforce them{e8} and\nretrieve the data.
 39	{f3}ま{fb}Do you accept？\n  YES\n  NO
-40	{f3}ぽ{fb}The ruins of an\nancient library have\nbeen found.▼It{d0}s completely\nsoaked inside{e8} but\nthere may still be▼some data around.▼We{d0}d like you to\nsearch for data on\nWeil or Omega.
+40	{f3}ぽ{fb}The ruins of an\nancient library have\nbeen found.▼It's completely\nsoaked inside{e8} but\nthere may still be▼some data around.▼We'd like you to\nsearch for data on\nWeil or Omega.
 41	{f3}ま{fb}Do you accept？\n  YES\n  NO
 42	{f3}ぽ{fb}Neo Arcadia has\ncompleted a giant\nelevator.▼We do not know its\npurpose.▼They are bringing\nsomething up from\ndeep underground.
 43	{f3}ま{fb}Can you investigate？\n  YES\n  NO
@@ -75,7 +75,7 @@
 74	{f3}ぜZero... Be careful.
 75	{f3}ぜZero...
 76	{f3}ぜZero...▼Come back safely...\nOkay？
-77	{f3}ぜDon{d0}t do anything\ndangerous{e8} Zero...
+77	{f3}ぜDon't do anything\ndangerous{e8} Zero...
 78	{f3}ぜZero...▼Come back safely...
 79	{f3}ぜZerrroooo！
 80	{f3}まTransferring...\nTwo...\nOne...
@@ -89,17 +89,17 @@
 88	{f3}ぜWhat should I do？▼{f3}4Well{e8} for now...▼Not letting Neo\nArcadia have the\nDark Elf...▼That would be\npriority number one.▼{f3}まI will calculate\nour best course of\naction{e8} giving▼priority to the\nsearch for the\nDark Elf.▼I will report to\nMs. Ciel as soon as\nthe results are in.
 89	{f3}ぜWhat should I do？▼{f3}4Well{e8} for now...▼Not letting Neo\nArcadia have the\nDark Elf...▼That would be\npriority number one.▼{f3}まI will calculate\nour best course of\naction{e8} giving▼priority to the\nsearch for the\nDark Elf.▼I will report to\nMs. Ciel as soon as\nthe results are in.
 90	{f3}ぜThank you{e8} Zero.▼We failed to destroy\nthe missile{e8}▼but I believe we\nsucceeded in\ndelaying its▼construction.▼I will analyze the\nroute to the missile\nfactory as quickly▼as possible.▼Please wait a bit\nlonger{e8} okay？
-91	{f3}ぜZero{e8} I{d0}m sorry.▼You risked your life\nto go after the Dark\nElf...▼But the Dark Elf was\ntoo fast{e8} and we\nlost sight of it.▼I scanned that area\nagain{e8}▼but there{d0}s no\nreading anywhere\nin the vicinity.▼I know an apology is\nnot enough{e8} but I am\ntruly sorry{e8} Zero.
+91	{f3}ぜZero{e8} I'm sorry.▼You risked your life\nto go after the Dark\nElf...▼But the Dark Elf was\ntoo fast{e8} and we\nlost sight of it.▼I scanned that area\nagain{e8}▼but there's no\nreading anywhere\nin the vicinity.▼I know an apology is\nnot enough{e8} but I am\ntruly sorry{e8} Zero.
 92	{f3}ぜZero... Thank you.▼That recycling plant\nwill be out of\noperation for some▼time{e8} I think.▼Thank you so much...
 93	{f3}ぜZero... Thank you.▼The reports of the\nDark Elf...▼They were really\nBaby Elf sitings...▼I wonder what Neo\nArcadia is planning\non doing with them.
 94	{f3}ぜThank you{e8} Zero.▼Now that they are\nwithout a leader{e8}\nthe Neo Arcadians in▼that area have\nretreated.▼Thank you so much...
 95	{f3}ぜThank you{e8} Zero.▼Now that they are\nwithout a leader{e8}\nthe Neo Arcadians in▼that area have\nretreated.▼Thank you so much...
 96	{f3}ぜThank you{e8} Zero.▼Now that they are\nwithout a leader{e8}\nthe Neo Arcadians in▼that area have\nretreated.▼Thank you so much...
 97	{f3}ぜWelcome back{e8} Zero.▼It appears that Weil\nwas attempting to\nmass-produce Baby▼Elves at that\nfactory.▼But I wonder...▼What was he planning\non doing with all\nthose Baby Elves？
-98	{f3}ぜZero... Thank you.▼I{d0}m analyzing all of\nthe data you\nrecovered for us.▼We may be able to\nfigure out what Weil\nis attempting to do{e8}▼by analyzing past\ndata.▼I{d0}ll do my best.
-99	{f3}ぜZero... Thank you.▼I{d0}m analyzing all of\nthe data you\nrecovered for us.▼We may be able to\nfigure out what Weil\nis attempting to do{e8}▼by analyzing past\ndata.▼I{d0}ll do my best.
+98	{f3}ぜZero... Thank you.▼I'm analyzing all of\nthe data you\nrecovered for us.▼We may be able to\nfigure out what Weil\nis attempting to do{e8}▼by analyzing past\ndata.▼I'll do my best.
+99	{f3}ぜZero... Thank you.▼I'm analyzing all of\nthe data you\nrecovered for us.▼We may be able to\nfigure out what Weil\nis attempting to do{e8}▼by analyzing past\ndata.▼I'll do my best.
 100	{f3}ぜThank you{e8} Zero.▼It looks like that\nelevator was being\nused to carry mass▼amounts of\nE-Crystals.▼But{e8} I wonder...▼What was Weil up to\nwith all that\nenergy？
-101	{f3}ぜZero{e8} it{d0}s great to\nsee you back safe.▼X just sent us some\nnew coordinates.▼Apparently{e8} they\nindicate where\nWeil and Omega are.▼This may be the last\nbattle...▼Come talk to me when\nyou are ready.
+101	{f3}ぜZero{e8} it's great to\nsee you back safe.▼X just sent us some\nnew coordinates.▼Apparently{e8} they\nindicate where\nWeil and Omega are.▼This may be the last\nbattle...▼Come talk to me when\nyou are ready.
 102	{f3}たWhat will it be？\n  Secret Disk\n  Talk
 103	{f3}1Boot completed.
 104	{f3}1Enter command.\n  Look something up\n  Transmission
@@ -129,9 +129,9 @@
 128	{f3}1{fb}You have a new friend some-\nwhere on the second floor\nof the Resistance Base.
 129	{f3}1{fb}The design of BusterShot\nbullets has changed.
 130	{f3}1{fb}The design of the Z Panels\nin the game has changed.
-131	{f3}1{fb}The design of Alouette{d0}s\nclothing has changed.
+131	{f3}1{fb}The design of Alouette's\nclothing has changed.
 132	{f3}1{fb}Attack of Animal elves\nArchim and Archil have\nincreased by {f2}1{f1}.
-133	{f3}1{fb}Zero{d0}s Defense is now\ndoubled.
+133	{f3}1{fb}Zero's Defense is now\ndoubled.
 134	{f3}1{fb}The design of the message\nwindow has changed.
 135	{f3}1{fb}The design of Life Energy\nhas changed.
 136	{f3}1{fb}Attack of Recoil Rod has\nincreased by {f2}1{f1}.
@@ -141,7 +141,7 @@
 140	{f3}1{fb}The design of the\nE-Crystals in the\ngame has changed.
 141	{f3}1{fb}Attack of S.Boomerang\nhas increased by {f2}1{f1}.
 142	{f3}1{fb}Attack of Animal elves\nBeetack and Beenipe have\nincreased by {f2}1{f1}.
-143	{f3}1{fb}Design of computer in\nCiel{d0}s room has changed.
+143	{f3}1{fb}Design of computer in\nCiel's room has changed.
 144	{f3}1{fb}A mysterious Cyber-elf has\nappeared somewhere in the\nResistance Base.
 145	{f3}1{fb}The Attack of BusterShots\nhas increased by {f2}1{f1}.
 146	{f3}1{fb}A painting has been hung\nfrom the Resistance Base\nwall.
@@ -205,15 +205,15 @@
 204	{f3}1{fb}Energy of Locomo IF\nincreased by {f2}16{f1}.
 205	{f3}1{fb}Energy of Beeserver\nincreased by {f2}16{f1}.
 206	{f3}1{fb}Energy of Megamilpa\nincreased by {f2}16{f1}.
-207	{f3}1{fb}{f2}Zero{d0}s{f1} mini game\nadded！
-208	{f3}1{fb}{f2}Zero{d0}s{f1} mini game\nadded！
-209	{f3}1{fb}{f2}Zero{d0}s{f1} mini game\nadded！
-210	{f3}1{fb}{f2}Zero{d0}s{f1} mini game\nadded！
-211	{f3}1{fb}{f2}Ciel{d0}s{f1} mini game\nadded！
-212	{f3}1{fb}{f2}Copy X{d0}s{f1} mini game\nadded！
-213	{f3}1{fb}{f2}Harpuia{d0}s{f1} mini game\nadded！
-214	{f3}1{fb}{f2}Fefnir{d0}s{f1} mini game\nadded！
-215	{f3}1{fb}{f2}Leviathan{d0}s{f1} mini game\nadded！
-216	{f3}1{fb}{f2}Phantom{d0}s{f1} mini game\nadded！
+207	{f3}1{fb}{f2}Zero's{f1} mini game\nadded！
+208	{f3}1{fb}{f2}Zero's{f1} mini game\nadded！
+209	{f3}1{fb}{f2}Zero's{f1} mini game\nadded！
+210	{f3}1{fb}{f2}Zero's{f1} mini game\nadded！
+211	{f3}1{fb}{f2}Ciel's{f1} mini game\nadded！
+212	{f3}1{fb}{f2}Copy X's{f1} mini game\nadded！
+213	{f3}1{fb}{f2}Harpuia's{f1} mini game\nadded！
+214	{f3}1{fb}{f2}Fefnir's{f1} mini game\nadded！
+215	{f3}1{fb}{f2}Leviathan's{f1} mini game\nadded！
+216	{f3}1{fb}{f2}Phantom's{f1} mini game\nadded！
 217	{f3}1{fb}{f2}Hard Mode{f1} added！▼Play in Hard Mode by\nholding the L BUTTON down\nwhile selecting NEW GAME.
 218	{f3}1{fb}{f2}Ultimate Mode{f1} added！▼Play in Ultimate Mode by\nholding the R BUTTON down\nwhile selecting NEW GAME.

@@ -1,3 +1,3 @@
-0	{f3}eMy body has returned\nfrom decay...▼For Lord Weil{e8} who\ngave me life...▼I have returned！\nAnd now{e8} I will take\nyour pitiful soul.▼Let{d0}s see you fight▼like a hero！
+0	{f3}eMy body has returned\nfrom decay...▼For Lord Weil{e8} who\ngave me life...▼I have returned！\nAnd now{e8} I will take\nyour pitiful soul.▼Let's see you fight▼like a hero！
 1	{f3}dJustice is on the\nside of the Neo\nArcadians！
 2	{f3}dAn impressive fight！\nHowever...▼Evil must fail in\nthe end！▼History will judge\nwho the true\nwinner was！▼May you perish{e8}\nO Ancient God of\nDestruction！

@@ -1,15 +1,15 @@
-0	{f3}むCiel:\nZero！ We{d0}ve just\ngot a reading！▼{f3}3Dark Elf detected.\nBeginning pursuit.
-1	{f3}8Who the heck{d0}re you？▼Heh{e8} you must be\nafter that Dark Elf{e8}\ntoo. Am I right？▼You{d0}ll have to get\npast me{e8} first！
-2	{f3}8Who the heck{d0}re you？▼Heh{e8} you must be\nafter that Dark Elf{e8}\ntoo. Am I right？▼You{d0}ll have to get\npast me{e8} first！
-3	{f3}8Who the heck{d0}re you？▼Heh{e8} you must be\nafter that Dark Elf{e8}\ntoo. Am I right？▼You{d0}ll have to get\npast me{e8} first！
-4	{f3} Ciel: Can you hear me{e8}▼Zero？！ There{d0}s a switch▼up ahead that lowers the▼ocean{d0}s water level. Hit▼it and slow the mech down！
+0	{f3}むCiel:\nZero！ We've just\ngot a reading！▼{f3}3Dark Elf detected.\nBeginning pursuit.
+1	{f3}8Who the heck're you？▼Heh{e8} you must be\nafter that Dark Elf{e8}\ntoo. Am I right？▼You'll have to get\npast me{e8} first！
+2	{f3}8Who the heck're you？▼Heh{e8} you must be\nafter that Dark Elf{e8}\ntoo. Am I right？▼You'll have to get\npast me{e8} first！
+3	{f3}8Who the heck're you？▼Heh{e8} you must be\nafter that Dark Elf{e8}\ntoo. Am I right？▼You'll have to get\npast me{e8} first！
+4	{f3} Ciel: Can you hear me{e8}▼Zero？！ There's a switch▼up ahead that lowers the▼ocean's water level. Hit▼it and slow the mech down！
 5	{f3}u{fb}Zeeeeeeerrooooo▼{f3}3{fb}Dark Elf！
 6	{f3}u{fb}Zeeeeeeerrooooo▼{f3}3{fb}Dark Elf！
 7	{f3}u{fb}Zeeeeeeerrooooo▼{f3}3{fb}Dark Elf！
 8	{f3}u{fb}Zeeeeeeerrooooo▼{f3}3{fb}Dark Elf！
 9	{f3}u{fb}Stoooooop iiiiiit！
 10	{f3}3{fb}！！！
-11	{f3}3{fb}I{d0}ll have to take\ncare of this guy\nfirst...
-12	{f3}8What a pain you are！▼I thought you{d0}d be\neasier to scare off\nthan that！▼No more games. I{d0}m\nChildre Inarabitta{e8}\nof Weil{d0}s Numbers！▼I{d0}ll see that smug\nface of yours\nfrozen with fear！
-13	{f3}7You{d0}re shark food{e8}\nnow！▼Now{e8} time to go\nafter that Dark Elf！
-14	{f3}7You{d0}re kidding me...▼Why is this...\nhappening...to me？！
+11	{f3}3{fb}I'll have to take\ncare of this guy\nfirst...
+12	{f3}8What a pain you are！▼I thought you'd be\neasier to scare off\nthan that！▼No more games. I'm\nChildre Inarabitta{e8}\nof Weil's Numbers！▼I'll see that smug\nface of yours\nfrozen with fear！
+13	{f3}7You're shark food{e8}\nnow！▼Now{e8} time to go\nafter that Dark Elf！
+14	{f3}7You're kidding me...▼Why is this...\nhappening...to me？！

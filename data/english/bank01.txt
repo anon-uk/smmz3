@@ -10,7 +10,7 @@
 9	You captured the EX skill▼of {f2}Deathtanz Mantisk{f1}！▼You got the {f2}1000 Slash{f1}！
 10	You captured the EX skill▼of {f2}Deathtanz Mantisk{f1}！▼You got the {f2}1000 Slash{f1}！
 11	You captured the EX skill▼of {f2}Childre Inarabitta{f1}！▼You got the {f2}ThrowBlade{f1}！
-12	You captured the EX skill▼of {f2}Blazin{d0} Flizard{f1}！▼You got the {f2}BurstShot{f1}！
+12	You captured the EX skill▼of {f2}Blazin' Flizard{f1}！▼You got the {f2}BurstShot{f1}！
 13	You captured the EX skill▼of {f2}Devilbat Schilt{f1}！▼You got the {f2}SaberSmash{f1}！
 14	You captured the EX skill▼of {f2}Blizzack Staggroff R{f1}！▼You got the {f2}BlizzrdArrow{f1}！
 15	You captured the EX skill▼of {f2}Hanumachine R{f1}！▼You got the {f2}SplitHeavens{f1}！

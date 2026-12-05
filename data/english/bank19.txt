@@ -1,77 +1,77 @@
-0	{f3}よMs. Ciel{e8} please\ncheer up.▼Everything{d0}s turned\nout alright before{e8}\nhasn{d0}t it？！▼{f3}らThat{d0}s right.▼We believe in you{e8}\nMs. Ciel. And in\nMr. Zero{e8} too！▼{f3}ぜThank you{e8} everyone.
-1	{f3}ぜThe simulation will\ntake a while longer\nto finish...▼I think we{d0}re going\nto need your help\nagain{e8} Zero...▼But you should get a\nlittle rest{e8} first.▼For now...
-2	I{d0}ll save our data.\n  YES\n  NO
-3	{f3}ぜI{d0}ll take care of\nmanaging the data{e8}\njust like always.▼If you need any-\nthing{e8} let me know.▼One more thing...\nYou should go see\nCerveau.▼I hear he{d0}s finished\nhis Secret Disk\nanalyzer.▼If you find any\nSecret Disks that\nyou can{d0}t analyze{e8}▼ask Cerveau to have\na look for you.
-4	{f3}ぜShouldn{d0}t you be\nresting？ Don{d0}t\noverdo it.▼I{d0}ll manage the\ndata. Tell me if\nyou need anything.▼One more thing...\nYou should go see\nCerveau.▼I hear he{d0}s finished\nhis Secret Disk\nanalyzer.▼If you find any\nSecret Disks that\nyou can{d0}t analyze{e8}▼ask Cerveau to have\na look for you.
-5	{f3}ぜHave you talked to\nCerveau yet？▼I hear he can{d0}t wait\nto try out his\ndisk analyzer！
-6	{f3}よCerveau{d0}s room？▼Go through the\ncommander{d0}s room to\nthe right{e8} and it{d0}s▼the room right in\nfront of you.▼It{d0}s convenient\nthat the base is so\nbig now{e8} but it sure▼is easy to get lost！
-7	{f3}たHey{e8} Zero！ You{d0}re\nall right！▼I heard the news.▼Despite the new\nenergy{e8} the world is\nstill not at peace.▼I never thought\npeace would be easy{e8}\nbut still...▼...▼Anyway{e8} I just\nfinished a new\nweapon for you.▼I also fixed your\nS.Boomerang！▼Here{e8} take it！
-8	{f3}たOh{e8} one more thing.\nAbout Secret Disks.▼Secret Disks contain\nthings that you\ncan{d0}t decode{e8} right？▼Well{e8} I can analyze\nthem for you{e8} so\nstop by anytime.▼You can also talk to\nme if you ever want\nto look at the▼contents of a disk\nwe{d0}ve already\nanalyzed.
-9	{f3} Operator: Mr. Zero...▼Please come to the▼commander{d0}s room{e8}▼immediately.
-10	{f3}たHmm？ Zero{e8} they{d0}re\nasking for you.
+0	{f3}よMs. Ciel{e8} please\ncheer up.▼Everything's turned\nout alright before{e8}\nhasn't it？！▼{f3}らThat's right.▼We believe in you{e8}\nMs. Ciel. And in\nMr. Zero{e8} too！▼{f3}ぜThank you{e8} everyone.
+1	{f3}ぜThe simulation will\ntake a while longer\nto finish...▼I think we're going\nto need your help\nagain{e8} Zero...▼But you should get a\nlittle rest{e8} first.▼For now...
+2	I'll save our data.\n  YES\n  NO
+3	{f3}ぜI'll take care of\nmanaging the data{e8}\njust like always.▼If you need any-\nthing{e8} let me know.▼One more thing...\nYou should go see\nCerveau.▼I hear he's finished\nhis Secret Disk\nanalyzer.▼If you find any\nSecret Disks that\nyou can't analyze{e8}▼ask Cerveau to have\na look for you.
+4	{f3}ぜShouldn't you be\nresting？ Don't\noverdo it.▼I'll manage the\ndata. Tell me if\nyou need anything.▼One more thing...\nYou should go see\nCerveau.▼I hear he's finished\nhis Secret Disk\nanalyzer.▼If you find any\nSecret Disks that\nyou can't analyze{e8}▼ask Cerveau to have\na look for you.
+5	{f3}ぜHave you talked to\nCerveau yet？▼I hear he can't wait\nto try out his\ndisk analyzer！
+6	{f3}よCerveau's room？▼Go through the\ncommander's room to\nthe right{e8} and it's▼the room right in\nfront of you.▼It's convenient\nthat the base is so\nbig now{e8} but it sure▼is easy to get lost！
+7	{f3}たHey{e8} Zero！ You're\nall right！▼I heard the news.▼Despite the new\nenergy{e8} the world is\nstill not at peace.▼I never thought\npeace would be easy{e8}\nbut still...▼...▼Anyway{e8} I just\nfinished a new\nweapon for you.▼I also fixed your\nS.Boomerang！▼Here{e8} take it！
+8	{f3}たOh{e8} one more thing.\nAbout Secret Disks.▼Secret Disks contain\nthings that you\ncan't decode{e8} right？▼Well{e8} I can analyze\nthem for you{e8} so\nstop by anytime.▼You can also talk to\nme if you ever want\nto look at the▼contents of a disk\nwe've already\nanalyzed.
+9	{f3} Operator: Mr. Zero...▼Please come to the▼commander's room{e8}▼immediately.
+10	{f3}たHmm？ Zero{e8} they're\nasking for you.
 11	{f3}3This Recoil Rod\nlooks easy to use.\nThanks.
 12	{f3}たThe world is too\nmuch for Ciel to\nbear alone...▼Take good care of\nher{e8} Zero...
-13	{f3}ぜSorry this took so\nlong{e8} Zero.\nAre you ready？▼We{d0}ve simulated our\noptions based on the\ninformation at hand.▼I{d0}ve had the results\nprepared in the form\nof missions.▼The first two are...▼Missions to prevent\nNeo Arcadia getting\nthe Dark Elf.▼The other two are...▼Guerilla attacks\non Neo Arcadia.▼to protect everyone\nfrom its threat.▼...▼...▼Zero...is fighting\nour only option？▼I mean{e8} we{d0}ve\ndeveloped this new\nenergy...▼I thought the world\nwould finally be at\npeace...▼Do we really have to\nkeep fighting？▼{f3}4Ciel...▼You{d0}re already doing\nthe best you can.▼And you{d0}re not\nalone.▼Leave the rest to\nus.▼{f3}ぜZe...Zero...▼{f3}まMr. Zero{e8} we{d0}re\nready. You can leave\nat any time.
+13	{f3}ぜSorry this took so\nlong{e8} Zero.\nAre you ready？▼We've simulated our\noptions based on the\ninformation at hand.▼I've had the results\nprepared in the form\nof missions.▼The first two are...▼Missions to prevent\nNeo Arcadia getting\nthe Dark Elf.▼The other two are...▼Guerilla attacks\non Neo Arcadia.▼to protect everyone\nfrom its threat.▼...▼...▼Zero...is fighting\nour only option？▼I mean{e8} we've\ndeveloped this new\nenergy...▼I thought the world\nwould finally be at\npeace...▼Do we really have to\nkeep fighting？▼{f3}4Ciel...▼You're already doing\nthe best you can.▼And you're not\nalone.▼Leave the rest to\nus.▼{f3}ぜZe...Zero...▼{f3}まMr. Zero{e8} we're\nready. You can leave\nat any time.
 14	{f3}まSelect a mission？\n  YES\n  NO
-15	{f3}ま{fa}Whenever you{d0}re\nready{e8} just let me\nknow.
-16	{f3}ぽYou have completed\nall the missions.▼This next mission\ninvolves deciding\nwhat to do with a▼missile factory\nthat{d0}s been newly\ndiscovered.▼We are currently\nalso searching for\nthe Dark Elf{e8}▼while we look into\nsolutions for this\nproblem.
-17	{f3}ぜWe have to do\nsomething about that\nmissile right now.▼We had to calculate\nthe transfer\ncoordinates for the▼missile factory\nbased on old satel-\nlite photographs...▼...so the coordi-\nnates would be too\ndangerous to use as▼a direct transfer\nroute.▼{f3}まThe land route to\nthe missile factory\nis also dangerous{e8}▼due to the scout\npatrols that are\nsearching the area.▼We{d0}re scanning\nfor the Dark Elf{e8}\nbut no luck yet.▼{f3}3Understood.▼Let me know if\nanything changes.
+15	{f3}ま{fa}Whenever you're\nready{e8} just let me\nknow.
+16	{f3}ぽYou have completed\nall the missions.▼This next mission\ninvolves deciding\nwhat to do with a▼missile factory\nthat's been newly\ndiscovered.▼We are currently\nalso searching for\nthe Dark Elf{e8}▼while we look into\nsolutions for this\nproblem.
+17	{f3}ぜWe have to do\nsomething about that\nmissile right now.▼We had to calculate\nthe transfer\ncoordinates for the▼missile factory\nbased on old satel-\nlite photographs...▼...so the coordi-\nnates would be too\ndangerous to use as▼a direct transfer\nroute.▼{f3}まThe land route to\nthe missile factory\nis also dangerous{e8}▼due to the scout\npatrols that are\nsearching the area.▼We're scanning\nfor the Dark Elf{e8}\nbut no luck yet.▼{f3}3Understood.▼Let me know if\nanything changes.
 18	{f3}ぜAll right.▼Oh{e8} yeah...
-19	{f3}ぜWe{d0}ll contact you\nright away if we\nlearn anything new.▼Please get some rest\nuntil then.
-20	{f3}ぜOkay...but please\ntry not to overdo\nit.▼We{d0}ll contact you\nsoon{e8} so please get\nsome rest for now.
-21	{f3}hMaster X...▼Do you still trust\nthat man...Weil？▼{f3}sHis banishment did\nnot follow official\nch-channels.▼Just because what he\ndid resulted i-in a\nterrible calamity...▼Do-does not mean\nthat banishing him\nwas justified.▼He has returned to\nNeo Arcadia in a\nlegal manner.▼What reason-n is\nthere to drive him\nout？▼Don{d0}t worr-rr-rry.\nHe learned many\nthings from his▼mistakes of the\npast.▼He{d0}ll do things\nright th-this time.
+19	{f3}ぜWe'll contact you\nright away if we\nlearn anything new.▼Please get some rest\nuntil then.
+20	{f3}ぜOkay...but please\ntry not to overdo\nit.▼We'll contact you\nsoon{e8} so please get\nsome rest for now.
+21	{f3}hMaster X...▼Do you still trust\nthat man...Weil？▼{f3}sHis banishment did\nnot follow official\nch-channels.▼Just because what he\ndid resulted i-in a\nterrible calamity...▼Do-does not mean\nthat banishing him\nwas justified.▼He has returned to\nNeo Arcadia in a\nlegal manner.▼What reason-n is\nthere to drive him\nout？▼Don't worr-rr-rry.\nHe learned many\nthings from his▼mistakes of the\npast.▼He'll do things\nright th-this time.
 22	{f3}hBut...▼{f3}wHehehe...\nThank you{e8} Master X.
 23	{f3}wI{e8} Dr. Weil{e8} shall\nnever repeat my\npast mistakes.▼Never again. Yes.\nHehehe...
 24	{f3}w{fb}Still{e8} to gossip\nabout me behind my\nback...▼My{e8} how the almighty\nFour Guardians have\nfallen！▼{f3}h{fb}What？！ Weil！
-25	{f3}wMaster X.▼The Dark Elf has\nappeared in Neo\nArcadia.▼Area Z-3079...\nIt{d0}s the farthest\narea from here.▼A human\nresidential\ndistrict.
-26	{f3}hWe{d0}ll go.▼Leviathan and\nFefnir are still\nundergoing▼maintenance{e8} but if\nwe hurry things\nalong a bit...▼{f3}sHarpuia{e8} how long do\nyou plan to act like\nyou{d0}re in charge？▼Letting th-the\nResistance get away\nwith countless▼uprisings...▼Even letting th-the\nDark Elf escape...▼I{d0}m tired of useless\np-people like you.▼The Four Guardians\nare going to be\nstepped down.▼{f3}hBut...Master X？！▼{f3}sDr. Weil...▼I{d0}m entrusting you\nwith the leadership\nof our ar-armies.▼Will you accept？
+25	{f3}wMaster X.▼The Dark Elf has\nappeared in Neo\nArcadia.▼Area Z-3079...\nIt's the farthest\narea from here.▼A human\nresidential\ndistrict.
+26	{f3}hWe'll go.▼Leviathan and\nFefnir are still\nundergoing▼maintenance{e8} but if\nwe hurry things\nalong a bit...▼{f3}sHarpuia{e8} how long do\nyou plan to act like\nyou're in charge？▼Letting th-the\nResistance get away\nwith countless▼uprisings...▼Even letting th-the\nDark Elf escape...▼I'm tired of useless\np-people like you.▼The Four Guardians\nare going to be\nstepped down.▼{f3}hBut...Master X？！▼{f3}sDr. Weil...▼I'm entrusting you\nwith the leadership\nof our ar-armies.▼Will you accept？
 27	{f3}wHehehehe...\nYes sir！▼I will capture the\nDark Elf{e8} without\nfail...▼...Before she falls\ninto the hands of\nthe Resistance and▼becomes a threat to\nthis world...
 28	{f3}ぽPreparations have\nbegun for the launch\nof the missile.▼We do not know the\ntarget area{e8} but we\nare attempting to▼hack our way in and\nfind out.▼{f3}まA tremendous energy\nis emanating\nfrom the missile.▼It seems that Omega\nis on board.▼{f3}ぜOmega？！▼That Omega{e8} on the\nmissile！？▼{f3}3...
 29	{f3}3Ciel...▼Enter the coordi-\nnates you found.
-30	{f3}ぜThat{d0}s...dangerous！
+30	{f3}ぜThat's...dangerous！
 31	{f3}3Operator.▼Hurry up and prepare\nfor transfer.
-32	{f3}ぜZero{e8} I{d0}m not sure\nabout this！▼{f3}3I believe in you.
+32	{f3}ぜZero{e8} I'm not sure\nabout this！▼{f3}3I believe in you.
 33	{f3}ぜ...
 34	{f3}ぜOkay...\n...\nEnter...the data...▼Please{e8} transfer\nhim！▼{f3}ぽUnderstood.\nCommencing transfer\npreparations.
 35	{f3}ぜZero...
-36	{f3}ぜZero...▼I{d0}m so happy that\nyou{d0}re safe...▼Please...never do\nanything as crazy as\nthat again....▼{f3}4...\nI{d0}ll think about it.▼By the way...\nHow is Harpuia？
-37	{f3}ぜCerveau took him to\nthe maintenance\nroom.▼He wasn{d0}t hurt very\nbadly{e8} but...▼He{d0}ll have to rest\nand recuperate for\na while.▼...▼Things really have\ngotten horrible...▼The operators will\ncollect as much\ninfo as possible.▼Analyzing all of the\ninformation will\ntake a while.▼Try to get some rest\nuntil then.▼{f3}4I{d0}m all right.
+36	{f3}ぜZero...▼I'm so happy that\nyou're safe...▼Please...never do\nanything as crazy as\nthat again....▼{f3}4...\nI'll think about it.▼By the way...\nHow is Harpuia？
+37	{f3}ぜCerveau took him to\nthe maintenance\nroom.▼He wasn't hurt very\nbadly{e8} but...▼He'll have to rest\nand recuperate for\na while.▼...▼Things really have\ngotten horrible...▼The operators will\ncollect as much\ninfo as possible.▼Analyzing all of the\ninformation will\ntake a while.▼Try to get some rest\nuntil then.▼{f3}4I'm all right.
 38	{f3}ぜThen{e8} at least...
-39	{f3}ぜI still don{d0}t under-\nstand how Neo\nArcadia could fire a▼missile into an\narea where humans\nlive...▼...even to obtain\nthe Dark Elf...
-40	{f3}ぜOkay...▼I still don{d0}t under-\nstand how Neo\nArcadia could fire a▼missile into an\narea where humans\nlive...▼...even to obtain\nthe Dark Elf.
-41	{f3}ぽSomeone has broken\ninto our trans-\nmission circuit！▼It{d0}s Neo Arcadia！
+39	{f3}ぜI still don't under-\nstand how Neo\nArcadia could fire a▼missile into an\narea where humans\nlive...▼...even to obtain\nthe Dark Elf...
+40	{f3}ぜOkay...▼I still don't under-\nstand how Neo\nArcadia could fire a▼missile into an\narea where humans\nlive...▼...even to obtain\nthe Dark Elf.
+41	{f3}ぽSomeone has broken\ninto our trans-\nmission circuit！▼It's Neo Arcadia！
 42	{f3}4Put them through！
 43	{f3}r{fb}Can you h-h-hear me？\nMembers of the\nResistance.▼And...Dr. C-Ciel.▼{f3}そCopy X！▼{f3}rWe have custody of\nthe D-Dark Elf.▼Let us put a-a\nstop to this foolish\nconflict.▼We ask that you\nsurrender t-to us.
-44	{f3}ぜSurrender？▼{f3}wHand over the new\nenergy you invented{e8}\nthe Ciel System.▼If you do this{e8} I\nguarantee the safety\nof you Mavericks.▼{f3}ぜHe{d0}s got to be...▼{f3}wAs a result of our\nanalysis of the\nCiel System▼information you so\nkindly sent us...▼We have determined\nthat by combining it\nwith the Dark Elf{e8}▼it may be possible\nto generate enormous\namounts of energy.▼This would solve the\nenergy crisis in\none fell swoop.▼There would no\nlonger be a reason\nfor us to fight.▼{f3}sCiel...▼A single answer from\nyou will bring peace\nt-to the world.
-45	{f3}ぜ...▼I can{d0}t...▼trust...you.▼{f3}sWhat{d0}s th-that？
+44	{f3}ぜSurrender？▼{f3}wHand over the new\nenergy you invented{e8}\nthe Ciel System.▼If you do this{e8} I\nguarantee the safety\nof you Mavericks.▼{f3}ぜHe's got to be...▼{f3}wAs a result of our\nanalysis of the\nCiel System▼information you so\nkindly sent us...▼We have determined\nthat by combining it\nwith the Dark Elf{e8}▼it may be possible\nto generate enormous\namounts of energy.▼This would solve the\nenergy crisis in\none fell swoop.▼There would no\nlonger be a reason\nfor us to fight.▼{f3}sCiel...▼A single answer from\nyou will bring peace\nt-to the world.
+45	{f3}ぜ...▼I can't...▼trust...you.▼{f3}sWhat's th-that？
 46	{f3}ぜYou were prepared to\nsacrifice humans to\nobtain the Dark Elf！▼I cannot trust you\nafter seeing that.▼You cannot have the\nCiel System.▼It was built so that\nhumans and Reploids\ncould live in peace！
 47	{f3}s{fb}Is that...y-your\nanswer？▼Fine.▼You have a-a\nmonopoly on energy\nresources...▼And Zero{e8} a Reploid\nwith terrifying\nf-fighting skills...▼Y-you are nothing\nmore than filthy\nextremists！▼Ciel...\nI was holding-ng\nback until now{e8}▼because you were\nthere{e8} a human...▼Now{e8} you can face\nthe consequences{e8}\nalong with your▼Maverick friends！
 48	{f3}ぽThe transmission was\ncut off.
-49	{f3}まThe Neo Arcadian\nmilitary has begun\nadvancing on our▼base from multiple\nareas.▼They{d0}ve launched a\ntotal offensive.
+49	{f3}まThe Neo Arcadian\nmilitary has begun\nadvancing on our▼base from multiple\nareas.▼They've launched a\ntotal offensive.
 50	{f3}ぜZero...I...▼{f3}4You believed in\nyourself{e8} and fought\naccordingly.▼What comes next...\nis my job.▼Tell me which areas\nthey are in.\nI will intercept.▼{f3}ぜZero...▼{f3}ぽDisplaying the Neo\nArcadian movements\non the monitor...
 51	{f3} Maintenance room in use...
-52	{f3}ぜSo this is what it\nhas come to...▼Dr. Weil as the\nruler of Neo\nArcadia...▼{f3}4Those humans haven{d0}t\nbeen told a thing...▼No{e8} that{d0}s not it.\nThey haven{d0}t tried\nto learn a thing...
-53	{f3}ぜLives with plenty\nof food and\ncomfort...▼People have stopped\nbothering to think\nwith their heads...▼There may still be\nsome people who want\nto do something.▼If we could somehow\nlet those kinds of\npeople know what▼Dr. Weil is really\nthinking...▼We might be able to\nchange Neo Arcadia.▼{f3}ぽWho is this\nDr. Weil{e8} anyway？▼What has he been\ndoing since he\nreappeared？▼{f3}まIf you can gather\nsome information...▼We might be able to\nanalyze it to\ndetermine where he▼is presently{e8} and\nwhat he{d0}s been doing\nuntil now.▼{f3}4Okay.▼Where do I need to\nGo. Just tell me...
+52	{f3}ぜSo this is what it\nhas come to...▼Dr. Weil as the\nruler of Neo\nArcadia...▼{f3}4Those humans haven't\nbeen told a thing...▼No{e8} that's not it.\nThey haven't tried\nto learn a thing...
+53	{f3}ぜLives with plenty\nof food and\ncomfort...▼People have stopped\nbothering to think\nwith their heads...▼There may still be\nsome people who want\nto do something.▼If we could somehow\nlet those kinds of\npeople know what▼Dr. Weil is really\nthinking...▼We might be able to\nchange Neo Arcadia.▼{f3}ぽWho is this\nDr. Weil{e8} anyway？▼What has he been\ndoing since he\nreappeared？▼{f3}まIf you can gather\nsome information...▼We might be able to\nanalyze it to\ndetermine where he▼is presently{e8} and\nwhat he's been doing\nuntil now.▼{f3}4Okay.▼Where do I need to\nGo. Just tell me...
 54	{f3}ぜYes{e8} but first...
-55	{f3}ぽWe{d0}ve isolated some\nlocations for you to\ngather information.
-56	{f3}ぽAnd...there.▼We{d0}ve just finished\ninputting the data\nrecovered so far.▼{f3}まNow{e8} to begin the\nanalysis.
-57	{f3}ぜThanks to Zero{e8}\nwe{d0}ve collected\nmuch information.▼It will take time to\nanalyze the data{e8} so\nfor now...
-58	{f3}ぜOh yes{e8} that reminds\nme.▼Cerveau told me that\nHarpuia{d0}s condition\nhas improved a lot.▼Why don{d0}t you go\npay your respects？
-59	{f3}ぜOkay...\nBut please{e8} don{d0}t\noverdo it.▼Oh yes{e8} that reminds\nme.▼Cerveau told me that\nHarpuia{d0}s condition\nhas improved a lot.▼Why don{d0}t you go\npay your respects？
-60	{f3}3Can you stand up\nalready？▼Wow{e8} Harpuia{e8} you{d0}re\nhard to keep down...
+55	{f3}ぽWe've isolated some\nlocations for you to\ngather information.
+56	{f3}ぽAnd...there.▼We've just finished\ninputting the data\nrecovered so far.▼{f3}まNow{e8} to begin the\nanalysis.
+57	{f3}ぜThanks to Zero{e8}\nwe've collected\nmuch information.▼It will take time to\nanalyze the data{e8} so\nfor now...
+58	{f3}ぜOh yes{e8} that reminds\nme.▼Cerveau told me that\nHarpuia's condition\nhas improved a lot.▼Why don't you go\npay your respects？
+59	{f3}ぜOkay...\nBut please{e8} don't\noverdo it.▼Oh yes{e8} that reminds\nme.▼Cerveau told me that\nHarpuia's condition\nhas improved a lot.▼Why don't you go\npay your respects？
+60	{f3}3Can you stand up\nalready？▼Wow{e8} Harpuia{e8} you're\nhard to keep down...
 61	{f3}iWhat are you up to？\nWhy did you rescue\nme？▼Do you expect some\nfavor in return？▼{f3}3Perhaps.
-62	{f3}ぞOh{e8} you{d0}re awake.▼How do you feel？▼{f3}iHorrible.▼Just the thought of\nbeing helped by you\nmakes me nauseous.▼Stripped of my\nposition{e8} and driven\nout of Neo Arcadia.▼I{d0}m used goods...▼{f3}ぞThat{d0}s not true.▼You just stood up\nfor your beliefs{e8}\njust like we do.▼You{d0}ve made no\nmistakes.▼{f3}iMy beliefs...▼I can{d0}t sit back\nany longer...▼We must protect the\nhumans from Weil.▼We have to stop him\nimmediately. That...\nthat...Weil！！！
-63	{f3}ぞWait！▼Your wounds are not\nfully healed yet！▼{f3}iI am a warrior{e8} born\nto protect humans.▼I am a proud warrior\nof Neo Arcadia！ I\ndon{d0}t need any help！▼Even if my body\nshould fall into\nruin...▼I will still gladly\nfight for humanity！
+62	{f3}ぞOh{e8} you're awake.▼How do you feel？▼{f3}iHorrible.▼Just the thought of\nbeing helped by you\nmakes me nauseous.▼Stripped of my\nposition{e8} and driven\nout of Neo Arcadia.▼I'm used goods...▼{f3}ぞThat's not true.▼You just stood up\nfor your beliefs{e8}\njust like we do.▼You've made no\nmistakes.▼{f3}iMy beliefs...▼I can't sit back\nany longer...▼We must protect the\nhumans from Weil.▼We have to stop him\nimmediately. That...\nthat...Weil！！！
+63	{f3}ぞWait！▼Your wounds are not\nfully healed yet！▼{f3}iI am a warrior{e8} born\nto protect humans.▼I am a proud warrior\nof Neo Arcadia！ I\ndon't need any help！▼Even if my body\nshould fall into\nruin...▼I will still gladly\nfight for humanity！
 64	{f3}ぞSo...▼Harpuia refuses\nto go with us.▼{f3}3...
-65	{f3} Operator: Mr. Zero...▼Come to the commander{d0}s▼room immediately.
-66	{f3}ぞThey sure run you\nragged{e8} don{d0}t they{e8}\nZero.▼{f3}3I{d0}ll be back later.
-67	{f3}ぞZero...▼Harpuia...▼Don{d0}t you dare\ndie...
+65	{f3} Operator: Mr. Zero...▼Come to the commander's▼room immediately.
+66	{f3}ぞThey sure run you\nragged{e8} don't they{e8}\nZero.▼{f3}3I'll be back later.
+67	{f3}ぞZero...▼Harpuia...▼Don't you dare\ndie...
 68	{f3}ぽWe are analyzing the\ndata. Please wait a\nlittle longer.
-69	{f3}ぽInformation analysis\nis complete.▼Ms. Ciel will report\non what we{d0}ve found.
-70	{f3}ぜZero... I{d0}m sorry.▼You gathered a lot\nof information for\nus{e8} but...▼We still do not know\nwhere Weil is.▼But we have figured\nout what he might\nbe attempting to do.▼Before we talk about\nWeil...▼I{d0}ll open the data\nfile for the Elf\nWars that you found.
+69	{f3}ぽInformation analysis\nis complete.▼Ms. Ciel will report\non what we've found.
+70	{f3}ぜZero... I'm sorry.▼You gathered a lot\nof information for\nus{e8} but...▼We still do not know\nwhere Weil is.▼But we have figured\nout what he might\nbe attempting to do.▼Before we talk about\nWeil...▼I'll open the data\nfile for the Elf\nWars that you found.
 71	{f3}1{fb}File ↾945388\n== Elf Wars ==
 72	{f3}1{fb}Near the end of the\nMaverick Wars{e8} many\nCyber-elves were used...▼The period from this time\nuntil the end of the\nfighting was referred to as▼the Elf Wars{e8} as a result.▼In particular{e8} the use of\nthe gigantic elf known as\nthe "Dark Elf{e8}"▼and copies of this\nelf{e8} known as "Baby\nElves{e8}"▼to amplify the power\nof Reploids...▼while controlling\nsaid Reploids at\nwill...▼made this the worst\nwar in recorded\nhistory...▼While use of the Dark\nElf brought the war to\nan end in four years...▼Approximately 90% of\nall Reploids{e8}▼and 60% of all humans{e8}\nwere wiped out.
-73	{f3}ぜThe technology used\nat this time...▼...the technology of\nusing Baby Elves to\ncontrol Reploids.▼This must be what\nWeil is attempting\nto use again.▼I{d0}m sure that what\nZero saw at the Dark\nElf copy factory{e8}▼was machinery\nprepared for just\nthis purpose.
+73	{f3}ぜThe technology used\nat this time...▼...the technology of\nusing Baby Elves to\ncontrol Reploids.▼This must be what\nWeil is attempting\nto use again.▼I'm sure that what\nZero saw at the Dark\nElf copy factory{e8}▼was machinery\nprepared for just\nthis purpose.
 74	{f3}ま...▼Hehehehe...▼Excellent detective\nwork{e8} Dr. Ciel.
 75	{f3}ぜWhat？▼{f3}ぽUnfortunately...▼...you were a little\ntoo late.
 76	{f3}3Is that Dr. Weil？！
@@ -83,18 +83,18 @@
 82	{f3}ぽHeheheheheee...▼Bwahahahahah！
 83	{f3}ぜNo！
 84	{f3}ほRrr...grrph...
-85	{f3}ぜThis can{d0}t be\nhappening！
+85	{f3}ぜThis can't be\nhappening！
 86	{f3}ぺA new world...\nA new order...▼History is once\nagain in motion...
 87	{f3}4Ciel！ Back！
 88	{f3}ぜZero？！▼{f3}ぺInscribe it upon the\nworld... The name of\nour ruler...▼Weil！ Weil！ Weil！\nWeil！ Weil！ Weil！\nWeil！ Weil！ Weil！
 89	{f3}pBoth of you{e8} freeze！
-90	{f3}ぜArgh！▼{f3}pIt{d0}s okay. They{d0}re\njust unconscious.▼All I did was\ndisable the power of\nthe Dark Elf.▼But my current power\ncan only protect\nthose at this base.
-91	{f3}4Took you long\nenough{e8} X.▼Where{d0}s Weil？▼{f3}pIn Neo Arcadia{d0}s\nunderground power\nsystem...▼"Sub Arcadia"！▼Omega is there too{e8}\ntransmitting the\npower of the Dark▼Elf around the\nworld.▼{f3}4Apparently...▼X and I are the only\nones who can move\naround freely.▼X.▼Tell us the\ncoordinates for\nSub Arcadia.▼{f3}pSo you plan on\nfighting against\nOmega？▼{f3}4Yes...▼Why？▼{f3}pNothing{e8}I{d0}m sure\nyou{d0}ll be fine...▼Be careful{e8} Zero.
-92	{f3}ぽI...▼I{d0}ve verified the\ncoordinates for\nSub Arcadia on the▼transfer device.▼{f3}3Transfer me.
+90	{f3}ぜArgh！▼{f3}pIt's okay. They're\njust unconscious.▼All I did was\ndisable the power of\nthe Dark Elf.▼But my current power\ncan only protect\nthose at this base.
+91	{f3}4Took you long\nenough{e8} X.▼Where's Weil？▼{f3}pIn Neo Arcadia's\nunderground power\nsystem...▼"Sub Arcadia"！▼Omega is there too{e8}\ntransmitting the\npower of the Dark▼Elf around the\nworld.▼{f3}4Apparently...▼X and I are the only\nones who can move\naround freely.▼X.▼Tell us the\ncoordinates for\nSub Arcadia.▼{f3}pSo you plan on\nfighting against\nOmega？▼{f3}4Yes...▼Why？▼{f3}pNothing{e8}I'm sure\nyou'll be fine...▼Be careful{e8} Zero.
+92	{f3}ぽI...▼I've verified the\ncoordinates for\nSub Arcadia on the▼transfer device.▼{f3}3Transfer me.
 93	{f3}ぽRoger. All\npersonnel{e8} prepare\nfor transfer.
 94	{f3}まPreparations for\ntransfer complete.
 95	{f3}ぽTransfer！
 96	{f3}ぽCoordinate data\nobtained from\nOriginal X...▼...has been\ninput completely.
-97	{f3}ぜThe coordinates\nlead to an abandoned\nresearch lab.▼According to our\nrecords{e8} this is\nwhere Weil used to▼carry out his\nresearch.▼It{d0}s right next to\nthe place were you\nwere sleeping{e8} Zero.▼{f3}4Weil and Omega are\nthere{e8} aren{d0}t they.
+97	{f3}ぜThe coordinates\nlead to an abandoned\nresearch lab.▼According to our\nrecords{e8} this is\nwhere Weil used to▼carry out his\nresearch.▼It's right next to\nthe place were you\nwere sleeping{e8} Zero.▼{f3}4Weil and Omega are\nthere{e8} aren't they.
 98	{f3}ぜZero...▼Be careful...▼{f3}4I will.▼Operator...\nIs everything ready？
 99	{f3}ぽYou can go at any\ntime{e8} Mr. Zero.

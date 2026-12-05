@@ -1,57 +1,57 @@
 0	
-1	{f3}MYaaaaah！▼I love Lord Weil{d0}s\nnew world！ So hot！▼I won{d0}t let you get\nin the way！ I{d0}ll\nturn you to ashes！
+1	{f3}MYaaaaah！▼I love Lord Weil's\nnew world！ So hot！▼I won't let you get\nin the way！ I'll\nturn you to ashes！
 2	{f3}5Yaaaaaaah！▼Inscribe his name\non the world！ Our\nruler{e8} Dr. Weeeeiil！
 3	{f3}5Yaah...hot...so hot！▼I hope you writhe in\npain{e8} alone in the\nnew world！▼Yaahaaah！
-4	{f3}OYou dunderhead！▼Lord Weil{d0}s ideals\nwere set in motion a\ncentury ago！▼Who are you to\ncomplain now！ Get\nwith the times！▼Do you wanna get left\nbehind？
+4	{f3}OYou dunderhead！▼Lord Weil's ideals\nwere set in motion a\ncentury ago！▼Who are you to\ncomplain now！ Get\nwith the times！▼Do you wanna get left\nbehind？
 5	{f3}7You sure are slow-\nwitted！▼The times have past\nyou by！
-6	{f3}7*ooph！*▼You can hurry as\nfast as you want...▼But you{d0}ll never\ncatch up with a\nhistory that has▼already passed you\nby...▼You{d0}ll be trailing\nbehind Lord Weil\nforever！▼*grimace* Arrrggh！
-7	{f3}QYou sure are a\nboisterous lout.▼Knock quietly next\ntime. Where are your\nmanners？▼You have no right\nto live in this new\nworld.▼So I{d0}ll see that\nyou don{d0}t！
+6	{f3}7*ooph！*▼You can hurry as\nfast as you want...▼But you'll never\ncatch up with a\nhistory that has▼already passed you\nby...▼You'll be trailing\nbehind Lord Weil\nforever！▼*grimace* Arrrggh！
+7	{f3}QYou sure are a\nboisterous lout.▼Knock quietly next\ntime. Where are your\nmanners？▼You have no right\nto live in this new\nworld.▼So I'll see that\nyou don't！
 8	{f3}9Go back home.▼Back to the depths{e8}\nwhere you slept all\nthose years away！
-9	{f3}9Kekeke...▼You silly...\n...inconsiderate..\nbarbarian！▼Your type won{d0}t\nsurvive in the new\nworld that{d0}s coming！▼Kekeke...kekeeee！
-10	{f3}SWhat{d0}s the use of\ncentury-old junk\nin this new world？▼I{d0}ll cut you down\nand send you off to\nthe deadlands！▼Chikachikachika！
+9	{f3}9Kekeke...▼You silly...\n...inconsiderate..\nbarbarian！▼Your type won't\nsurvive in the new\nworld that's coming！▼Kekeke...kekeeee！
+10	{f3}SWhat's the use of\ncentury-old junk\nin this new world？▼I'll cut you down\nand send you off to\nthe deadlands！▼Chikachikachika！
 11	{f3}BChika！ Chikachika！▼Watch as I slice\nyour old world and\nall your friends to▼ribbons！ Chikaka！
-12	{f3}BHow could I{e8} the\nnewest and greatest{e8}\nlose to a century-▼old piece of junk？！▼Impossible... No{e8}\nI don{d0}t want to die.\nI don{d0}t want to die！▼Chikachikaaaaa！
-13	{f3}UWhat are you doing\nin a place like\nthis{e8} little boy？▼It{d0}s your bedtime...▼You mustn{d0}t see the\nworld that lies\nahead{e8} little boy.▼You mustn{d0}t survive\nto see it！
-14	{f3}DGood night{e8} little\nboy.▼I don{d0}t expect\nyou{d0}ll wake again！▼Teeheehee！
-15	{f3}DArrgh...\nNo need to throw\na temper tantrum...▼All your struggles\nwill be in vain.▼That{d0}s right.▼You{d0}re no hero. And\nyou{d0}re no God of\nDestruction{e8} either.▼There{d0}s...nothing...\nyou...can...do...\nArrrrrgh！
+12	{f3}BHow could I{e8} the\nnewest and greatest{e8}\nlose to a century-▼old piece of junk？！▼Impossible... No{e8}\nI don't want to die.\nI don't want to die！▼Chikachikaaaaa！
+13	{f3}UWhat are you doing\nin a place like\nthis{e8} little boy？▼It's your bedtime...▼You mustn't see the\nworld that lies\nahead{e8} little boy.▼You mustn't survive\nto see it！
+14	{f3}DGood night{e8} little\nboy.▼I don't expect\nyou'll wake again！▼Teeheehee！
+15	{f3}DArrgh...\nNo need to throw\na temper tantrum...▼All your struggles\nwill be in vain.▼That's right.▼You're no hero. And\nyou're no God of\nDestruction{e8} either.▼There's...nothing...\nyou...can...do...\nArrrrrgh！
 16	{f3}WHah！▼First thievery{e8} and\nnow unlawful entry！\nHow outrageous！▼There is no mercy\nfor those who\ndisrupt the order！▼I sentence you...\nto death！
-17	{f3}FHah！▼Those who disrupt\nLord Weil{d0}s world\nmust face my wrath！
+17	{f3}FHah！▼Those who disrupt\nLord Weil's world\nmust face my wrath！
 18	{f3}FWhat is this？ You\ndare to defy my\njudgment？！▼Lord Weil...strike\ndown this foolish\none！▼Ugghhh！！！
-19	{f3}YHehehehe！▼So you{d0}re back！\nBack again{e8} ready to\nbe broken！▼Hehehe！ I{d0}ll do it{e8}\nI don{d0}t mind！
-20	{f3}HHehehehehehe！▼Look at you！\nYou{d0}re broken now！\nhehehe！
-21	{f3}HHehe...he...\nYou broke me！▼But you won{d0}t be\nable to break Omega！\nI guarantee that！▼Heheheheheheeee！\n*groan*
-22	{f3}aI am the guard dog\nof Hades！▼Lord Weil instructed\nme not to let you\nin.▼I{d0}ll bite you to\nchunks！ Come and get\nit！
-23	{f3}JGrrarwooorrr！▼There{d0}s not enough\nmeat on your bones！\nI{d0}m still hungry！
-24	{f3}JH-how did this\nhappen？ Why can{d0}t I\nbite you to chunks？▼Why do I hurt all\nover again？ Ouch.\nOuch. Ouuuuuch！！！▼Grrauwruurrrr！
-25	{f3}はHehehehe...▼Having fun playing\nthe hero{e8} Zero？\nHmmm？▼{f3}3You do understand{e8}\ndon{d0}t you{e8} that I\nhave no time for▼your petty games？▼So let{d0}s finish this\nfor once and for\nall{e8} shall we？▼{f3}はHehehehe...\nHow pitiful.▼Of course{e8} a Reploid\nlike you would never\nunderstand.▼The joy of ruling\nall that you see...▼Only a human could\npossibly understand！▼{f3}3A...human？
-26	{f3}は{fb}That{d0}s right！\nI{d0}m a bona fide\nhuman.▼The creator of\nReploids...▼A human being！▼{f3}3{fb}...▼{f3}は{fb}The desire for\npower. The joy of\nmaking everything▼work for you.\nYou have no way of\nexperiencing this▼without a human\nbrain. It{d0}s the\nultimate joy！▼No mere Reploid\ncould ever\nunderstand！
-27	{f3}3I bet most decent\nhumans wouldn{d0}t\nunderstand{e8} either.▼You look like just\nanother Maverick{e8}\nto me.▼All I gotta do is\ndispose of you like\nany other Maverick.▼{f3}はHehehehe...▼Good{e8} good！▼An excellent speech{e8}\nZero！ You must feel\ngreat{e8} right？！
-28	{f3}せOh{e8} oh ho{e8} Zeeerroo！▼{f3}はYou were a fun guy{e8}\nZero！▼I{d0}d like to play\nsome more{e8} but it{d0}s\ntime we parted.▼I have some more fun\nsurprises left in\nstore for you...▼Enjoy them to the\nlast{e8} Zero！
-29	{f3}せGrrr... Rarwrarr！▼{f3}はHehehe...\nNot bad{e8} Zero.▼But Omega{d0}s true\npower is much\ngreater than you{d0}ve▼been led to expect.▼Go get him{e8} Omega！▼Release the power of\nthe Dark Elf！！！
+19	{f3}YHehehehe！▼So you're back！\nBack again{e8} ready to\nbe broken！▼Hehehe！ I'll do it{e8}\nI don't mind！
+20	{f3}HHehehehehehe！▼Look at you！\nYou're broken now！\nhehehe！
+21	{f3}HHehe...he...\nYou broke me！▼But you won't be\nable to break Omega！\nI guarantee that！▼Heheheheheheeee！\n*groan*
+22	{f3}aI am the guard dog\nof Hades！▼Lord Weil instructed\nme not to let you\nin.▼I'll bite you to\nchunks！ Come and get\nit！
+23	{f3}JGrrarwooorrr！▼There's not enough\nmeat on your bones！\nI'm still hungry！
+24	{f3}JH-how did this\nhappen？ Why can't I\nbite you to chunks？▼Why do I hurt all\nover again？ Ouch.\nOuch. Ouuuuuch！！！▼Grrauwruurrrr！
+25	{f3}はHehehehe...▼Having fun playing\nthe hero{e8} Zero？\nHmmm？▼{f3}3You do understand{e8}\ndon't you{e8} that I\nhave no time for▼your petty games？▼So let's finish this\nfor once and for\nall{e8} shall we？▼{f3}はHehehehe...\nHow pitiful.▼Of course{e8} a Reploid\nlike you would never\nunderstand.▼The joy of ruling\nall that you see...▼Only a human could\npossibly understand！▼{f3}3A...human？
+26	{f3}は{fb}That's right！\nI'm a bona fide\nhuman.▼The creator of\nReploids...▼A human being！▼{f3}3{fb}...▼{f3}は{fb}The desire for\npower. The joy of\nmaking everything▼work for you.\nYou have no way of\nexperiencing this▼without a human\nbrain. It's the\nultimate joy！▼No mere Reploid\ncould ever\nunderstand！
+27	{f3}3I bet most decent\nhumans wouldn't\nunderstand{e8} either.▼You look like just\nanother Maverick{e8}\nto me.▼All I gotta do is\ndispose of you like\nany other Maverick.▼{f3}はHehehehe...▼Good{e8} good！▼An excellent speech{e8}\nZero！ You must feel\ngreat{e8} right？！
+28	{f3}せOh{e8} oh ho{e8} Zeeerroo！▼{f3}はYou were a fun guy{e8}\nZero！▼I'd like to play\nsome more{e8} but it's\ntime we parted.▼I have some more fun\nsurprises left in\nstore for you...▼Enjoy them to the\nlast{e8} Zero！
+29	{f3}せGrrr... Rarwrarr！▼{f3}はHehehe...\nNot bad{e8} Zero.▼But Omega's true\npower is much\ngreater than you've▼been led to expect.▼Go get him{e8} Omega！▼Release the power of\nthe Dark Elf！！！
 30	{f3}せGrrrrrrRRRRRAAWRR！！！
 31	{f3}3What is this place？
 32	{f3}3This is where I was\nsleeping...
 33	{f3}はHehehehehe！\nExcellent{e8} Zero！▼Your power is extra-\nordinary{e8} for a\nmere fake.▼{f3}3Fake？！
-34	{f3}はHehehehe...\nYou{e8} the legendary\nReploid？ You fool！▼Those Resistance\nlosers just decided\nto call the Reploid▼they found here\n"Zero" for some\nreason...▼You may be Zero{e8} in\na way{e8} but you are\nstill merely a copy.▼You{d0}re no legendary\nhero at all. You{d0}re\njust a reproduction！
-35	{f3}はHehehehe...▼You thought you were\na hero all along{e8}\ndidn{d0}t you！ Never▼suspecting that you\nwere a mere copy.\nWhat a joke！▼Omega himself is the\none and only{e8}\noriginal Zero！▼You{d0}re just a copy\nof him！▼{f3}3The original Zero...▼Why is he your\nslave{e8} then？▼{f3}はHmph！\nHe{d0}s a bloodthirsty\nGod of Destruction{e8}▼All I did was\nupgrade him to draw\nout all his power！▼All right{e8} Omega...\n...or should I say\n"Original Zero"！▼Time to wake this\npitiful fake from a\ncentury-long dream！
+34	{f3}はHehehehe...\nYou{e8} the legendary\nReploid？ You fool！▼Those Resistance\nlosers just decided\nto call the Reploid▼they found here\n"Zero" for some\nreason...▼You may be Zero{e8} in\na way{e8} but you are\nstill merely a copy.▼You're no legendary\nhero at all. You're\njust a reproduction！
+35	{f3}はHehehehe...▼You thought you were\na hero all along{e8}\ndidn't you！ Never▼suspecting that you\nwere a mere copy.\nWhat a joke！▼Omega himself is the\none and only{e8}\noriginal Zero！▼You're just a copy\nof him！▼{f3}3The original Zero...▼Why is he your\nslave{e8} then？▼{f3}はHmph！\nHe's a bloodthirsty\nGod of Destruction{e8}▼All I did was\nupgrade him to draw\nout all his power！▼All right{e8} Omega...\n...or should I say\n"Original Zero"！▼Time to wake this\npitiful fake from a\ncentury-long dream！
 36	{f3}3You plan to...\nreactivate Omega？
-37	{f3}3*gulp！*▼{f3}はHehehe...\nWatch{e8} but don{d0}t\ninterfere.▼Don{d0}t forget...▼I hold the lives of\nall humans and\nReploids in my hand！▼{f3}3Erk！
+37	{f3}3*gulp！*▼{f3}はHehehe...\nWatch{e8} but don't\ninterfere.▼Don't forget...▼I hold the lives of\nall humans and\nReploids in my hand！▼{f3}3Erk！
 38	{f3}hZero！\nWhat are you doing？！\nHurry{e8} stand up！！！
-39	{f3}lHey！▼I{d0}m here to get a\nlittle payback{e8}\nOmega！
+39	{f3}lHey！▼I'm here to get a\nlittle payback{e8}\nOmega！
 40	{f3}jTime to straighten\nthe record！
-41	{f3}3You guys！▼{f3}hWeil is trying to\nbluff you...▼He can{d0}t do anything\nin his current\nstate.▼{f3}はArgh！\nDark Elf！▼Shut them up！
+41	{f3}3You guys！▼{f3}hWeil is trying to\nbluff you...▼He can't do anything\nin his current\nstate.▼{f3}はArgh！\nDark Elf！▼Shut them up！
 42	{f3}uZeeeerroooo！▼{f3}わWhat is it{e8} Dark\nElf？！
-43	{f3}pHer...▼The Dark Elf{d0}s\ncurse is fading...▼{f3}はWho{d0}s that！ X？！▼{f3}pThat{d0}s right{e8} Weil.\nJust like a century\nago...▼I worked with Zero\nto defeat this\nOmega then...▼And we saved the\nworld from your\ngreedy clutches.▼{f3}3Just like...a\ncentury ago？▼{f3}pThe defeated Omega\nis using your\noriginal body.▼That{d0}s all...▼Your current body\nmay be a copy...▼But your heart is\nthe real thing.▼All right{e8} now{d0}s the\ntime. While the Dark\nElf{d0}s power is weak.▼Time to finish what\nyou started a\ncentury ago{e8} Zero！
-44	{f3}はZero{e8} don{d0}t do it！！！▼That{d0}s your original\nbody！ Don{d0}t you feel\nany attachment？！▼Are you really\nprepared to spend\nthe rest of your▼life in that cheap\nfake？！▼{f3}pYou can do it.▼You know what{d0}s\ntruly important.▼Go on{e8} Zero！
+43	{f3}pHer...▼The Dark Elf's\ncurse is fading...▼{f3}はWho's that！ X？！▼{f3}pThat's right{e8} Weil.\nJust like a century\nago...▼I worked with Zero\nto defeat this\nOmega then...▼And we saved the\nworld from your\ngreedy clutches.▼{f3}3Just like...a\ncentury ago？▼{f3}pThe defeated Omega\nis using your\noriginal body.▼That's all...▼Your current body\nmay be a copy...▼But your heart is\nthe real thing.▼All right{e8} now's the\ntime. While the Dark\nElf's power is weak.▼Time to finish what\nyou started a\ncentury ago{e8} Zero！
+44	{f3}はZero{e8} don't do it！！！▼That's your original\nbody！ Don't you feel\nany attachment？！▼Are you really\nprepared to spend\nthe rest of your▼life in that cheap\nfake？！▼{f3}pYou can do it.▼You know what's\ntruly important.▼Go on{e8} Zero！
 45	{f3}れZe...ro...\nZero...▼Wake up...\nZero...
-46	{f3}pCan you hear me{e8}\nZero？▼My energy is almost\nall spent.▼I can{d0}t...stay in\nthis world...much\nlonger.▼Zero...▼I want to leave this\nworld in your care.▼The threat Weil\nrepresents has not\nleft this world.▼I want you...to\nprotect humans and\nReploids.▼Ze...ro...\nYou can do it...\nYou...can...
+46	{f3}pCan you hear me{e8}\nZero？▼My energy is almost\nall spent.▼I can't...stay in\nthis world...much\nlonger.▼Zero...▼I want to leave this\nworld in your care.▼The threat Weil\nrepresents has not\nleft this world.▼I want you...to\nprotect humans and\nReploids.▼Ze...ro...\nYou can do it...\nYou...can...
 47	{f3}ぜZero{e8} wake up！
-48	{f3}ぜZero！▼Ah{e8} what a relief！\nI was so worried\nabout you...▼{f3}よMr. Zero！ You{d0}ve\nregained\nconsciousness！▼What a relief...
-49	{f3}よHey！ Everyone！▼Mr. Zero is awake！\nHe{d0}s all right！\nYahooo！！！
+48	{f3}ぜZero！▼Ah{e8} what a relief！\nI was so worried\nabout you...▼{f3}よMr. Zero！ You've\nregained\nconsciousness！▼What a relief...
+49	{f3}よHey！ Everyone！▼Mr. Zero is awake！\nHe's all right！\nYahooo！！！
 50	{f3}4Where is this...the\nResistance Base？▼Who could have...？
 51	{f3}tZerrroooo...
-52	{f3}4{fb}Dark Elf？▼Wait{e8} no. You are...▼{f3}たShe brought you back\nhere.▼{f3}tZe...ro...▼{f3}ぜWhat a warm{e8} gentle\nlight...▼{f3}4Mother Elf...▼Has Weil{d0}s curse\nbeen broken？
-53	{f3}4{fb}Shouldn{d0}t we follow\nher？▼{f3}ぜShe{d0}s finally free.▼There{d0}s still Weil{e8}\nbut let{d0}s let her go\nin peace for now.
-54	{f3}ぜX told me about you{e8}\nZero.▼{f3}4Really...▼{f3}ぜI know you{d0}re not\nworried about a\nthing{e8} but...▼{f3}4？▼{f3}ぜEven if your body is\na copy...▼As long as your\nheart is your own{e8}\nyou are Zero.▼The one and only{e8}\nZero...
+52	{f3}4{fb}Dark Elf？▼Wait{e8} no. You are...▼{f3}たShe brought you back\nhere.▼{f3}tZe...ro...▼{f3}ぜWhat a warm{e8} gentle\nlight...▼{f3}4Mother Elf...▼Has Weil's curse\nbeen broken？
+53	{f3}4{fb}Shouldn't we follow\nher？▼{f3}ぜShe's finally free.▼There's still Weil{e8}\nbut let's let her go\nin peace for now.
+54	{f3}ぜX told me about you{e8}\nZero.▼{f3}4Really...▼{f3}ぜI know you're not\nworried about a\nthing{e8} but...▼{f3}4？▼{f3}ぜEven if your body is\na copy...▼As long as your\nheart is your own{e8}\nyou are Zero.▼The one and only{e8}\nZero...
 55	{f3}3Ciel...▼Thank you.▼{f3}そZe-Zero！
-56	{f3}3{fb}It{d0}s just me...▼I am...▼...Zero.
+56	{f3}3{fb}It's just me...▼I am...▼...Zero.

@@ -1,8 +1,8 @@
-0	{f3}らAh{e8} Mr. Zero！▼The enemy is\nwaiting in ambush up\nahead...▼There{d0}s no way we\ncan break through.▼Mr. Zero{e8} if you can\nmake an opening{e8}\nwe{d0}ll follow you.
+0	{f3}らAh{e8} Mr. Zero！▼The enemy is\nwaiting in ambush up\nahead...▼There's no way we\ncan break through.▼Mr. Zero{e8} if you can\nmake an opening{e8}\nwe'll follow you.
 1	{f3}3Is that it？
-2	{f3}WHah！▼That container was\non Omega{d0}s ship. So\nyou see{e8} it{d0}s ours.▼Has the legendary\nhero stooped to\nthievery？▼How deplorable.▼As king of the Snow\nPlains{e8} I do hereby\njudge your crime.
-3	{f3}GI{e8} Glacier Le\nCactank{e8} of\nWeil{d0}s Numbers{e8}▼have reached a\nverdict.▼The punishment for\nthievery is death！
+2	{f3}WHah！▼That container was\non Omega's ship. So\nyou see{e8} it's ours.▼Has the legendary\nhero stooped to\nthievery？▼How deplorable.▼As king of the Snow\nPlains{e8} I do hereby\njudge your crime.
+3	{f3}GI{e8} Glacier Le\nCactank{e8} of\nWeil's Numbers{e8}▼have reached a\nverdict.▼The punishment for\nthievery is death！
 4	{f3}FHah！▼Consider your sins\nfrom deep beneath\nthe silent snow！
-5	{f3}FOh...my...▼Not stopping at\nthievery{e8} you also\ndefy Lord Weil！？▼Lord Weil{d0}s new\norder will issue\njudgment upon you！▼Arrrrgh！
-6	{f3}らWe{d0}ve discovered\ndata inside the\ncontainer！▼Mr. Zero！\nWe{d0}ve recovered all\nof the data！▼I will continue\nsearching for more\ndata.
+5	{f3}FOh...my...▼Not stopping at\nthievery{e8} you also\ndefy Lord Weil！？▼Lord Weil's new\norder will issue\njudgment upon you！▼Arrrrgh！
+6	{f3}らWe've discovered\ndata inside the\ncontainer！▼Mr. Zero！\nWe've recovered all\nof the data！▼I will continue\nsearching for more\ndata.
 7	{f3} Operator: Mission completed.▼Commencing transfer.

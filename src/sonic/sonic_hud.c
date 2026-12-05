@@ -215,6 +215,64 @@ bool8 Sonic_PauseMenuUpdate(struct GameState* g) {
 
 // Replace Zero's face in the status panel (BG1, palette 5) with Sonic's.
 // Map positions of the 6x6 portrait; the bottom-right tile is panel frame.
+// The pause menu's "ZERO" name label is BG1 tiles 0x01..0x05 (top half) and
+// 0x15..0x19 (bottom half): white letters (colour 1, shaded 6..8) over a
+// gradient. Erase the letters with the colour to their left, then draw SONIC.
+#define LABEL_TILE(x, y) (((y) < 8 ? 0x01 : 0x15) + ((x) >> 3))
+#define LABEL_TOP 5
+#define LABEL_ROWS 9
+
+static vu16* labelPixel(u32 x, u32 y, u32* shift) {
+  u32 ofs = LABEL_TILE(x, y) * 32 + (y & 7) * 4 + ((x & 7) >> 1);
+  *shift = ((x & 1) << 2) + ((ofs & 1) << 3);
+  return (vu16*)(VRAM + 0x4000 + (ofs & ~1));
+}
+
+static u32 getLabelPixel(u32 x, u32 y) {
+  u32 shift;
+  vu16* p = labelPixel(x, y, &shift);
+  return (*p >> shift) & 0xF;
+}
+
+static void setLabelPixel(u32 x, u32 y, u32 color) {
+  u32 shift;
+  vu16* p = labelPixel(x, y, &shift);
+  *p = (*p & ~(0xF << shift)) | (color << shift);
+}
+
+static void patchMenuLabel(void) {
+  // 6x9 glyphs, one bit per pixel, MSB = left column
+  static const u8 sGlyphs[5][LABEL_ROWS] = {
+      {0x1E, 0x33, 0x30, 0x30, 0x1E, 0x03, 0x03, 0x33, 0x1E},  // S
+      {0x1E, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x1E},  // O
+      {0x33, 0x3B, 0x3B, 0x3F, 0x37, 0x37, 0x33, 0x33, 0x33},  // N
+      {0x3F, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x3F},  // I
+      {0x1E, 0x33, 0x30, 0x30, 0x30, 0x30, 0x30, 0x33, 0x1E},  // C
+  };
+  u32 x, y, g, last;
+
+  for (y = LABEL_TOP; y < LABEL_TOP + LABEL_ROWS; y++) {
+    last = getLabelPixel(0, y);
+    for (x = 0; x < 40; x++) {
+      u32 c = getLabelPixel(x, y);
+      if (c == 1 || (c >= 6 && c <= 8)) {
+        setLabelPixel(x, y, last);
+      } else {
+        last = c;
+      }
+    }
+  }
+  for (g = 0; g < 5; g++) {
+    for (y = 0; y < LABEL_ROWS; y++) {
+      for (x = 0; x < 6; x++) {
+        if (sGlyphs[g][y] & (0x20 >> x)) {
+          setLabelPixel(3 + g * 7 + x, LABEL_TOP + y, 1);
+        }
+      }
+    }
+  }
+}
+
 void Sonic_PatchMenuPortrait(void) {
   static const u8 sRows[6] = {0x14, 0x34, 0x54, 0x1A, 0x3A, 0x5A};
   u32 r, c;
@@ -229,4 +287,5 @@ void Sonic_PatchMenuPortrait(void) {
     }
   }
   CpuFastCopy(gSonicMenuPortrait_Pal, &gPaletteManager.buf[5 * 16], 32);
+  patchMenuLabel();
 }
