@@ -15,6 +15,7 @@
 #include "text.h"
 #include "vfx.h"
 #include "zero.h"
+#include "sonic_patch.h"
 
 extern const TextID CielGoodluckTextIDs[];
 
@@ -54,7 +55,7 @@ static bool32 Cmd_gimmick(struct VM* vm);
 static bool32 Cmd_cmd1c(struct VM* vm);
 static bool32 Cmd_sweep(struct VM* vm);
 static bool32 Cmd_lockmenu(struct VM* vm);
-static bool32 Cmd_eventflag(struct VM* vm);
+bool32 Cmd_eventflag(struct VM* vm);  // vanilla-address trampoline, see sonic_patch.h
 static bool32 Cmd_load_graphic_primitive(struct VM* vm);
 static bool32 Cmd_drop(struct VM* vm);
 static bool32 Cmd_result_screen(struct VM* vm);
@@ -1244,7 +1245,8 @@ static bool32 Cmd_lockmenu(struct VM* vm) {
   return FALSE;
 }
 
-static bool32 Cmd_eventflag(struct VM* vm) {
+SONIC_TRAMPOLINE_LOCAL(Cmd_eventflag, SonicPatch_Cmd_eventflag, 148);
+SONIC_PATCH bool32 SonicPatch_Cmd_eventflag(struct VM* vm) {
   struct GameCommandCommon* c = &(vm->pc)->c;
   switch (c->status) {
     case 0: {  // cutscene_start, イベント区間の開始を示す

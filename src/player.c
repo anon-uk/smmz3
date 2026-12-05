@@ -5,6 +5,7 @@
 #include "sonic.h"
 #include "sound.h"
 #include "zero.h"
+#include "sonic_patch.h"
 
 static void _AppendHazardID(struct Zero* z, u16 target);
 static s32 hazard_08028114(struct Zero* z, s32 x, s32 y);
@@ -64,7 +65,8 @@ void RemovePlayer(struct Entity* p) { SET_PLAYER_ROUTINE(p, ENTITY_EXIT); }
 
 // --------------------------------------------
 
-void LoadZeroPalette(struct Entity* _, u32 c) {
+SONIC_TRAMPOLINE_GLOBAL(LoadZeroPalette, SonicPatch_LoadZeroPalette, 108);
+SONIC_PATCH void SonicPatch_LoadZeroPalette(struct Entity* _, u32 c) {
   // clang-format off
   static const ALIGNED(4) rgb555 sZeroPalettes[9][16] = { // 0x0835e074
     { 0xCA49, 0x2128, 0xB4A0, 0xC588, 0x6AD2, 0xFFFF, 0x8A1B, 0x82FF, 0x43BF, 0x575F, 0xA053, 0xAC9A, 0xB15F, 0x469F, 0x95AB, 0x9EB1 },
@@ -212,7 +214,8 @@ u8 getMaxHP1x(struct Zero* z) {
  * @brief Gain E-Crystal
  * @return TRUE: success, FALSE: fail
  */
-bool8 AddECrystal(struct Zero* z, u16 amount) {
+SONIC_TRAMPOLINE_GLOBAL(AddECrystal, SonicPatch_AddECrystal, 56);
+SONIC_PATCH bool8 SonicPatch_AddECrystal(struct Zero* z, u16 amount) {
   struct ZeroAsset* a = (struct ZeroAsset*)&((z->unk_b4).status);
   Sonic_AddRings(z, (amount >= 10) ? 5 : 1);
   if (a->EC < 10000) {
@@ -229,7 +232,8 @@ bool8 AddECrystal(struct Zero* z, u16 amount) {
  * @brief increment Subtank HP
  * @return TRUE: success, FALSE: fail (No Subtank, or All Subtanks are filled)
  */
-bool8 incrementSubtankHP(struct Zero* z) {
+SONIC_TRAMPOLINE_GLOBAL(incrementSubtankHP, SonicPatch_incrementSubtankHP, 60);
+SONIC_PATCH bool8 SonicPatch_incrementSubtankHP(struct Zero* z) {
   u8* tanks;
   u8* tank;
   u8 hp;

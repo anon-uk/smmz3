@@ -12,23 +12,25 @@
 #include "sound.h"
 #include "vfx.h"
 #include "weapon.h"
+#include "sonic_patch.h"
 
 static const ZeroFunc sHandlePlayerInputs[12];
 static const ZeroFunc sZeroUpdates[12];
 static const ZeroFunc sZeroAttacks[4];
 
-static void onCollision(struct Body* body, Coords32* r1 UNUSED, Coords32* r2 UNUSED);
+void onCollision(struct Body* body, Coords32* r1 UNUSED, Coords32* r2 UNUSED);  // vanilla-address trampoline, see sonic_patch.h
 
 void InitPlayerKeyMap(struct Zero* z);
 void FUN_08033ed4(struct Zero* z);
 
 // ------------------------------------------------------------------------------------------------------------------------------------
 
-static void Zero_Init(struct Zero* z);
-static void Zero_Update(struct Zero* z);
+void Zero_Init(struct Zero* z);  // vanilla-address trampoline, see sonic_patch.h
+void Zero_Update(struct Zero* z);  // vanilla-address trampoline, see sonic_patch.h
 
 // 0x08028fd8
-static void Zero_Init(struct Zero* z) {
+SONIC_TRAMPOLINE_LOCAL(Zero_Init, SonicPatch_Zero_Init, 744);
+SONIC_PATCH void SonicPatch_Zero_Init(struct Zero* z) {
 #if 1
   s32 i;
   struct Zero_b4* b4;
@@ -122,7 +124,8 @@ static void Zero_Init(struct Zero* z) {
 }
 
 // 0x080292c0
-static void Zero_Update(struct Zero* z) {
+SONIC_TRAMPOLINE_LOCAL(Zero_Update, SonicPatch_Zero_Update, 1820);
+SONIC_PATCH void SonicPatch_Zero_Update(struct Zero* z) {
 #if 1
   s32 x = (z->s).coord.x;
   s32 y = (z->s).coord.y;
@@ -298,7 +301,8 @@ static void Zero_Disappear(struct Zero* z) {
 
 // 0x08029a10
 // Sonic collision handler (combat hits + Ring scatter damage)
-static void onCollision(struct Body* body, Coords32* r1 UNUSED, Coords32* r2 UNUSED) {
+SONIC_TRAMPOLINE_LOCAL(onCollision, SonicPatch_onCollision, 156);
+SONIC_PATCH void SonicPatch_onCollision(struct Body* body, Coords32* r1 UNUSED, Coords32* r2 UNUSED) {
   struct Zero* z = (struct Zero*)body->parent;
   Sonic_OnCollision(z, body);
 }

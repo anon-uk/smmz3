@@ -193,9 +193,9 @@ void Sonic_SetAnim(struct Zero* z, u8 animId) {
   }
   gSonic.animId = animId;
   gSonic.animTexture = 0xFF;
-  ResetAnimState(&(z->s).motion, sSonicAnimSeqs[animId]);
+  ResetAnimState(&gSonic.motion, sSonicAnimSeqs[animId]);
   (z->s).spr.sprites = (struct MetaspriteHeader*)sSonicMetasprites[animId];
-  SetAnimSubID(&(z->s).motion, 0);
+  SetAnimSubID(&gSonic.motion, 0);
 }
 
 void Sonic_UpdateAnim(struct Zero* z) {
@@ -210,16 +210,14 @@ void Sonic_UpdateAnim(struct Zero* z) {
     gSonic.animId = animId;
   }
 
-  // Guard: if a stage cutscene/script overwrote Zero's motion table with a vanilla
-  // animation, immediately restore Sonic's table to prevent out-of-bounds spriteIdx!
-  if ((z->s).motion.table != sSonicAnimSeqs[animId]) {
-    ResetAnimState(&(z->s).motion, sSonicAnimSeqs[animId]);
-    SetAnimSubID(&(z->s).motion, 0);
+  if (gSonic.motion.table != sSonicAnimSeqs[animId]) {
+    ResetAnimState(&gSonic.motion, sSonicAnimSeqs[animId]);
+    SetAnimSubID(&gSonic.motion, 0);
     gSonic.animTexture = 0xFF;
   }
 
-  StepAnimState(&(z->s).motion);
-  spriteIdx = (z->s).motion.table[(z->s).motion.id][(z->s).motion.cmdIdx].param;
+  StepAnimState(&gSonic.motion);
+  spriteIdx = gSonic.motion.table[gSonic.motion.id][gSonic.motion.cmdIdx].param;
   spr->spriteIdx = spriteIdx;
 
   meta = sSonicMetasprites[animId];
@@ -1024,6 +1022,11 @@ void Sonic_Update(struct Zero* z) {
   Sonic_UpdateRingBoxes(z);
 
   if ((mode != ZERO_GROUND) && (mode != ZERO_AIR) && (mode != ZERO_WALL)) {
+    // Vanilla mode handlers (teleport, doors, talk, ladder, bind, cyber door) wait on
+    // Zero's motion timing (ANIM_NEXT_GOTO / ANIM_END). Step it without drawing Zero.
+    if ((z->s).motion.table != NULL) {
+      StepAnimState(&(z->s).motion);
+    }
     if (mode == ZERO_DAMAGED) {
       gSonic.state = SM_DEAD;
     } else if ((mode == ZERO_DOOR_2D) || (mode == ZERO_DOOR_3D)) {

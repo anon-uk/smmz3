@@ -3,6 +3,7 @@
 #include "global.h"
 #include "overworld.h"
 #include "sprite.h"
+#include "sonic_patch.h"
 
 static void focus(struct Camera* camera, u8 r1);
 
@@ -44,8 +45,8 @@ void Camera_Render(struct Camera* cam) {
 static void CameraMode0Callback(struct Camera* _);
 static void CameraMode1Callback_ForceScroll(struct Camera* cam);
 static void CameraMode2Callback(struct Camera* cam);
-static void CameraMode3Callback(struct Camera* cam);
-static void CameraMode4Callback(struct Camera* cam);
+void CameraMode3Callback(struct Camera* cam);  // vanilla-address trampoline, see sonic_patch.h
+void CameraMode4Callback(struct Camera* cam);  // vanilla-address trampoline, see sonic_patch.h
 static void CameraMode7Callback(struct Camera* cam);
 
 // 0x0801a640
@@ -239,7 +240,8 @@ static void CameraMode2Callback(struct Camera* cam) {
 }
 
 // レジスタンスベース、 バイル研究所 の　ボスラッシュ部屋のうち横幅が画面1枚に収まる部屋(ブレイジンフリザード、チルドレイナラビッタ、デスタンツマンティスク、キュービットフォクスター戦) で使用
-static void CameraMode3Callback(struct Camera* cam) {
+SONIC_TRAMPOLINE_LOCAL(CameraMode3Callback, SonicPatch_CameraMode3Callback, 248);
+SONIC_PATCH void SonicPatch_CameraMode3Callback(struct Camera* cam) {
   s32 zx, zy, tmp;
   Coords32 c, d, target;
   if (cam->isCallbackOnce == 0) {
@@ -300,7 +302,8 @@ static void CameraMode3Callback(struct Camera* cam) {
 }
 
 // 0x0801a9e0
-static void CameraMode4Callback(struct Camera* cam) {
+SONIC_TRAMPOLINE_LOCAL(CameraMode4Callback, SonicPatch_CameraMode4Callback, 304);
+SONIC_PATCH void SonicPatch_CameraMode4Callback(struct Camera* cam) {
   s32 zx, zy, tmp;
   Coords32 c, d, target;
   if (cam->isCallbackOnce == 0) {

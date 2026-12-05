@@ -68,6 +68,7 @@ SECTIONS {
 	ALIGN(4)
 	{
 			src/sonic/*.o (.text);
+			*(.sonic_text);
 			src/sonic/*.o (.rodata .rodata.*);
 	} >rom = 0x00
 

@@ -7,6 +7,7 @@
 #include "gba/gba.h"
 #include "types.h"
 #include "zero.h"
+#include "animation.h"
 
 struct GameState;
 
@@ -135,6 +136,7 @@ struct RingBoxPopup {
 };
 
 struct SonicState {
+  AnimState motion;  // Sonic-only animation state; z->s.motion stays owned by vanilla code
   s32 groundSpeed;
   u8 state;
   u8 animId;

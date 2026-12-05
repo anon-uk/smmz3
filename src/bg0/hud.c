@@ -5,6 +5,7 @@
 #include "gpu_regs.h"
 #include "sonic.h"
 #include "story.h"
+#include "sonic_patch.h"
 
 static void drawZeroHPWeaponIcon(void* p);
 static void FUN_080ea3c8(void* p);
@@ -26,7 +27,8 @@ void ResetHUD(u16* bg0) {
   gHUD.timeLeft = NULL;
 }
 
-void DrawStatus(void) {
+SONIC_TRAMPOLINE_GLOBAL(DrawStatus, SonicPatch_DrawStatus, 268);
+SONIC_PATCH void SonicPatch_DrawStatus(void) {
   gWindowRegBuffer.winin[2] |= WINOUT_WIN01_BG0;
   if (gHUD.offset_y == 0) {
     if (!FLAG(gCurStory.s.gameflags, DEMO_PLAY)) {

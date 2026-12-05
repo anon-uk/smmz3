@@ -4,6 +4,7 @@
 #include "sonic.h"
 #include "stagerun.h"
 #include "story.h"
+#include "sonic_patch.h"
 
 // Disk drop from enemy
 struct DiskDrop {
@@ -22,7 +23,8 @@ static const u16 sItemDropRates[ITEM_COUNT][7];
 static const ALIGNED(2) struct DiskDrop sEnemyDiskDrops[42];
 static const u8 sStageEnemyDiskDrops[STAGE_COUNT];
 
-u32 TryDropItem(u32 table, Coords32* c) {
+SONIC_TRAMPOLINE_GLOBAL(TryDropItem, SonicPatch_TryDropItem, 224);
+SONIC_PATCH u32 SonicPatch_TryDropItem(u32 table, Coords32* c) {
   u16 n;
   const u16* tbl;
 

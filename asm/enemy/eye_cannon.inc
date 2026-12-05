@@ -181,7 +181,7 @@ _08084870:
 	movs r3, #7
 	bl InitBody
 	str r6, [r4, #0x2c]
-	ldr r0, _080848C4 @ =0x08084705
+	ldr r0, _080848C4 @ =onCollision+1
 	str r0, [r4, #0x24]
 	adds r0, r6, #0
 	adds r0, #0xb4
@@ -198,7 +198,7 @@ _080848BA:
 	bx r0
 	.align 2, 0
 _080848C0: .4byte 0x08368310
-_080848C4: .4byte 0x08084705
+_080848C4: .4byte onCollision+1
 
 	thumb_func_start EyeCannon_Update
 EyeCannon_Update: @ 0x080848C8

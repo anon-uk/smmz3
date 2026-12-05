@@ -4,6 +4,7 @@
 #include "global.h"
 #include "menu.h"
 #include "sonic.h"
+#include "sonic_patch.h"
 
 // 08547280 のidx
 const u8 u8_ARRAY_08386378[16] = {
@@ -86,7 +87,8 @@ const MenuLoopFunc gMainMenuFocusLoops[8] = {
 // ------------------------------------------------------------------------------------------------------------------------------------
 
 // 01 02 xx xx
-void EachMenuLoop_MainMenu(struct GameState* g) {
+SONIC_TRAMPOLINE_GLOBAL(EachMenuLoop_MainMenu, SonicPatch_EachMenuLoop_MainMenu, 24);
+SONIC_PATCH void SonicPatch_EachMenuLoop_MainMenu(struct GameState* g) {
   (void)sMainManuLoops;
   Sonic_PauseMenuUpdate(g);
   return;
