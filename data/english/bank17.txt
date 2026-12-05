@@ -1,0 +1,18 @@
+0	
+1	{f3}3Dr. Weil！
+2	{f3}wHeheheheheee...▼How gallant you are{e8}\nZero. To play hero{e8}\nall by yourself！▼All the Reploids in\nthe entire world are\nnow under my power.▼Humans are like\npigs{e8} dependent upon\nthe Reploids for▼their very\nexistence...▼You do realize{e8}\ndon{d0}t you{e8} that if I\nfelt like it{e8}▼I could wipe all\nhumans out in the\nblink of an eye？
+3	{f3}はCrea！ Prea！\nDo with this one as\nyou please！▼I{d0}ve got some pig\nsqueals to enjoy.▼The squeals of\nindolent pigs{e8}\nwasting their▼pitiful lives on\nidle pursuits.▼Would you like to\nknow who rules this\nworld？！▼Heheheheheee...▼Bwahahahahah！
+4	{f3}もHe{d0}s back！\nThe bad Reploid！
+5	{f3}ゅHe{d0}s back！\nThe fake Reploid！
+6	{f3}もI{d0}ll rip you to\npieces！
+7	{f3}ゅI{d0}ll tear you to\nshreds！
+8	{f3}もAhahahahahahaa！\nHe{d0}s all ripped to\npieces！▼{f3}ゅTeheheheeehee！\nHe{d0}s all torn to\nshreds！
+9	{f3}もPrea{e8} there{d0}s\nsomething wrong...
+10	{f3}ゅYes Crea{e8} there{d0}s\nsomething wrong...
+11	{f3}もI feel like I{d0}m\nbeing stabbed with\npins and needles...
+12	{f3}ゅI feel like I{d0}m\nbeing smashed with\nclubs and hammers...▼Mi...meeeeeee！
+13	{f3} Ciel: Zero{e8} are you all▼right？ I just received▼some new information▼from X. Come back to the▼Resistance Base.
+14	{f3}3Understood.\nTransfer me.
+15	{f3}oI never thought I\nwould meet you again\nin this world.▼If{e8} thanks to Omega\nand his ilk{e8} the\nportal to Cyberspace▼has been opened{e8}\nthen fate is truly\nan ironic thing.▼{f3}3Phantom...one of the\nFour Guardians of\nNeo Arcadia！▼But...\nI defeated you...▼{f3}oThis is a shadow\nworld{e8} where both\nReploid souls and▼Cyber-elves live.\nAfter you defeated\nme{e8} I became a mere▼soul{e8} and somehow\ndrifted back to\nCyberspace.▼This space{e8} where\nall data flows to\nin the end...▼And there I learned\nall truths.▼About Omega...\nThe Dark Elf...\nAnd you{e8} Zero...▼That{d0}s right.\nEverything.▼{f3}3So...what{d0}s your\npoint？▼{f3}oExactly this. You\nnever had what it\ntakes to be a hero.▼I can{d0}t stand to\nlook at you. Now it\nis time for your▼deletion{e8} by my\nhand！
+16	{f3}nAll legends are\nforgotten in the\nend. Goodbye{e8} Zero！
+17	{f3}n*gasp*▼You truly did...\nhave the soul of a\nhero...▼Go...▼Cross blades with\nOmega{e8} and show what\nthat body can do！▼Will your blade\nflinch after you\nlearn the truth？▼Do you have what it\ntakes...to be a\nhero？▼You must be the\none to determine\nthat！

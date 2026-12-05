@@ -42,6 +42,7 @@ extern TextPrinter gTextPrinter;
 extern char_t gTerminateCharCode;
 
 extern const u8 gFontBold[][TILE_SIZE_4BPP];
+extern const u8 gEnFontBold[][TILE_SIZE_4BPP];
 
 void LoadAsciiBold(void);
 void ResetCharTiles(void);

@@ -26,7 +26,7 @@ void LoadAsciiBold(void) {
   };  // 0x080ff15c
 
   u8 val;
-  CpuFastCopy(gFontBold, (void*)(CHAR_BASE(0) + VRAM + FONT_BOLD), 2048);
+  CpuFastCopy(gEnFontBold, (void*)(CHAR_BASE(0) + VRAM + FONT_BOLD), 2048);
   val = 0;
   CpuFastCopy(sDefaultBGPalette, gPaletteManager.buf, 32);
   gTextPrinter.startX = val;  // 0
@@ -54,7 +54,7 @@ NON_MATCH void ResetCharTiles(void) {
 }
 
 void LoadKatakanaBold(void) {
-  const void* src = &gFontBold[64];
+  const void* src = &gEnFontBold[64];
   void* dst = (void*)(VRAM + 0x7000 + CHAR_BASE(0));
   CpuFastCopy(src, dst, 64 * TILE_SIZE_4BPP);
 }
@@ -115,7 +115,7 @@ NAKED void FUN_080e98ec(void) {
 _080E9906:\n\
 	movs r2, #0xf\n\
 	mov r8, r2\n\
-	ldr r0, _080E9970 @ =gFont\n\
+	ldr r0, _080E9970 @ =gEnFont\n\
 	mov sl, r0\n\
 	movs r1, #0xf8\n\
 	lsls r1, r1, #1\n\
@@ -166,11 +166,11 @@ _080E9924:\n\
 	b _080E9A04\n\
 	.align 2, 0\n\
 _080E996C: .4byte gTextPrinter\n\
-_080E9970: .4byte gFont\n\
+_080E9970: .4byte gEnFont\n\
 _080E9974: .4byte gVideoRegBuffer+4\n\
 _080E9978: .4byte 0x000001FF\n\
 _080E997C: .4byte 0x0000FFF0\n\
-_080E9980: .4byte gFont+(32*16)\n\
+_080E9980: .4byte gEnFont+(32*16)\n\
 _080E9984:\n\
 	ldr r0, _080E99D0 @ =0x000003FF\n\
 	cmp r2, r0\n\

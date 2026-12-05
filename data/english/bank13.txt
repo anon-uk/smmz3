@@ -1,0 +1,6 @@
+0	{f3}むOperator:\nThe facility{d0}s core\nhas not yet been▼activated.▼We{d0}ll need to\nactivate the core\nand reestablish▼facility opera-\ntions to get into\nthe deeper areas.
+1	{f3}3What{d0}s this？
+2	{f3}UTeeheehee...▼Hey！ You weren{d0}t\nsupposed to see\nthis place.▼{f3}3...▼{f3}UThis is a Dark Elf\ncopy factory.▼We{d0}ve got copies of\nthe Dark Elf\nsleeping here.▼In other words{e8}\nBaby Elves.▼We had the factory\nsealed off so\nnobody{d0}d get▼suspicious. Now\nyou{d0}ve done it！▼I{d0}ll have to ensure\nyou remain silent\nabout this...▼...For-e-ver！
+3	{f3}EI am Cubit Foxtar{e8}\nmember of Weil{d0}s\nNumbers！▼I{d0}ll make sure you\nnever talk again！
+4	{f3}DTeehee！ That{d0}s it！\nSee what happens\nto nosy people！▼Relax！ I{d0}ll show you\nthe way to the\nafterlife.
+5	{f3}DIf I am defeated{e8}\nthis room will cease\nfunctioning{e8}▼and the copies will\nall die...▼There will be no\nproof. Nobody will\nknow the truth.▼And anyway...▼We don{d0}t actually\nneed the Baby Elves.\nThe Dark Elf alone▼will be enough to\ntake care of the\nReploids...▼I can already see\nit... The shining\nfuture{e8} the new▼world Lord Weil is\nabout to create...▼And I see...you{e8}\nwallowing in the\ndepths of despair！▼Teeheeheeeeeee！

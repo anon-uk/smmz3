@@ -1,0 +1,129 @@
+0	You got the {f2}{f9}{f1}▼Secret Disk！
+1	{f2}You cannot analyze this{f1}▼{f2}disk here.{f1}
+2	You got a Sub Tank！
+3	The Cyber-elf converted to▼a Sub Tank！
+4	You captured the EX skill▼of {f2}Deathtanz Mantisk{f1}！▼You got the {f2}1000 Slash{f1}！
+5	You captured the EX skill▼of {f2}Deathtanz Mantisk{f1}！▼You got the {f2}1000 Slash{f1}！
+6	You captured the EX skill▼of {f2}Deathtanz Mantisk{f1}！▼You got the {f2}1000 Slash{f1}！
+7	You captured the EX skill▼of {f2}Deathtanz Mantisk{f1}！▼You got the {f2}1000 Slash{f1}！
+8	You captured the EX skill▼of {f2}Deathtanz Mantisk{f1}！▼You got the {f2}1000 Slash{f1}！
+9	You captured the EX skill▼of {f2}Deathtanz Mantisk{f1}！▼You got the {f2}1000 Slash{f1}！
+10	You captured the EX skill▼of {f2}Deathtanz Mantisk{f1}！▼You got the {f2}1000 Slash{f1}！
+11	You captured the EX skill▼of {f2}Childre Inarabitta{f1}！▼You got the {f2}ThrowBlade{f1}！
+12	You captured the EX skill▼of {f2}Blazin{d0} Flizard{f1}！▼You got the {f2}BurstShot{f1}！
+13	You captured the EX skill▼of {f2}Devilbat Schilt{f1}！▼You got the {f2}SaberSmash{f1}！
+14	You captured the EX skill▼of {f2}Blizzack Staggroff R{f1}！▼You got the {f2}BlizzrdArrow{f1}！
+15	You captured the EX skill▼of {f2}Hanumachine R{f1}！▼You got the {f2}SplitHeavens{f1}！
+16	You captured the EX skill▼of {f2}Glacier Le Cactank{f1}！▼You got the {f2}OrbitShield{f1}！
+17	You captured the EX skill▼of {f2}Copy X Mark II{f1}！▼You got the {f2}ReflectLaser{f1}！
+18	You captured the EX skill▼of {f2}Tretista Kelverian{f1}！▼You got the {f2}GaleAttack{f1}！
+19	You captured the EX skill▼of {f2}Anubis Necromancess V{f1}！▼You got the {f2}ShieldSweep{f1}！
+20	You captured the EX skill▼of {f2}Cubit Foxtar{f1}！▼You got the {f2}SoulLauncher{f1}！
+21	You captured the EX skill▼of {f2}Volteel Biblio{f1}！▼You got the {f2}V-Shot{f1}！
+22	You got the {f2}Light{f1}▼Body Chip！
+23	You got the {f2}Ice{f1}▼Body Chip！
+24	You got the {f2}Flame{f1}▼Body Chip！
+25	You got the {f2}Thunder{f1}▼Body Chip！
+26	You got the {f2}Absorber{f1}▼Body Chip！
+27	You got the {f2}Shadow Dash{f1}▼Foot Chip！
+28	You got the {f2}Double Jump{f1}▼Foot Chip！
+29	You got the {f2}Spike{f1}▼Foot Chip！
+30	You got the {f2}Quick{f1}▼Foot Chip！
+31	You got the {f2}Recoil Rod{f1}！
+32	You got the {f2}S.Boomerang{f1}！
+33	Cyber-elf {f2}Martina{f1} was▼inside！
+34	Cyber-elf {f2}Milvy{f1} was▼inside！
+35	Cyber-elf {f2}Elphy{f1} was▼inside！
+36	Cyber-elf {f2}Sylphy{f1} was▼inside！
+37	Cyber-elf {f2}Rilphy{f1} was▼inside！
+38	Cyber-elf {f2}Artan{f1} was▼inside！
+39	Cyber-elf {f2}Zictan{f1} was▼inside！
+40	Cyber-elf {f2}Mott{f1} was▼inside！
+41	Cyber-elf {f2}Dott{f1} was▼inside！
+42	Cyber-elf {f2}Curiph{f1} was▼inside！
+43	Cyber-elf {f2}Luriph{f1} was▼inside！
+44	Cyber-elf {f2}Suriph{f1} was▼inside！
+45	Cyber-elf {f2}Tiriph{f1} was▼inside！
+46	Cyber-elf {f2}Yuriph{f1} was▼inside！
+47	Cyber-elf {f2}Beriph{f1} was▼inside！
+48	Cyber-elf {f2}Wiliph{f1} was▼inside！
+49	Cyber-elf {f2}Cyliph{f1} was▼inside！
+50	Cyber-elf {f2}Snoq{f1} was▼inside！
+51	Cyber-elf {f2}Mathiq{f1} was▼inside！
+52	Cyber-elf {f2}Miyaq{f1} was▼inside！
+53	Cyber-elf {f2}Ajiq{f1} was▼inside！
+54	Cyber-elf {f2}Dobuq{f1} was▼inside！
+55	Cyber-elf {f2}Mulaq{f1} was▼inside！
+56	Cyber-elf {f2}Mailla{f1} was▼inside！
+57	Cyber-elf {f2}Miulla{f1} was▼inside！
+58	Cyber-elf {f2}Cloppe{f1} was▼inside！
+59	Cyber-elf {f2}Sloppe{f1} was▼inside！
+60	Cyber-elf {f2}Putite{f1} was▼inside！
+61	Cyber-elf {f2}Balette{f1} was▼inside！
+62	Cyber-elf {f2}Maya{f1} was▼inside！
+63	Cyber-elf {f2}Kwappa{f1} was▼inside！
+64	Cyber-elf {f2}Gambul{f1} was▼inside！
+65	Cyber-elf {f2}Biraid{f1} was▼inside！
+66	Cyber-elf {f2}Birleaf{f1} was▼inside！
+67	Cyber-elf {f2}Pitapah{f1} was▼inside！
+68	Cyber-elf {f2}Pitapuh{f1} was▼inside！
+69	Cyber-elf {f2}Beetack{f1} was▼inside！
+70	Cyber-elf {f2}Beenipe{f1} was▼inside！
+71	Cyber-elf {f2}Archim{f1} was▼inside！
+72	Cyber-elf {f2}Archil{f1} was▼inside！
+73	Cyber-elf {f2}Byse{f1} was▼inside！
+74	Cyber-elf {f2}Dylphina{f1} was▼inside！
+75	Cyber-elf {f2}Lizetus{f1} was▼inside！
+76	Cyber-elf {f2}Cottus{f1} was▼inside！
+77	Cyber-elf {f2}Shuthas{f1} was▼inside！
+78	Cyber-elf {f2}Malthas{f1} was▼inside！
+79	Cyber-elf {f2}Ilethas{f1} was▼inside！
+80	Cyber-elf {f2}Enethas{f1} was▼inside！
+81	Cyber-elf {f2}Busras{f1} was▼inside！
+82	Cyber-elf {f2}Sabras{f1} was▼inside！
+83	Cyber-elf {f2}Roderas{f1} was▼inside！
+84	Cyber-elf {f2}Boomeras{f1} was▼inside！
+85	Cyber-elf {f2}Clokkle{f1} was▼inside！
+86	Cyber-elf {f2}Metoras{f1} was▼inside！
+87	Cyber-elf {f2}Metorika{f1} was▼inside！
+88	Cyber-elf {f2}Metorph{f1} was▼inside！
+89	Cyber-elf {f2}Metella{f1} was▼inside！
+90	Cyber-elf {f2}Meterom{f1} was▼inside！
+91	Cyber-elf {f2}Kynite{f1} was▼inside！
+92	Cyber-elf {f2}Surnite{f1} was▼inside！
+93	Cyber-elf {f2}Tenite{f1} was▼inside！
+94	Cyber-elf {f2}Stopalla{f1} was▼inside！
+95	Cyber-elf {f2}Stopina{f1} was▼inside！
+96	Cyber-elf {f2}Stopule{f1} was▼inside！
+97	Cyber-elf {f2}Stopeta{f1} was▼inside！
+98	Cyber-elf {f2}Stoposa{f1} was▼inside！
+99	Cyber-elf {f2}Hanmarga{f1} was▼inside！
+100	Cyber-elf {f2}Hanmarji{f1} was▼inside！
+101	Cyber-elf {f2}Hanmarbo{f1} was▼inside！
+102	Cyber-elf {f2}Aina{f1} was▼inside！
+103	Cyber-elf {f2}Acooi{f1} was▼inside！
+104	Cyber-elf {f2}Achoon{f1} was▼inside！
+105	Cyber-elf {f2}Anater{f1} was▼inside！
+106	Cyber-elf {f2}Awarne{f1} was▼inside！
+107	You got {f2}80{f1} E-Crystals！
+108	You got {f2}100{f1} E-Crystals！
+109	You got {f2}200{f1} E-Crystals！
+110	You got {f2}150{f1} E-Crystals！
+111	You got {f2}40{f1} E-Crystals！
+112	You got {f2}100{f1} E-Crystals！
+113	You got {f2}100{f1} E-Crystals！
+114	You got {f2}50{f1} E-Crystals！
+115	You got {f2}80{f1} E-Crystals！
+116	You got {f2}100{f1} E-Crystals！
+117	You got {f2}100{f1} E-Crystals！
+118	You got {f2}40{f1} E-Crystals！
+119	You got {f2}500{f1} E-Crystals！
+120	You got {f2}100{f1} E-Crystals！
+121	You got {f2}100{f1} E-Crystals！
+122	You got {f2}100{f1} E-Crystals！
+123	You got the {f2}Auto-Charge{f1}▼Head Chip！
+124	You got the {f2}Auto-Recover{f1}▼Head Chip！
+125	You got the {f2}Quick Charge{f1}▼Head Chip！
+126	You got the {f2}Frog{f1}▼Foot Chip！
+127	You got the {f2}Splash Jump{f1}▼Foot Chip！
+128	You got the {f2}Ultima Foot{f1}▼Foot Chip！

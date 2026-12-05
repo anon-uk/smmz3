@@ -547,7 +547,7 @@ _080F154E:\n\
 	ands r0, r1\n\
 	cmp r0, #0\n\
 	bne _080F15A0\n\
-	ldr r2, _080F1594 @ =StringOfsTable\n\
+	ldr r2, _080F1594 @ =gEnStringOfsTable\n\
 	ldr r1, _080F1598 @ =StageNameIdxs\n\
 	lsls r0, r3, #1\n\
 	adds r0, r0, r1\n\
@@ -555,7 +555,7 @@ _080F154E:\n\
 	lsls r0, r0, #1\n\
 	adds r0, r0, r2\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _080F159C @ =gStringData\n\
+	ldr r1, _080F159C @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	movs r1, #2\n\
 	movs r2, #0xd\n\
@@ -565,14 +565,14 @@ _080F154E:\n\
 _080F1588: .4byte gTextWindow+8\n\
 _080F158C: .4byte gScore\n\
 _080F1590: .4byte MissionBitfields_083861e8\n\
-_080F1594: .4byte StringOfsTable\n\
+_080F1594: .4byte gEnStringOfsTable\n\
 _080F1598: .4byte StageNameIdxs\n\
-_080F159C: .4byte gStringData\n\
+_080F159C: .4byte gEnStringData\n\
 _080F15A0:\n\
-	ldr r0, _080F15F0 @ =StringOfsTable\n\
+	ldr r0, _080F15F0 @ =gEnStringOfsTable\n\
 	adds r0, #0x96\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _080F15F4 @ =gStringData\n\
+	ldr r1, _080F15F4 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	movs r1, #2\n\
 	movs r2, #0xd\n\
@@ -608,8 +608,8 @@ _080F15BE:\n\
 	bl PlaySound\n\
 	b _080F1D84\n\
 	.align 2, 0\n\
-_080F15F0: .4byte StringOfsTable\n\
-_080F15F4: .4byte gStringData\n\
+_080F15F0: .4byte gEnStringOfsTable\n\
+_080F15F4: .4byte gEnStringData\n\
 _080F15F8: .4byte gJoypad\n\
 _080F15FC: .4byte gScore\n\
 _080F1600: .4byte MissionBitfields_083861e8\n\
@@ -1004,7 +1004,7 @@ _080F190C:\n\
 	movs r2, #0\n\
 	cmp r7, #0\n\
 	ble _080F197E\n\
-	ldr r3, _080F1A4C @ =StringOfsTable\n\
+	ldr r3, _080F1A4C @ =gEnStringOfsTable\n\
 	mov sb, r3\n\
 	ldr r4, _080F1A50 @ =FreeRunStageTextIDs\n\
 	mov r8, r4\n\
@@ -1029,7 +1029,7 @@ _080F191A:\n\
 	lsls r0, r0, #1\n\
 	add r0, sb\n\
 	ldrh r1, [r0]\n\
-	ldr r0, _080F1A54 @ =gStringData\n\
+	ldr r0, _080F1A54 @ =gEnStringData\n\
 	adds r4, r1, r0\n\
 	movs r3, #0\n\
 	ldr r1, _080F1A3C @ =gTextWindow+8\n\
@@ -1062,9 +1062,9 @@ _080F1972:\n\
 	cmp r0, r7\n\
 	blt _080F191A\n\
 _080F197E:\n\
-	ldr r0, _080F1A4C @ =StringOfsTable\n\
+	ldr r0, _080F1A4C @ =gEnStringOfsTable\n\
 	ldrh r1, [r0]\n\
-	ldr r0, _080F1A54 @ =gStringData\n\
+	ldr r0, _080F1A54 @ =gEnStringData\n\
 	adds r3, r1, r0\n\
 	movs r2, #0\n\
 	ldr r0, _080F1A3C @ =gTextWindow+8\n\
@@ -1166,9 +1166,9 @@ _080F1A3C: .4byte gTextWindow+8\n\
 _080F1A40: .4byte gScore\n\
 _080F1A44: .4byte u8_ARRAY_0838623c\n\
 _080F1A48: .4byte gJoypad\n\
-_080F1A4C: .4byte StringOfsTable\n\
+_080F1A4C: .4byte gEnStringOfsTable\n\
 _080F1A50: .4byte FreeRunStageTextIDs\n\
-_080F1A54: .4byte gStringData\n\
+_080F1A54: .4byte gEnStringData\n\
 _080F1A58: .4byte Unicode_CursorUp\n\
 _080F1A5C: .4byte Unicode_CursorDown\n\
 _080F1A60:\n\
@@ -1575,7 +1575,7 @@ static const u8 MissionBitfields_083861e8[MISSION_COUNT] = {
     2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14,
 };
 
-// Idx of 08372210 (StringOfsTable)
+// Idx of 08372210 (gEnStringOfsTable)
 static const str_id_t StageNameIdxs[MISSION_COUNT] = {
     63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74,
 };

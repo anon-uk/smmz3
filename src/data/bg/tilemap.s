@@ -6,24 +6,24 @@
 @ カテゴリ分けが合ってるか怪しい
 .global gBgMapOffsets
 gBgMapOffsets: @ 0x085222A0
-  .4byte Tilemap_Capcom-. @ 0
-  .4byte Tilemap_Inti-. @ 1
-  .4byte Tilemap_2-. @ 2
+  .4byte gEn_map000-. @ 0
+  .4byte gEn_map001-. @ 1
+  .4byte gEn_map002-. @ 2
   .4byte Tilemap_TitleZero-., Tilemap_TitleCiel-. @ 3, 4
   .4byte Tilemap_5-. @ 5
   .4byte Tilemap_6-. @ 6
   .4byte Tilemap_7-. @ 7
-  .4byte Tilemap_8-. @ 8
-  .4byte dummy-., dummy-., dummy-., dummy-., dummy-., dummy-., dummy-., dummy-., dummy-. @ 9..17
-  .4byte Tilemap_LogoDemo-. @ 18
-  .4byte dummy-. @ 19
-  .4byte Tilemap_20-. @ 20
+  .4byte gEn_map008-. @ 8
+  .4byte gEn_map009-., gEn_map010-., gEn_map011-., gEn_map012-., gEn_map013-., gEn_map014-., gEn_map015-., gEn_map016-., gEn_map017-. @ 9..17
+  .4byte gEn_map018-. @ 18
+  .4byte gEn_map019-. @ 19
+  .4byte gEn_map020-. @ 20
   .4byte Tilemap_21-. @ 21
-  .4byte Tilemap_22-. @ 22
+  .4byte gEn_map022-. @ 22
   .4byte Tilemap_23-. @ 23
-  .4byte Tilemap_Zero3DModelA-., Tilemap_Zero3DModelB-., dummy-., dummy-., dummy-., dummy-., dummy-., dummy-., dummy-. @ 24, 25, 26..32
-  .4byte dummy-., dummy-., dummy-. @ 33..35
-  .4byte dummy-., dummy-., dummy-., dummy-. @ 36..39
+  .4byte Tilemap_Zero3DModelA-., Tilemap_Zero3DModelB-., gEn_map026-., gEn_map027-., gEn_map028-., gEn_map029-., gEn_map030-., gEn_map031-., gEn_map032-. @ 24, 25, 26..32
+  .4byte gEn_map033-., gEn_map034-., gEn_map035-. @ 33..35
+  .4byte gEn_map036-., gEn_map037-., gEn_map038-., gEn_map039-. @ 36..39
   .4byte Tilemap_40-., Tilemap_41-., Tilemap_42-. @ 40, 41, 42: Spacecraft
   .4byte Tilemap_43-., Tilemap_44-., Tilemap_45-., Tilemap_46-., Tilemap_47-., Tilemap_48-., Tilemap_49-., Tilemap_50-., Tilemap_51-., Tilemap_52-., Tilemap_53-., Tilemap_54-., Tilemap_55-., Tilemap_56-., Tilemap_57-. @ 43..57: Ocean Highway Ruins (後の方は違うかも)
   .4byte Tilemap_58-., Tilemap_59-., Tilemap_60-. @ 58..60: Resistance Base
@@ -34,7 +34,7 @@ gBgMapOffsets: @ 0x085222A0
   .4byte Tilemap_72-., Tilemap_73-., Tilemap_74-., Tilemap_75-., Tilemap_76-. @ 72..76: Weil Labo
   .4byte Tilemap_77-., Tilemap_78-. @ 77, 78: Snowy Plains
   .4byte Tilemap_79-., Tilemap_80-. @ 79, 80: Energy Facility
-  .4byte 82084, 83624, 85164, 86448, 87732, 89016, 90300, 91584, 92868, 93368, 95420, 97472, 99524, 101576, 103628, 105680, 107732, 109784, 140, 111832, 113036, 114320, 116372, 120, 116, 117648, 117988, 118376, 100, 96, 92, 118656, 119940, 121864, 123148, 124432, 126484, 127768, 129052, 130336, 131620, 133672, 134956, 136240, 137524, 139576, 141628, 142912
+  .4byte 82084, 83624, 85164, 86448, 87732, 89016, 90300, 91584, 92868, 93368, 95420, 97472, 99524, 101576, 103628, 105680, 107732, 109784, gEn_map099-., gEn_map100-., gEn_map101-., 114320, 116372, gEn_map104-., gEn_map105-., 117648, 117988, 118376, gEn_map109-., gEn_map110-., gEn_map111-., 118656, 119940, 121864, 123148, 124432, 126484, 127768, 129052, 130336, 131620, 133672, 134956, 136240, 137524, 139576, 141628, 142912
   .4byte Tilemap_129-. @ 129
   .4byte Tilemap_130-., Tilemap_131-., Tilemap_132-. @ 130, 131, 132
   .4byte Tilemap_133-. @ 133

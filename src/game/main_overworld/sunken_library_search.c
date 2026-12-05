@@ -238,7 +238,7 @@ _080F27E8:\n\
 	movs r3, #0\n\
 	cmp r7, #0\n\
 	ble _080F285A\n\
-	ldr r5, _080F292C @ =StringOfsTable\n\
+	ldr r5, _080F292C @ =gEnStringOfsTable\n\
 	mov sb, r5\n\
 	ldr r0, _080F2930 @ =StrID_ARRAY_08386294\n\
 	mov r8, r0\n\
@@ -263,7 +263,7 @@ _080F27F6:\n\
 	lsls r0, r0, #1\n\
 	add r0, sb\n\
 	ldrh r1, [r0]\n\
-	ldr r0, _080F2934 @ =gStringData\n\
+	ldr r0, _080F2934 @ =gEnStringData\n\
 	adds r4, r1, r0\n\
 	movs r3, #0\n\
 	ldr r1, _080F2918 @ =gTextWindow+8\n\
@@ -296,9 +296,9 @@ _080F284E:\n\
 	cmp r0, r7\n\
 	blt _080F27F6\n\
 _080F285A:\n\
-	ldr r0, _080F292C @ =StringOfsTable\n\
+	ldr r0, _080F292C @ =gEnStringOfsTable\n\
 	ldrh r1, [r0]\n\
-	ldr r0, _080F2934 @ =gStringData\n\
+	ldr r0, _080F2934 @ =gEnStringData\n\
 	adds r3, r1, r0\n\
 	movs r2, #0\n\
 	ldr r0, _080F2918 @ =gTextWindow+8\n\
@@ -401,9 +401,9 @@ _080F291C: .4byte 0x00000F07\n\
 _080F2920: .4byte gStageDiskManager\n\
 _080F2924: .4byte SunkenSecretDisks\n\
 _080F2928: .4byte gJoypad\n\
-_080F292C: .4byte StringOfsTable\n\
+_080F292C: .4byte gEnStringOfsTable\n\
 _080F2930: .4byte StrID_ARRAY_08386294\n\
-_080F2934: .4byte gStringData\n\
+_080F2934: .4byte gEnStringData\n\
 _080F2938: .4byte Unicode_CursorUp\n\
 _080F293C: .4byte Unicode_CursorDown\n\
 _080F2940:\n\

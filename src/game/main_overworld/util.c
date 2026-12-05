@@ -33,9 +33,9 @@ _080F3258:\n\
 	ands r0, r1\n\
 	strh r0, [r4, #0xa]\n\
 _080F3272:\n\
-	ldr r0, _080F32C4 @ =StringOfsTable\n\
+	ldr r0, _080F32C4 @ =gEnStringOfsTable\n\
 	ldrh r1, [r0]\n\
-	ldr r0, _080F32C8 @ =gStringData\n\
+	ldr r0, _080F32C8 @ =gEnStringData\n\
 	adds r5, r1, r0\n\
 	movs r2, #0\n\
 	ldr r0, _080F32CC @ =gTextWindow+8\n\
@@ -74,8 +74,8 @@ _080F328E:\n\
 	b _080F32F2\n\
 	.align 2, 0\n\
 _080F32C0: .4byte gJoypad\n\
-_080F32C4: .4byte StringOfsTable\n\
-_080F32C8: .4byte gStringData\n\
+_080F32C4: .4byte gEnStringOfsTable\n\
+_080F32C8: .4byte gEnStringData\n\
 _080F32CC: .4byte gTextWindow+8\n\
 _080F32D0:\n\
 	movs r0, #1\n\
@@ -195,13 +195,13 @@ _080F33F8:\n\
 	adds r0, r4, r0\n\
 	lsls r0, r0, #0x18\n\
 	lsrs r4, r0, #0x18\n\
-	ldr r7, _080F3580 @ =StringOfsTable\n\
+	ldr r7, _080F3580 @ =gEnStringOfsTable\n\
 	adds r0, r6, #0\n\
 	adds r0, #0x1f\n\
 	lsls r0, r0, #1\n\
 	adds r0, r0, r7\n\
 	ldrh r0, [r0]\n\
-	ldr r6, _080F3584 @ =gStringData\n\
+	ldr r6, _080F3584 @ =gEnStringData\n\
 	adds r0, r0, r6\n\
 	adds r1, r5, #0\n\
 	adds r2, r4, #0\n\
@@ -345,9 +345,9 @@ _080F3560:\n\
 	ldr r0, [sp]\n\
 	cmp r0, #1\n\
 	bne _080F3594\n\
-	ldr r0, _080F3580 @ =StringOfsTable\n\
+	ldr r0, _080F3580 @ =gEnStringOfsTable\n\
 	ldrh r0, [r0, #6]\n\
-	ldr r1, _080F3584 @ =gStringData\n\
+	ldr r1, _080F3584 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	adds r1, r5, #0\n\
 	adds r1, #0x12\n\
@@ -356,8 +356,8 @@ _080F3560:\n\
 	b _080F35AC\n\
 	.align 2, 0\n\
 _080F357C: .4byte gTextWindow+8\n\
-_080F3580: .4byte StringOfsTable\n\
-_080F3584: .4byte gStringData\n\
+_080F3580: .4byte gEnStringOfsTable\n\
+_080F3584: .4byte gEnStringData\n\
 _080F3588: .4byte 0x0020F580\n\
 _080F358C: .4byte 0x00034BC0\n\
 _080F3590: .4byte 0x00008CA0\n\
@@ -365,9 +365,9 @@ _080F3594:\n\
 	ldr r0, [sp]\n\
 	cmp r0, #2\n\
 	bne _080F35AC\n\
-	ldr r0, _080F35BC @ =StringOfsTable\n\
+	ldr r0, _080F35BC @ =gEnStringOfsTable\n\
 	ldrh r0, [r0, #8]\n\
-	ldr r1, _080F35C0 @ =gStringData\n\
+	ldr r1, _080F35C0 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	adds r1, r5, #0\n\
 	adds r1, #0x12\n\
@@ -383,7 +383,7 @@ _080F35AC:\n\
 	pop {r0}\n\
 	bx r0\n\
 	.align 2, 0\n\
-_080F35BC: .4byte StringOfsTable\n\
-_080F35C0: .4byte gStringData\n\
+_080F35BC: .4byte gEnStringOfsTable\n\
+_080F35C0: .4byte gEnStringData\n\
  .syntax divided\n");
 }

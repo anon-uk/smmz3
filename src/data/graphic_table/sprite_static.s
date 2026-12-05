@@ -141,9 +141,9 @@ ShotCounter: @ Graphic 4
 		.byte 0, 4 @ lz77(bool8), dst = PaletteID
 
 	@ Graphic 15
-	.4byte gStaticMotionGraphics_15-. @ src
-	.4byte 1444 | (634 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 824, (LZ77 | BPP4) 	@ rowsize(unused), props
+	.4byte gEn_static015_Tiles-. @ src
+	.4byte 0x9e8004a4 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 824, 0x22 	@ rowsize(unused), props
 		@ Palette
 		.4byte gStaticMotionGraphics_15_Palettes-. @ src offset
 		.2byte 32 @ bytesize
@@ -744,9 +744,9 @@ ExSkillIcon: @ Graphic 69
 		.byte 0, 6 @ lz77(bool8), dst = PaletteID
 
 	@ Graphic 82
-	.4byte gStaticMotionGraphics_82-. @ src
-	.4byte 1004 | (879 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 656, (LZ77 | BPP4) 	@ rowsize(unused), props
+	.4byte gEn_static082_Tiles-. @ src
+	.4byte 0xdbc00424 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 656, 0x22 	@ rowsize(unused), props
 		@ Palette
 		.4byte gStaticMotionGraphics_82_Palettes-. @ src offset
 		.2byte 64 @ bytesize
@@ -1131,9 +1131,9 @@ Deathlock: @ Graphic 116, 0x085d8208
 		.byte 0, 9 @ lz77(bool8), dst = PaletteID
 
 	@ Graphic 125
-	.4byte gStaticMotionGraphics_125-. @ src
-	.4byte 1920 | (512 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 480, BPP4 	@ rowsize(unused), props
+	.4byte gEn_static125_Tiles-. @ src
+	.4byte 0x80000780 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 480, 0x20 	@ rowsize(unused), props
 		@ Palette
 		.4byte gStaticMotionGraphics_125_Palettes-. @ src offset
 		.2byte 96 @ bytesize
@@ -1347,20 +1347,20 @@ Deathlock: @ Graphic 116, 0x085d8208
 		.byte 0, 4 @ lz77(bool8), dst = PaletteID
 
 	@ Graphic 149
-	.4byte gStaticMotionGraphics_149-. @ src
-	.4byte 2232 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 896, (LZ77 | BPP4) 	@ rowsize(unused), props
+	.4byte gEn_static149_Tiles-. @ src
+	.4byte 0xe48 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 1288, 0x22 	@ rowsize(unused), props
 		@ Palette
-		.4byte gStaticMotionGraphics_149_Palettes-. @ src offset
+		.4byte gEn_static149_Pal-. @ src offset
 		.2byte 32 @ bytesize
 		.byte 0, 2 @ lz77(bool8), dst = PaletteID
 
 	@ Graphic 150
-	.4byte gStaticMotionGraphics_150-. @ src
-	.4byte 2628 | (512 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 1064, (LZ77 | BPP4) 	@ rowsize(unused), props
+	.4byte gEn_static150_Tiles-. @ src
+	.4byte 0x80000a68 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 1064, 0x22 	@ rowsize(unused), props
 		@ Palette
-		.4byte gStaticMotionGraphics_150_Palettes-. @ src offset
+		.4byte gEn_static150_Pal-. @ src offset
 		.2byte 32 @ bytesize
 		.byte 0, 3 @ lz77(bool8), dst = PaletteID
 
@@ -1464,45 +1464,45 @@ Deathlock: @ Graphic 116, 0x085d8208
 		.byte 0, 4 @ lz77(bool8), dst = PaletteID
 
 	@ Graphic 162
-	.4byte gStaticMotionGraphics_162-. @ src
-	.4byte 384 | (512 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 96, BPP4 	@ rowsize(unused), props
+	.4byte gEn_static162_Tiles-. @ src
+	.4byte 0x80000168 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 96, 0x22 	@ rowsize(unused), props
 		@ Palette
 		.4byte gStaticMotionGraphics_162_Palettes-. @ src offset
 		.2byte 32 @ bytesize
 		.byte 0, 4 @ lz77(bool8), dst = PaletteID
 
 	@ Graphic 163
-	.4byte gStaticMotionGraphics_163-. @ src
-	.4byte 960 | (512 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 240, BPP4 	@ rowsize(unused), props
+	.4byte gEn_static163_Tiles-. @ src
+	.4byte 0x8000029c 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 240, 0x22 	@ rowsize(unused), props
 		@ Palette
 		.4byte gStaticMotionGraphics_163_Palettes-. @ src offset
 		.2byte 32 @ bytesize
 		.byte 0, 4 @ lz77(bool8), dst = PaletteID
 
 	@ Graphic 164
-	.4byte gStaticMotionGraphics_164-. @ src
-	.4byte 608 | (512 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 152, BPP4 	@ rowsize(unused), props
+	.4byte gEn_static164_Tiles-. @ src
+	.4byte 0x800001f8 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 152, 0x22 	@ rowsize(unused), props
 		@ Palette
 		.4byte gStaticMotionGraphics_164_Palettes-. @ src offset
 		.2byte 32 @ bytesize
 		.byte 0, 4 @ lz77(bool8), dst = PaletteID
 
 	@ Graphic 165
-	.4byte gStaticMotionGraphics_165-. @ src
-	.4byte 576 | (512 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 144, BPP4 	@ rowsize(unused), props
+	.4byte gEn_static165_Tiles-. @ src
+	.4byte 0x80000144 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 144, 0x22 	@ rowsize(unused), props
 		@ Palette
 		.4byte gStaticMotionGraphics_165_Palettes-. @ src offset
 		.2byte 32 @ bytesize
 		.byte 0, 4 @ lz77(bool8), dst = PaletteID
 
 	@ Graphic 166
-	.4byte gStaticMotionGraphics_166-. @ src
-	.4byte 576 | (512 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 144, BPP4 	@ rowsize(unused), props
+	.4byte gEn_static166_Tiles-. @ src
+	.4byte 0x800001e8 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 144, 0x22 	@ rowsize(unused), props
 		@ Palette
 		.4byte gStaticMotionGraphics_166_Palettes-. @ src offset
 		.2byte 32 @ bytesize
@@ -1950,18 +1950,18 @@ Deathlock: @ Graphic 116, 0x085d8208
 		.byte 0, 5 @ lz77(bool8), dst = PaletteID
 
 	@ Graphic 216
-	.4byte gStaticMotionGraphics_216-. @ src
-	.4byte 896 | (512 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 224, BPP4 	@ rowsize(unused), props
+	.4byte gEn_static216_Tiles-. @ src
+	.4byte 0x80000250 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 224, 0x22 	@ rowsize(unused), props
 		@ Palette
 		.4byte gStaticMotionGraphics_216_Palettes-. @ src offset
 		.2byte 96 @ bytesize
 		.byte 0, 4 @ lz77(bool8), dst = PaletteID
 
 	@ Graphic 217
-	.4byte gStaticMotionGraphics_217-. @ src
-	.4byte 544 | (512 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 136, BPP4 	@ rowsize(unused), props
+	.4byte gEn_static217_Tiles-. @ src
+	.4byte 0x80000120 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 136, 0x22 	@ rowsize(unused), props
 		@ Palette
 		.4byte gStaticMotionGraphics_217_Palettes-. @ src offset
 		.2byte 96 @ bytesize
@@ -2085,9 +2085,9 @@ Deathlock: @ Graphic 116, 0x085d8208
 		.byte 0, 4 @ lz77(bool8), dst = PaletteID
 
 	@ Graphic 231
-	.4byte gStaticMotionGraphics_231-. @ src
-	.4byte 448 | (512 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 112, BPP4 	@ rowsize(unused), props
+	.4byte gEn_static231_Tiles-. @ src
+	.4byte 0x80000170 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 112, 0x22 	@ rowsize(unused), props
 		@ Palette
 		.4byte gStaticMotionGraphics_231_Palettes-. @ src offset
 		.2byte 32 @ bytesize

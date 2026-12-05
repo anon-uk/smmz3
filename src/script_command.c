@@ -655,13 +655,13 @@ _08022CDE:\n\
 	adds r3, r5, #0\n\
 	cmp r3, #9\n\
 	bhi _08022D10\n\
-	ldr r1, _08022D08 @ =StringOfsTable\n\
+	ldr r1, _08022D08 @ =gEnStringOfsTable\n\
 	movs r6, #2\n\
 	ldrsh r0, [r2, r6]\n\
 	lsls r0, r0, #1\n\
 	adds r0, r0, r1\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _08022D0C @ =gStringData\n\
+	ldr r1, _08022D0C @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	movs r2, #0xa\n\
 	subs r2, r2, r3\n\
@@ -672,16 +672,16 @@ _08022CDE:\n\
 	b _08022D84\n\
 	.align 2, 0\n\
 _08022D04: .4byte gVideoRegBuffer+0xE\n\
-_08022D08: .4byte StringOfsTable\n\
-_08022D0C: .4byte gStringData\n\
+_08022D08: .4byte gEnStringOfsTable\n\
+_08022D0C: .4byte gEnStringData\n\
 _08022D10:\n\
-	ldr r1, _08022D30 @ =StringOfsTable\n\
+	ldr r1, _08022D30 @ =gEnStringOfsTable\n\
 	movs r3, #2\n\
 	ldrsh r0, [r2, r3]\n\
 	lsls r0, r0, #1\n\
 	adds r0, r0, r1\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _08022D34 @ =gStringData\n\
+	ldr r1, _08022D34 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	adds r3, r5, #0\n\
 	subs r3, #0xa\n\
@@ -692,8 +692,8 @@ _08022D10:\n\
 	movs r1, #0\n\
 	b _08022DB6\n\
 	.align 2, 0\n\
-_08022D30: .4byte StringOfsTable\n\
-_08022D34: .4byte gStringData\n\
+_08022D30: .4byte gEnStringOfsTable\n\
+_08022D34: .4byte gEnStringData\n\
 _08022D38:\n\
 	adds r0, r4, #0\n\
 	adds r0, #0xd0\n\
@@ -720,13 +720,13 @@ _08022D4C:\n\
 	adds r3, r5, #0\n\
 	cmp r3, #9\n\
 	bhi _08022D98\n\
-	ldr r1, _08022D90 @ =StringOfsTable\n\
+	ldr r1, _08022D90 @ =gEnStringOfsTable\n\
 	movs r6, #2\n\
 	ldrsh r0, [r2, r6]\n\
 	lsls r0, r0, #1\n\
 	adds r0, r0, r1\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _08022D94 @ =gStringData\n\
+	ldr r1, _08022D94 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	movs r2, #0xa\n\
 	subs r2, r2, r3\n\
@@ -740,16 +740,16 @@ _08022D84:\n\
 	b _08022DBC\n\
 	.align 2, 0\n\
 _08022D8C: .4byte gVideoRegBuffer+0xE\n\
-_08022D90: .4byte StringOfsTable\n\
-_08022D94: .4byte gStringData\n\
+_08022D90: .4byte gEnStringOfsTable\n\
+_08022D94: .4byte gEnStringData\n\
 _08022D98:\n\
-	ldr r1, _08022DC8 @ =StringOfsTable\n\
+	ldr r1, _08022DC8 @ =gEnStringOfsTable\n\
 	movs r3, #2\n\
 	ldrsh r0, [r2, r3]\n\
 	lsls r0, r0, #1\n\
 	adds r0, r0, r1\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _08022DCC @ =gStringData\n\
+	ldr r1, _08022DCC @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	adds r3, r5, #0\n\
 	subs r3, #0xa\n\
@@ -768,8 +768,8 @@ _08022DBC:\n\
 	movs r0, #1\n\
 	b _08022DE2\n\
 	.align 2, 0\n\
-_08022DC8: .4byte StringOfsTable\n\
-_08022DCC: .4byte gStringData\n\
+_08022DC8: .4byte gEnStringOfsTable\n\
+_08022DCC: .4byte gEnStringData\n\
 _08022DD0:\n\
 	adds r2, r3, #0\n\
 	subs r2, #0xe\n\

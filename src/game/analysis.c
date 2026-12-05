@@ -298,12 +298,12 @@ NAKED static void DiskLoop_Run(struct GameState* g) {
 	mov r3, sb\n\
 	strb r0, [r3, #1]\n\
 _080F8046:\n\
-	ldr r7, _080F80B4 @ =StringOfsTable\n\
+	ldr r7, _080F80B4 @ =gEnStringOfsTable\n\
 	movs r1, #0xef\n\
 	lsls r1, r1, #2\n\
 	adds r0, r7, r1\n\
 	ldrh r0, [r0]\n\
-	ldr r2, _080F80B8 @ =gStringData\n\
+	ldr r2, _080F80B8 @ =gEnStringData\n\
 	mov r8, r2\n\
 	add r0, r8\n\
 	movs r1, #0x11\n\
@@ -351,8 +351,8 @@ _080F809C:\n\
 _080F80A8: .4byte 0x00000DCC\n\
 _080F80AC: .4byte PTR_ARRAY_083864ac\n\
 _080F80B0: .4byte gJoypad\n\
-_080F80B4: .4byte StringOfsTable\n\
-_080F80B8: .4byte gStringData\n\
+_080F80B4: .4byte gEnStringOfsTable\n\
+_080F80B8: .4byte gEnStringData\n\
 _080F80BC: .4byte gStageDiskManager\n\
 _080F80C0:\n\
 	cmp r3, #0x13\n\
@@ -460,12 +460,12 @@ _080F817C:\n\
 	adds r0, r2, #0\n\
 	movs r2, #6\n\
 	bl PrintNumber\n\
-	ldr r4, _080F81D4 @ =StringOfsTable\n\
+	ldr r4, _080F81D4 @ =gEnStringOfsTable\n\
 	movs r3, #0xb5\n\
 	lsls r3, r3, #3\n\
 	adds r0, r4, r3\n\
 	ldrh r0, [r0]\n\
-	ldr r5, _080F81D8 @ =gStringData\n\
+	ldr r5, _080F81D8 @ =gEnStringData\n\
 	adds r0, r0, r5\n\
 	adds r1, r6, #0\n\
 	adds r1, #0x12\n\
@@ -484,8 +484,8 @@ _080F81BC:\n\
 _080F81C8: .4byte 0x000005A6\n\
 _080F81CC: .4byte DiskECrystalAmounts\n\
 _080F81D0: .4byte 0x00000DCC\n\
-_080F81D4: .4byte StringOfsTable\n\
-_080F81D8: .4byte gStringData\n\
+_080F81D4: .4byte gEnStringOfsTable\n\
+_080F81D8: .4byte gEnStringData\n\
 _080F81DC: .4byte 0x000005AA\n\
 _080F81E0:\n\
 	ldrb r0, [r4, #0xa]\n\
@@ -500,17 +500,17 @@ _080F81E0:\n\
 	movs r2, #4\n\
 	bl PrintString\n\
 _080F81F8:\n\
-	ldr r0, _080F8208 @ =StringOfsTable\n\
+	ldr r0, _080F8208 @ =gEnStringOfsTable\n\
 	ldr r2, _080F820C @ =0x000003BA\n\
 	adds r0, r0, r2\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _080F8210 @ =gStringData\n\
+	ldr r1, _080F8210 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	b _080F822E\n\
 	.align 2, 0\n\
-_080F8208: .4byte StringOfsTable\n\
+_080F8208: .4byte gEnStringOfsTable\n\
 _080F820C: .4byte 0x000003BA\n\
-_080F8210: .4byte gStringData\n\
+_080F8210: .4byte gEnStringData\n\
 _080F8214:\n\
 	ldr r3, _080F8238 @ =0x000003BE\n\
 	adds r0, r7, r3\n\

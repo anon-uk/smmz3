@@ -1,0 +1,1096 @@
+0	▷
+1	NO DATA
+2	CANCEL
+3	{f2}H
+4	{f2}U
+5	X
+6	/
+7	:
+8	{d0}
+9	"
+10	  The legendary Reploid Zero \n awoke from a long slumber...\n\n\n  With Ciel{d0}s Resistance he\n  defeated Copy X{e8} the ruler\n       of Neo Arcadia.\n\n\n\n\n\n\n    The terror of the Neo\n    Arcadian regime ended{e8}\n\n\n   but the energy shortage\n remained a constant problem.\n\n\n\n\n\n\n   Ciel devoted herself to\n   researching new forms of\n           energy.\n\n\n And Elpizo became the newly\n appointed Resistance leader.\n\n\n\n\n\n\n   However{e8} overcome by his\n      desire for power{e8} \n\n\n   Elpizo awakened the Dark\n   Elf{e8} whose magic had once\n  nearly destroyed the world.\n\n\n\n\n\n\n   Elpizo{e8} thirsting for the\n  power of the Dark Elf{e8} lost\n    sight of his true duty{e8}\n\n\n   and was finally defeated\n    after a fierce battle.\n\n\n  However{e8} the Dark Elf fled{e8}\n  her destination unknown...\n\n\n\n\n\n\n The battle over the Dark Elf\n    had only just begun...
+11	Two months later.
+12	0
+13	0
+14	0
+15	0
+16	0
+17	0
+18	0
+19	0
+20	0
+21	0
+22	0
+23	0
+24	0
+25	0
+26	0
+27	0
+28	0
+29	0
+30	0
+31	1
+32	2
+33	3
+34	4
+35	5
+36	6
+37	7
+38	8
+39	9
+40	Lv.F
+41	Lv.E
+42	Lv.D
+43	Lv.C
+44	Lv.B
+45	Lv.A
+46	Lv.S
+47	DERELICT SPACECRAFT
+48	AEGIS VOLCANO BASE
+49	OCEANIC HWY RUINS
+50	W.R. FACTORY
+51	OLD RESIDENTIAL
+52	MISSILE FACTORY
+53	TWILIGHT DESERT
+54	FOREST OF ANATRE
+55	FRONTLINE ICE BASE
+56	AREA X-2
+57	ENERGY FACILITY
+58	SNOWY PLAINS
+59	SUNKEN LIBRARY
+60	GIANT ELEVATOR
+61	SUB ARCADIA
+62	AREA: AEGIS VOLCANO BASE\nBOSS: BLAZIN{d0} FLIZARD\nMISSION: N.A. ARMY RECON
+63	AREA: AEGIS VOLCANO BASE\nBOSS: BLAZIN{d0} FLIZARD\nMISSION: N.A. ARMY RECON
+64	AREA: OCEANIC HWY RUINS\nBOSS: CHILDRE INARABITTA\nMISSION: TRACK D.E. SIGNAL
+65	AREA: W.R. FACTORY\nBOSS: DEVILBAT SCHILT\nMISSION: DESTROY FACTORY
+66	AREA: OLD RESIDENTIAL\nBOSS: DEATHTANZ MANTISK\nMISSION: FIND DARK ELF
+67	AREA: TWILIGHT DESERT\nBOSS: ANUBIS NECROMANCESS V\nMISSION: ENGAGE N.A. ARMY
+68	AREA: FOREST OF ANATRE\nBOSS: HANUMACHINE R\nMISSION: ENGAGE N.A. ARMY
+69	AREA: FRONTLINE ICE BASE\nBOSS: BLIZZACK STAGGROFF R\nMISSION: ENGAGE N.A. ARMY
+70	AREA: AREA X-2\nBOSS: COPY X MARK II\nMISSION: INFILTRATE N.A.
+71	AREA: ENERGY FACILITY\nBOSS: CUBIT FOXTAR\nMISSION: SEARCH FACILITY
+72	AREA: SNOWY PLAINS\nBOSS: GLACIER LE CACTANK\nMISSION: RETRIEVE DATA
+73	AREA: SUNKEN LIBRARY\nBOSS: VOLTEEL BIBLIO\nMISSION: RETRIEVE DATA FILE
+74	AREA: GIANT ELEVATOR\nBOSS: TRETISTA KELVERIAN\nMISSION: SEARCH FACILITY
+75	Mission already completed.
+76	Martina
+77	Martina
+78	Martina
+79	Martina
+80	Martina
+81	Martina
+82	Martina
+83	Martina
+84	Martina
+85	Martina
+86	Martina
+87	Martina
+88	Martina
+89	Martina
+90	Martina
+91	Martina
+92	Martina
+93	Martina
+94	Martina
+95	Martina
+96	Martina
+97	Martina
+98	Martina
+99	Martina
+100	Martina
+101	Milvy
+102	Elphy
+103	Sylphy
+104	Rilphy
+105	Artan
+106	Zictan
+107	Mott
+108	Dott
+109	Curiph
+110	Luriph
+111	Suriph
+112	Tiriph
+113	Yuriph
+114	Beriph
+115	Wiliph
+116	Cyliph
+117	Snoq
+118	Mathiq
+119	Miyaq
+120	Ajiq
+121	Dobuq
+122	Mulaq
+123	Mailla
+124	Miulla
+125	Cloppe
+126	Sloppe
+127	Putite
+128	Balette
+129	Maya
+130	Kwappa
+131	Gambul
+132	Biraid
+133	Birleaf
+134	Pitapah
+135	Pitapuh
+136	Beetack
+137	Beenipe
+138	Archim
+139	Archil
+140	Byse
+141	Dylphina
+142	Lizetus
+143	Cottus
+144	Shuthas
+145	Malthas
+146	Ilethas
+147	Enethas
+148	Busras
+149	Sabras
+150	Roderas
+151	Boomeras
+152	Clokkle
+153	Metoras
+154	Metorika
+155	Metorph
+156	Metella
+157	Meterom
+158	Kynite
+159	Surnite
+160	Tenite
+161	Stopalla
+162	Stopina
+163	Stopule
+164	Stopeta
+165	Stoposa
+166	Hanmarga
+167	Hanmarji
+168	Hanmarbo
+169	Aina
+170	Acooi
+171	Achoon
+172	Anater
+173	Awarne
+174	None
+175	{f2}Equip SAT.1{f1}
+176	{f2}Equip SAT.2{f1}
+177	Fusion elves\nwill die\nwhen used.
+178	Raise and\nupgrade your\nCyber-elves.
+179	You can see\na list of\nCyber-elves.
+180	Select and press A BUTTON.
+181	Elves that\nboost\nvitality.
+182	Elves that\nboost\nmovement or\nhelp attack.
+183	Elves that\nassist with\nmission data\nand weapons.
+184	Left or Right chooses a tag.
+185	Select and press A BUTTON.
+186	Select and press A BUTTON.
+187	EC:Need/Hold
+188	Upgrade one\nlevel？\n  Yes   No
+189	Upgrade to\nSatellite？\n  Yes   No
+190	Upgrade to\nFusion type？\n  Yes   No
+191	Upgrade to\nnew version？\n  Yes   No
+192	Select and press A BUTTON.
+193	Select and press A BUTTON.
+194	EC
+195	Satellite 1\nnot equipped\nwith an Elf.
+196	Satellite 2\nnot equipped\nwith an Elf.
+197	Insufficient E-Crystals.
+198	Can{d0}t upgrade when equipped.
+199	Elf converted to Sub Tank！
+200	I double\nyour\nvitality.
+201	I increase\nvitality\nslightly.
+202	I can raise\nvitality\na tiny bit.
+203	Use my power\nto boost\nvitality！
+204	Let me boost\nyour\nvitality！
+205	I become\na Sub Tank\nto help you.
+206	If you need\na Sub Tank{e8}\nI can help！
+207	Use my power\nto increase\nlives by 3！
+208	If you want\n3 more lives\ncall on me！
+209	My energy\ncan heal\n8 vitality.
+210	I heal 8\nvitality\nfor you.
+211	Let me heal\n8 vitality\nfor you.
+212	Wounded？\nI can heal\n8 vitality.
+213	If you get\nhurt{e8} I heal\n8 vitality.
+214	Use me when\nyou need\n8 vitality！
+215	My powers\ncan heal\n8 vitality.
+216	Just for\nyou{e8} I heal\n8 vitality.
+217	I can heal\nall of your\nvitality！
+218	I can heal\nvitality\ncompletely！
+219	Let me heal\nall of your\nvitality.
+220	Let me help！\nI heal all\nvitality！
+221	It{d0}s my job\nto heal you\ncompletely！
+222	My powers\ncan heal you\ncompletely.
+223	Damage down.\nBullets into\n1 vitality.
+224	Damage down.\nBullets into\n1 vitality.
+225	I drop Life\nEnergy (S)\naround you！
+226	I scatter\nLife Energy\n(S)！
+227	I{d0}ll make\ndeadly traps\nnon-lethal.
+228	I can make\nyou run\nfaster！
+229	I can boost\nyour speed\nup ladders！
+230	I{d0}ll help\nyou defy\ngravity！
+231	You won{d0}t\nslide back\nfrom hits！
+232	I save you\nif you fall\ndown a pit！
+233	I won{d0}t let\nyou fall\ndown pits！
+234	I cling to\nand stop\ncertain\nenemies.
+235	I grab and\nstop certain\nenemies.
+236	I{d0}ll shoot\nahead\nto help you！
+237	My bullets\nwill give\ncover fire！
+238	My shots\nhead toward\nthe ground！
+239	My shots\nhit the\nground！
+240	I double\nthe items\nyou get！
+241	Enemies will\ndrop more\nitems！
+242	Press Up\nduring \nTRIPLE ATK.
+243	Press Down\nduring\nTRIPLE ATK.
+244	Four shots\nfor your\nBuster Shot！
+245	Dash + Up/\nDown or jump\n+ Up: spin.
+246	Slash at\nbullets to\nstop them.
+247	Block shots\nand you{d0}ll\nget EC (S).
+248	+1 to your\nBuster Shot.
+249	+1 to your\nZ Saber.
+250	+1 to your\nRod.
+251	+1 to your\nShield.
+252	Speed up\nyour weapon\ncharge.
+253	Certain foes\nbecome\nMettaurs.
+254	I can turn\nfoes into\nMettaurs.
+255	I{d0}ll turn\nfoes into\nMettaurs.
+256	I turn foes\ninto\nMettaurs.
+257	Enemies\nwill become\nMettaurs.
+258	I destroy\nall small\nenemies！
+259	Use me to\nwipe out\nsmall foes！
+260	Knock out\nsmall foes\ninstantly！
+261	Certain \nenemies\nget stunned.
+262	I can stun\ncertain\nfoes.
+263	Some foes\nwill get\nstunned！
+264	My job is to\nstun certain\nenemies！
+265	It{d0}s my duty\nto stun\nsome foes.
+266	My job is to\ncut a boss{d0}s\nvitality！
+267	I halve\na boss{d0}s\nvitality！
+268	I will cut\na boss{d0}s\nvitality！
+269	Become Lv.A\nduring the\nmission.
+270	Use me to\nboost you to\nLv.A.
+271	I{d0}ll boost\nyou to\nlevel A.
+272	My energies\nwill boost\nyou to Lv.A.
+273	Lv.A？ Sure{e8}\nbut it will\nonly last\nthe mission！
+274	Use my power\nto increase\nlives by 5！
+275	If you want\n5 more lives\ncall on me！
+276	My energy\ncan heal\n16 vitality.
+277	I heal 16\nvitality\nfor you.
+278	Let me heal\n16 vitality\nfor you.
+279	Wounded？\nI can heal\n16 vitality.
+280	If you get\nhurt{e8} I heal\n16 vitality.
+281	Use me when\nyou need\n16 vitality！
+282	My powers\ncan heal\n16 vitality.
+283	Just for\nyou{e8} I heal\n16 vitality.
+284	I can heal\nall of your\nvitality\nand 1 tank！
+285	I can heal\nall vitality\nand 1 tank！
+286	Let me heal\nall of your\nvitality\nand 1 tank.
+287	Let me help！\nI heal all\nvitality\nand 1 tank！
+288	It{d0}s my job\nto heal you\nand 1 tank\ncompletely！
+289	My powers\ncan heal you\nand 1 tank\ncompletely.
+290	Damage down.\nBullets into\n2 vitality.
+291	Damage down.\nBullets into\n2 vitality.
+292	I drop Life\nEnergy (S)\nfaster！
+293	I scatter\nLife Energy\n(S) faster！
+294	I{d0}ll shoot\nyour enemies\nto help you！
+295	My bullets\nwill pick\noff enemies！
+296	Block shots\nand you{d0}ll\nget EC (L)\nsometimes.
+297	None
+298	Your main weapon.
+299	Your main weapon.
+300	Your main weapon.
+301	Your sub weapon.
+302	Tank for extra Life Energy.
+303	Your Head Chip.
+304	Your Body Chip.
+305	Your Foot Chip.
+306	Abort completed missions.
+307	A BUTTON:Esc B BUTTON:Cancel
+308	You can{d0}t escape now！
+309	BUSTER SHOT
+310	Z SABER
+311	RECOIL ROD
+312	S.BOOMERANG
+313	Remaining energy:
+314	A normal Head Chip.
+315	Heals when standing still.
+316	Auto-charges weapon.
+317	Boosts weapon charge speed.
+318	A normal Body Chip.
+319	Ignores crumbling terrain.
+320	No recoil when hit.
+321	Enables Thunder attack.
+322	Enables Flame attack.
+323	Enables Ice attack.
+324	A normal Foot Chip.
+325	Can jump on water.
+326	Can double jump.
+327	Can dash through some foes.
+328	Boosts running speed.
+329	Ignores slippery terrain.
+330	Slower sliding down walls.
+331	All Foot Chip traits on.
+332	{f2}Job Complete{f1}
+333	{f2}Job Complete{f1}
+334	{f2}Job Complete{f1}
+335	{f2}Job Complete{f1}
+336	{f2}Job Complete{f1}
+337	{f2}Job Complete{f1}
+338	{f2}Job Complete{f1}
+339	{f2}Job Complete{f1}
+340	{f2}Job Complete{f1}
+341	{f2}Job Complete{f1}
+342	{f2}Job Complete{f1}
+343	{f2}Job Complete{f1}
+344	{f2}Job Complete{f1}
+345	{f2}Job Complete{f1}
+346	{f2}Job Complete{f1}
+347	{f2}Job Complete{f1}
+348	{f2}Job Complete{f1}
+349	{f2}Job Complete{f1}
+350	{f2}Job Complete{f1}
+351	{f2}Job Complete{f1}
+352	{f2}Job Complete{f1}
+353	{f2}Job Complete{f1}
+354	{f2}Job Complete{f1}
+355	{f2}Job Complete{f1}
+356	{f2}Job Complete{f1}
+357	{f2}Job Complete{f1}
+358	{f2}Job Complete{f1}
+359	{f2}Job Complete{f1}
+360	{f2}Job Complete{f1}
+361	{f2}Job Complete{f1}
+362	{f2}Job Complete{f1}
+363	{f2}Job Complete{f1}
+364	{f2}Job Complete{f1}
+365	{f2}Job Complete{f1}
+366	{f2}Job Complete{f1}
+367	{f2}Job Complete{f1}
+368	{f2}Job Complete{f1}
+369	{f2}Job Complete{f1}
+370	{f2}Job Complete{f1}
+371	{f2}Job Complete{f1}
+372	{f2}Job Complete{f1}
+373	{f2}Job Complete{f1}
+374	{f2}Job Complete{f1}
+375	OK to save the current data？\n  YES\n  NO
+376	OK to save the current data？\n  YES\n  NO
+377	OK to save the current data？\n  YES\n  NO
+378	OK to save the current data？\n  YES\n  NO
+379	OK to save the current data？\n  YES\n  NO
+380	OK to save the current data？\n  YES\n  NO
+381	OK to save the current data？\n  YES\n  NO
+382	OK to save the current data？\n  YES\n  NO
+383	OK to save the current data？\n  YES\n  NO
+384	OK to save the current data？\n  YES\n  NO
+385	OK to save the current data？\n  YES\n  NO
+386	OK to save the current data？\n  YES\n  NO
+387	OK to save the current data？\n  YES\n  NO
+388	OK to save the current data？\n  YES\n  NO
+389	OK to save the current data？\n  YES\n  NO
+390	OK to save the current data？\n  YES\n  NO
+391	OK to save the current data？\n  YES\n  NO
+392	OK to save the current data？\n  YES\n  NO
+393	OK to save the current data？\n  YES\n  NO
+394	OK to save the current data？\n  YES\n  NO
+395	OK to save the current data？\n  YES\n  NO
+396	To which file？
+397	Data has been saved.
+398	Okay to overwrite？\n  YES\n  NO
+399	Data has been overwriten.
+400	ReflectLaser
+401	ReflectLaser
+402	ReflectLaser
+403	ReflectLaser
+404	ReflectLaser
+405	ReflectLaser
+406	ReflectLaser
+407	ReflectLaser
+408	ReflectLaser
+409	ReflectLaser
+410	ReflectLaser
+411	ReflectLaser
+412	ReflectLaser
+413	ReflectLaser
+414	ReflectLaser
+415	ReflectLaser
+416	ReflectLaser
+417	ReflectLaser
+418	ReflectLaser
+419	ReflectLaser
+420	ReflectLaser
+421	ReflectLaser
+422	ReflectLaser
+423	ReflectLaser
+424	ReflectLaser
+425	ReflectLaser
+426	ReflectLaser
+427	ReflectLaser
+428	ReflectLaser
+429	ReflectLaser
+430	ReflectLaser
+431	ReflectLaser
+432	ReflectLaser
+433	ReflectLaser
+434	ReflectLaser
+435	ReflectLaser
+436	ReflectLaser
+437	ReflectLaser
+438	ReflectLaser
+439	ReflectLaser
+440	ReflectLaser
+441	ReflectLaser
+442	ReflectLaser
+443	ReflectLaser
+444	ReflectLaser
+445	ReflectLaser
+446	ReflectLaser
+447	ReflectLaser
+448	ReflectLaser
+449	ReflectLaser
+450	ReflectLaser
+451	V-Shot
+452	BurstShot
+453	BlizzrdArrow
+454	GaleAttack
+455	SaberSmash
+456	SplitHeavens
+457	ThrowBlade
+458	1000 Slash
+459	SoulLauncher
+460	ShieldSweep
+461	OrbitShield
+462	None learned
+463	{f2}BUSTER SHOT{f1}\nReflects off\nof walls.
+464	{f2}BUSTER SHOT{f1}\nSplits shot\nwhen used\nwith Thunder\nBody Chip.
+465	{f2}BUSTER SHOT{f1}\nExplodes\nwhen used\nwith Flame\nBody Chip.
+466	{f2}BUSTER SHOT{f1}\nShoots ice\nwhen used\nwith Ice\nBody Chip.
+467	{f2}Z SABER{f1}\nSkewer foes\nby dashing\nwith saber.
+468	{f2}Z SABER{f1}\nPress Down\nand slash\nduring fall\nor slide to\nskewer foes\nbelow.
+469	{f2}Z SABER{f1}\nPress Up and\nuse Saber\nto slice\nupward.
+470	{f2}Z SABER{f1}\nPress Down\nand slash\nto shoot a\nblade ahead.
+471	{f2}RECOIL ROD{f1}\nRapidly use\nRod for\nmulti atk.
+472	{f2}RECOIL ROD{f1}\nPress Up and\ncharge Rod\nto shoot\nabove.
+473	{f2}S.BOOMERANG{f1}\nS.Boomerang\nskims the\nground.
+474	{f2}S.BOOMERANG{f1}\nPress Down\nand use S.\nBoomerang\nto form a \nshield.
+475	None learned\n
+476	Press A BUTTON to analyze.
+477	Press B BUTTON to end.
+478	No.
+479	This disk\nis unread.
+480	{f7} NEW GAME
+481	{f7} NEW GAME
+482	{f7} NEW GAME
+483	{f7} NEW GAME
+484	{f7} NEW GAME
+485	{f7} NEW GAME
+486	{f7} NEW GAME
+487	{f7} NEW GAME
+488	{f7} NEW GAME
+489	{f7} NEW GAME
+490	{f7} NEW GAME
+491	{f7} NEW GAME
+492	{f7} NEW GAME
+493	{f7} NEW GAME
+494	{f7} NEW GAME
+495	{f7} NEW GAME
+496	{f7} NEW GAME
+497	{f7} NEW GAME
+498	{f7} NEW GAME
+499	{f7} NEW GAME
+500	{f7} NEW GAME
+501	{f7} NEW GAME
+502	{f7} NEW GAME
+503	{f7} NEW GAME
+504	{f7} NEW GAME
+505	{f7} NEW GAME
+506	{f7} NEW GAME
+507	{f7} NEW GAME
+508	{f7} NEW GAME
+509	{f7} NEW GAME
+510	{f7} NEW GAME
+511	{f7}0NEW GAME
+512	{f7} LOAD GAME
+513	{f7}0LOAD GAME
+514	{f7} MINI GAMES
+515	{f7}0MINI GAMES
+516	{f7}4PLEASE WAIT...
+517	{f7} B BUTTON: CANCEL
+518	{f7}4    Exe 4 is\n{f7}4selecting chip.
+519	{f7}3LINK\nTERMINATED.
+520	 {f7}    CONTINUE
+521	 {f7}0   CONTINUE
+522	 {f7} RESTART{f1} {f7} S.{f1} {f7} GAME
+523	 {f7}0RESTART{f1} {f7}0S.{f1} {f7}0GAME
+524	{f7}  QUIT THE GAME
+525	{f7}0 QUIT THE GAME
+526	 {f7}   ZERO
+527	 {f7}0  ZERO
+528	 {f7}   CIEL
+529	 {f7}0  CIEL
+530	 {f7}  COPY X
+531	 {f7}0 COPY X
+532	{f7}  HARPUIA
+533	{f7}0 HARPUIA
+534	 {f7}  FEFNIR
+535	 {f7}0 FEFNIR
+536	{f7} LEVIATHAN
+537	{f7}0LEVIATHAN
+538	{f7}  PHANTOM
+539	{f7}0 PHANTOM
+540	   STAFF\n\n\n\n\n   DIRECTOR\n      RYOTA ITO\n      YOSHINORI KAWANO\n\n\n   GAME DESIGNER\n      YOSHIHISA TSUDA\n\n\n   CHARACTER DESIGNER\n      TORU NAKAYAMA\n\n\n   CHARACTER STAFF\n      MASAYA SUZUKI\n\n      AKIHIRO NOTSU\n      YUKIMASA TAMURA\n      RIE OONISHI\n\n      STUDIO A-CAT\n        KENICHIRO SAKUNO\n        MASAKO TANAKA\n        TAKAHIKO KIMURA\n        TOSHIHIRO HONDA\n        KAZUNORI YAHATA\n\n\n   BACKGROUND DESIGNERS\n      MAKOTO YABE\n\n      SATORU NARITA\n      HIDETAKA KATSUKI\n      HIROYUKI TAMURA\n\n\n   PROGRAMMERS\n      KAZUTAKA YANAGISAWA\n\n      AKIHIRO SHISHIDO\n      GEN KAMADA\n\n\n   SOUND PRODUCTION\n   SOUND DESIGNER / MUSIC\n      IPPO YAMADA\n\n\n   MUSIC\n      MASAKI SUZUKI\n      TSUTOMU KURIHARA\n      LUNA UMEGAKI\n\n\n   VOICE CAST\n      YUTO KAZAMA\n      RIE TANAKA\n\n      HIROAKI MIURA\n      YUKIKO HIROTSU\n      HIDEKI OGIHARA\n      KEIJI HIRAI\n      NAOKI YANAGI\n      HIRO{d0}OMI SUGINO\n      MUNEHIRO TOKITA\n      HISAO EGAWA\n\n      MEGUMI OGATA\n      KAZUYA NAKAI\n      TETSU INADA\n      YUKA IMAI\n\n      JUN{d0}ICHI SUWABE\n\n\n   PACKAGE DESIGNER\n      MIZUHO TOYONAGA\n\n\n   GAME TESTERS\n      AKINORI MURATA\n      MASAHIRO IKEGAWA\n      TAKAHIRO TOKUDA\n      SEISHAKU TAKAYAMA\n\n\n   DEBUGGING TEAM\n      KUNISHIGE MATSUBARA\n      TETSUNORI MATSUOKA\n      MAKO FUJIMOTO\n      HIDEKI TANAKA\n      KENJI MIYANISHI\n      NORIKO KAMIKAWA\n      TAKAYA KONDO\n      MASAYASU MUKAI\n\n\n   SPECIAL THANKS\n      KUNIHITO TAKASHIMA\n      SHINYA IKUTA\n      SATOSHI UKAI\n      SHIGEYOSHI KOBAYASHI\n      MITSUNORI SAKANO\n      DAISUKE SASAKI\n      TAKAYUKI SANO\n      TETSUYA TAKAGI\n      MAKOTO TOMOZAWA\n      HIROKO NAKAMURA\n      ASUKA HAYASHI\n      TAKESHI HORINOUCHI\n      NAOTO MINAMIDE\n\n      AONI PRODUCTION\n        KAZUSHI KISEN\n      HOLY PEAK\n      AKSENT\n      DRAMATIC DEPARTMENT\n      T{d0}S FACTORY\n      CRYSTA\n      J&L STUDIO\n      RIVERSIDE MUSIC\n        TAKEHIRO KAWABE\n        AKI TATSUNO\n\n      ENTIRE INTI STAFF\n      ENTIRE CAPCOM STAFF\n\n\n   PRODUCERS\n      TAKUYA AIZU\n      KEIJI INAFUNE\n\n\n\n   PRODUCED AND COPYRIGHT BY\n      CAPCOM\n\n\n\n\n\n\n   Thank you for playing！
+541	   STAFF\n\n\n\n\n   DIRECTOR\n      RYOTA ITO\n      YOSHINORI KAWANO\n\n\n   GAME DESIGNER\n      YOSHIHISA TSUDA\n\n\n   CHARACTER DESIGNER\n      TORU NAKAYAMA\n\n\n   CHARACTER STAFF\n      MASAYA SUZUKI\n\n      AKIHIRO NOTSU\n      YUKIMASA TAMURA\n      RIE OONISHI\n\n      STUDIO A-CAT\n        KENICHIRO SAKUNO\n        MASAKO TANAKA\n        TAKAHIKO KIMURA\n        TOSHIHIRO HONDA\n        KAZUNORI YAHATA\n\n\n   BACKGROUND DESIGNERS\n      MAKOTO YABE\n\n      SATORU NARITA\n      HIDETAKA KATSUKI\n      HIROYUKI TAMURA\n\n\n   PROGRAMMERS\n      KAZUTAKA YANAGISAWA\n\n      AKIHIRO SHISHIDO\n      GEN KAMADA\n\n\n   SOUND PRODUCTION\n   SOUND DESIGNER / MUSIC\n      IPPO YAMADA\n\n\n   MUSIC\n      MASAKI SUZUKI\n      TSUTOMU KURIHARA\n      LUNA UMEGAKI\n\n\n   VOICE CAST\n      YUTO KAZAMA\n      RIE TANAKA\n\n      HIROAKI MIURA\n      YUKIKO HIROTSU\n      HIDEKI OGIHARA\n      KEIJI HIRAI\n      NAOKI YANAGI\n      HIRO{d0}OMI SUGINO\n      MUNEHIRO TOKITA\n      HISAO EGAWA\n\n      MEGUMI OGATA\n      KAZUYA NAKAI\n      TETSU INADA\n      YUKA IMAI\n\n      JUN{d0}ICHI SUWABE\n\n\n   PACKAGE DESIGNER\n      MIZUHO TOYONAGA\n\n\n   GAME TESTERS\n      AKINORI MURATA\n      MASAHIRO IKEGAWA\n      TAKAHIRO TOKUDA\n      SEISHAKU TAKAYAMA\n\n\n   DEBUGGING TEAM\n      KUNISHIGE MATSUBARA\n      TETSUNORI MATSUOKA\n      MAKO FUJIMOTO\n      HIDEKI TANAKA\n      KENJI MIYANISHI\n      NORIKO KAMIKAWA\n      TAKAYA KONDO\n      MASAYASU MUKAI\n\n\n   SPECIAL THANKS\n      KUNIHITO TAKASHIMA\n      SHINYA IKUTA\n      SATOSHI UKAI\n      SHIGEYOSHI KOBAYASHI\n      MITSUNORI SAKANO\n      DAISUKE SASAKI\n      TAKAYUKI SANO\n      TETSUYA TAKAGI\n      MAKOTO TOMOZAWA\n      HIROKO NAKAMURA\n      ASUKA HAYASHI\n      TAKESHI HORINOUCHI\n      NAOTO MINAMIDE\n\n      AONI PRODUCTION\n        KAZUSHI KISEN\n      HOLY PEAK\n      AKSENT\n      DRAMATIC DEPARTMENT\n      T{d0}S FACTORY\n      CRYSTA\n      J&L STUDIO\n      RIVERSIDE MUSIC\n        TAKEHIRO KAWABE\n        AKI TATSUNO\n\n      ENTIRE INTI STAFF\n      ENTIRE CAPCOM STAFF\n\n\n   PRODUCERS\n      TAKUYA AIZU\n      KEIJI INAFUNE\n\n\n\n   PRODUCED AND COPYRIGHT BY\n      CAPCOM\n\n\n\n\n\n\n   Thank you for playing！
+542	   STAFF\n\n\n\n\n   DIRECTOR\n      RYOTA ITO\n      YOSHINORI KAWANO\n\n\n   GAME DESIGNER\n      YOSHIHISA TSUDA\n\n\n   CHARACTER DESIGNER\n      TORU NAKAYAMA\n\n\n   CHARACTER STAFF\n      MASAYA SUZUKI\n\n      AKIHIRO NOTSU\n      YUKIMASA TAMURA\n      RIE OONISHI\n\n      STUDIO A-CAT\n        KENICHIRO SAKUNO\n        MASAKO TANAKA\n        TAKAHIKO KIMURA\n        TOSHIHIRO HONDA\n        KAZUNORI YAHATA\n\n\n   BACKGROUND DESIGNERS\n      MAKOTO YABE\n\n      SATORU NARITA\n      HIDETAKA KATSUKI\n      HIROYUKI TAMURA\n\n\n   PROGRAMMERS\n      KAZUTAKA YANAGISAWA\n\n      AKIHIRO SHISHIDO\n      GEN KAMADA\n\n\n   SOUND PRODUCTION\n   SOUND DESIGNER / MUSIC\n      IPPO YAMADA\n\n\n   MUSIC\n      MASAKI SUZUKI\n      TSUTOMU KURIHARA\n      LUNA UMEGAKI\n\n\n   VOICE CAST\n      YUTO KAZAMA\n      RIE TANAKA\n\n      HIROAKI MIURA\n      YUKIKO HIROTSU\n      HIDEKI OGIHARA\n      KEIJI HIRAI\n      NAOKI YANAGI\n      HIRO{d0}OMI SUGINO\n      MUNEHIRO TOKITA\n      HISAO EGAWA\n\n      MEGUMI OGATA\n      KAZUYA NAKAI\n      TETSU INADA\n      YUKA IMAI\n\n      JUN{d0}ICHI SUWABE\n\n\n   PACKAGE DESIGNER\n      MIZUHO TOYONAGA\n\n\n   GAME TESTERS\n      AKINORI MURATA\n      MASAHIRO IKEGAWA\n      TAKAHIRO TOKUDA\n      SEISHAKU TAKAYAMA\n\n\n   DEBUGGING TEAM\n      KUNISHIGE MATSUBARA\n      TETSUNORI MATSUOKA\n      MAKO FUJIMOTO\n      HIDEKI TANAKA\n      KENJI MIYANISHI\n      NORIKO KAMIKAWA\n      TAKAYA KONDO\n      MASAYASU MUKAI\n\n\n   SPECIAL THANKS\n      KUNIHITO TAKASHIMA\n      SHINYA IKUTA\n      SATOSHI UKAI\n      SHIGEYOSHI KOBAYASHI\n      MITSUNORI SAKANO\n      DAISUKE SASAKI\n      TAKAYUKI SANO\n      TETSUYA TAKAGI\n      MAKOTO TOMOZAWA\n      HIROKO NAKAMURA\n      ASUKA HAYASHI\n      TAKESHI HORINOUCHI\n      NAOTO MINAMIDE\n\n      AONI PRODUCTION\n        KAZUSHI KISEN\n      HOLY PEAK\n      AKSENT\n      DRAMATIC DEPARTMENT\n      T{d0}S FACTORY\n      CRYSTA\n      J&L STUDIO\n      RIVERSIDE MUSIC\n        TAKEHIRO KAWABE\n        AKI TATSUNO\n\n      ENTIRE INTI STAFF\n      ENTIRE CAPCOM STAFF\n\n\n   PRODUCERS\n      TAKUYA AIZU\n      KEIJI INAFUNE\n\n\n\n   PRODUCED AND COPYRIGHT BY\n      CAPCOM\n\n\n\n\n\n\n   Thank you for playing！
+543	   STAFF\n\n\n\n\n   DIRECTOR\n      RYOTA ITO\n      YOSHINORI KAWANO\n\n\n   GAME DESIGNER\n      YOSHIHISA TSUDA\n\n\n   CHARACTER DESIGNER\n      TORU NAKAYAMA\n\n\n   CHARACTER STAFF\n      MASAYA SUZUKI\n\n      AKIHIRO NOTSU\n      YUKIMASA TAMURA\n      RIE OONISHI\n\n      STUDIO A-CAT\n        KENICHIRO SAKUNO\n        MASAKO TANAKA\n        TAKAHIKO KIMURA\n        TOSHIHIRO HONDA\n        KAZUNORI YAHATA\n\n\n   BACKGROUND DESIGNERS\n      MAKOTO YABE\n\n      SATORU NARITA\n      HIDETAKA KATSUKI\n      HIROYUKI TAMURA\n\n\n   PROGRAMMERS\n      KAZUTAKA YANAGISAWA\n\n      AKIHIRO SHISHIDO\n      GEN KAMADA\n\n\n   SOUND PRODUCTION\n   SOUND DESIGNER / MUSIC\n      IPPO YAMADA\n\n\n   MUSIC\n      MASAKI SUZUKI\n      TSUTOMU KURIHARA\n      LUNA UMEGAKI\n\n\n   VOICE CAST\n      YUTO KAZAMA\n      RIE TANAKA\n\n      HIROAKI MIURA\n      YUKIKO HIROTSU\n      HIDEKI OGIHARA\n      KEIJI HIRAI\n      NAOKI YANAGI\n      HIRO{d0}OMI SUGINO\n      MUNEHIRO TOKITA\n      HISAO EGAWA\n\n      MEGUMI OGATA\n      KAZUYA NAKAI\n      TETSU INADA\n      YUKA IMAI\n\n      JUN{d0}ICHI SUWABE\n\n\n   PACKAGE DESIGNER\n      MIZUHO TOYONAGA\n\n\n   GAME TESTERS\n      AKINORI MURATA\n      MASAHIRO IKEGAWA\n      TAKAHIRO TOKUDA\n      SEISHAKU TAKAYAMA\n\n\n   DEBUGGING TEAM\n      KUNISHIGE MATSUBARA\n      TETSUNORI MATSUOKA\n      MAKO FUJIMOTO\n      HIDEKI TANAKA\n      KENJI MIYANISHI\n      NORIKO KAMIKAWA\n      TAKAYA KONDO\n      MASAYASU MUKAI\n\n\n   SPECIAL THANKS\n      KUNIHITO TAKASHIMA\n      SHINYA IKUTA\n      SATOSHI UKAI\n      SHIGEYOSHI KOBAYASHI\n      MITSUNORI SAKANO\n      DAISUKE SASAKI\n      TAKAYUKI SANO\n      TETSUYA TAKAGI\n      MAKOTO TOMOZAWA\n      HIROKO NAKAMURA\n      ASUKA HAYASHI\n      TAKESHI HORINOUCHI\n      NAOTO MINAMIDE\n\n      AONI PRODUCTION\n        KAZUSHI KISEN\n      HOLY PEAK\n      AKSENT\n      DRAMATIC DEPARTMENT\n      T{d0}S FACTORY\n      CRYSTA\n      J&L STUDIO\n      RIVERSIDE MUSIC\n        TAKEHIRO KAWABE\n        AKI TATSUNO\n\n      ENTIRE INTI STAFF\n      ENTIRE CAPCOM STAFF\n\n\n   PRODUCERS\n      TAKUYA AIZU\n      KEIJI INAFUNE\n\n\n\n   PRODUCED AND COPYRIGHT BY\n      CAPCOM\n\n\n\n\n\n\n   Thank you for playing！
+544	   STAFF\n\n\n\n\n   DIRECTOR\n      RYOTA ITO\n      YOSHINORI KAWANO\n\n\n   GAME DESIGNER\n      YOSHIHISA TSUDA\n\n\n   CHARACTER DESIGNER\n      TORU NAKAYAMA\n\n\n   CHARACTER STAFF\n      MASAYA SUZUKI\n\n      AKIHIRO NOTSU\n      YUKIMASA TAMURA\n      RIE OONISHI\n\n      STUDIO A-CAT\n        KENICHIRO SAKUNO\n        MASAKO TANAKA\n        TAKAHIKO KIMURA\n        TOSHIHIRO HONDA\n        KAZUNORI YAHATA\n\n\n   BACKGROUND DESIGNERS\n      MAKOTO YABE\n\n      SATORU NARITA\n      HIDETAKA KATSUKI\n      HIROYUKI TAMURA\n\n\n   PROGRAMMERS\n      KAZUTAKA YANAGISAWA\n\n      AKIHIRO SHISHIDO\n      GEN KAMADA\n\n\n   SOUND PRODUCTION\n   SOUND DESIGNER / MUSIC\n      IPPO YAMADA\n\n\n   MUSIC\n      MASAKI SUZUKI\n      TSUTOMU KURIHARA\n      LUNA UMEGAKI\n\n\n   VOICE CAST\n      YUTO KAZAMA\n      RIE TANAKA\n\n      HIROAKI MIURA\n      YUKIKO HIROTSU\n      HIDEKI OGIHARA\n      KEIJI HIRAI\n      NAOKI YANAGI\n      HIRO{d0}OMI SUGINO\n      MUNEHIRO TOKITA\n      HISAO EGAWA\n\n      MEGUMI OGATA\n      KAZUYA NAKAI\n      TETSU INADA\n      YUKA IMAI\n\n      JUN{d0}ICHI SUWABE\n\n\n   PACKAGE DESIGNER\n      MIZUHO TOYONAGA\n\n\n   GAME TESTERS\n      AKINORI MURATA\n      MASAHIRO IKEGAWA\n      TAKAHIRO TOKUDA\n      SEISHAKU TAKAYAMA\n\n\n   DEBUGGING TEAM\n      KUNISHIGE MATSUBARA\n      TETSUNORI MATSUOKA\n      MAKO FUJIMOTO\n      HIDEKI TANAKA\n      KENJI MIYANISHI\n      NORIKO KAMIKAWA\n      TAKAYA KONDO\n      MASAYASU MUKAI\n\n\n   SPECIAL THANKS\n      KUNIHITO TAKASHIMA\n      SHINYA IKUTA\n      SATOSHI UKAI\n      SHIGEYOSHI KOBAYASHI\n      MITSUNORI SAKANO\n      DAISUKE SASAKI\n      TAKAYUKI SANO\n      TETSUYA TAKAGI\n      MAKOTO TOMOZAWA\n      HIROKO NAKAMURA\n      ASUKA HAYASHI\n      TAKESHI HORINOUCHI\n      NAOTO MINAMIDE\n\n      AONI PRODUCTION\n        KAZUSHI KISEN\n      HOLY PEAK\n      AKSENT\n      DRAMATIC DEPARTMENT\n      T{d0}S FACTORY\n      CRYSTA\n      J&L STUDIO\n      RIVERSIDE MUSIC\n        TAKEHIRO KAWABE\n        AKI TATSUNO\n\n      ENTIRE INTI STAFF\n      ENTIRE CAPCOM STAFF\n\n\n   PRODUCERS\n      TAKUYA AIZU\n      KEIJI INAFUNE\n\n\n\n   PRODUCED AND COPYRIGHT BY\n      CAPCOM\n\n\n\n\n\n\n   Thank you for playing！
+545	   STAFF\n\n\n\n\n   DIRECTOR\n      RYOTA ITO\n      YOSHINORI KAWANO\n\n\n   GAME DESIGNER\n      YOSHIHISA TSUDA\n\n\n   CHARACTER DESIGNER\n      TORU NAKAYAMA\n\n\n   CHARACTER STAFF\n      MASAYA SUZUKI\n\n      AKIHIRO NOTSU\n      YUKIMASA TAMURA\n      RIE OONISHI\n\n      STUDIO A-CAT\n        KENICHIRO SAKUNO\n        MASAKO TANAKA\n        TAKAHIKO KIMURA\n        TOSHIHIRO HONDA\n        KAZUNORI YAHATA\n\n\n   BACKGROUND DESIGNERS\n      MAKOTO YABE\n\n      SATORU NARITA\n      HIDETAKA KATSUKI\n      HIROYUKI TAMURA\n\n\n   PROGRAMMERS\n      KAZUTAKA YANAGISAWA\n\n      AKIHIRO SHISHIDO\n      GEN KAMADA\n\n\n   SOUND PRODUCTION\n   SOUND DESIGNER / MUSIC\n      IPPO YAMADA\n\n\n   MUSIC\n      MASAKI SUZUKI\n      TSUTOMU KURIHARA\n      LUNA UMEGAKI\n\n\n   VOICE CAST\n      YUTO KAZAMA\n      RIE TANAKA\n\n      HIROAKI MIURA\n      YUKIKO HIROTSU\n      HIDEKI OGIHARA\n      KEIJI HIRAI\n      NAOKI YANAGI\n      HIRO{d0}OMI SUGINO\n      MUNEHIRO TOKITA\n      HISAO EGAWA\n\n      MEGUMI OGATA\n      KAZUYA NAKAI\n      TETSU INADA\n      YUKA IMAI\n\n      JUN{d0}ICHI SUWABE\n\n\n   PACKAGE DESIGNER\n      MIZUHO TOYONAGA\n\n\n   GAME TESTERS\n      AKINORI MURATA\n      MASAHIRO IKEGAWA\n      TAKAHIRO TOKUDA\n      SEISHAKU TAKAYAMA\n\n\n   DEBUGGING TEAM\n      KUNISHIGE MATSUBARA\n      TETSUNORI MATSUOKA\n      MAKO FUJIMOTO\n      HIDEKI TANAKA\n      KENJI MIYANISHI\n      NORIKO KAMIKAWA\n      TAKAYA KONDO\n      MASAYASU MUKAI\n\n\n   SPECIAL THANKS\n      KUNIHITO TAKASHIMA\n      SHINYA IKUTA\n      SATOSHI UKAI\n      SHIGEYOSHI KOBAYASHI\n      MITSUNORI SAKANO\n      DAISUKE SASAKI\n      TAKAYUKI SANO\n      TETSUYA TAKAGI\n      MAKOTO TOMOZAWA\n      HIROKO NAKAMURA\n      ASUKA HAYASHI\n      TAKESHI HORINOUCHI\n      NAOTO MINAMIDE\n\n      AONI PRODUCTION\n        KAZUSHI KISEN\n      HOLY PEAK\n      AKSENT\n      DRAMATIC DEPARTMENT\n      T{d0}S FACTORY\n      CRYSTA\n      J&L STUDIO\n      RIVERSIDE MUSIC\n        TAKEHIRO KAWABE\n        AKI TATSUNO\n\n      ENTIRE INTI STAFF\n      ENTIRE CAPCOM STAFF\n\n\n   PRODUCERS\n      TAKUYA AIZU\n      KEIJI INAFUNE\n\n\n\n   PRODUCED AND COPYRIGHT BY\n      CAPCOM\n\n\n\n\n\n\n   Thank you for playing！
+546	   STAFF\n\n\n\n\n   DIRECTOR\n      RYOTA ITO\n      YOSHINORI KAWANO\n\n\n   GAME DESIGNER\n      YOSHIHISA TSUDA\n\n\n   CHARACTER DESIGNER\n      TORU NAKAYAMA\n\n\n   CHARACTER STAFF\n      MASAYA SUZUKI\n\n      AKIHIRO NOTSU\n      YUKIMASA TAMURA\n      RIE OONISHI\n\n      STUDIO A-CAT\n        KENICHIRO SAKUNO\n        MASAKO TANAKA\n        TAKAHIKO KIMURA\n        TOSHIHIRO HONDA\n        KAZUNORI YAHATA\n\n\n   BACKGROUND DESIGNERS\n      MAKOTO YABE\n\n      SATORU NARITA\n      HIDETAKA KATSUKI\n      HIROYUKI TAMURA\n\n\n   PROGRAMMERS\n      KAZUTAKA YANAGISAWA\n\n      AKIHIRO SHISHIDO\n      GEN KAMADA\n\n\n   SOUND PRODUCTION\n   SOUND DESIGNER / MUSIC\n      IPPO YAMADA\n\n\n   MUSIC\n      MASAKI SUZUKI\n      TSUTOMU KURIHARA\n      LUNA UMEGAKI\n\n\n   VOICE CAST\n      YUTO KAZAMA\n      RIE TANAKA\n\n      HIROAKI MIURA\n      YUKIKO HIROTSU\n      HIDEKI OGIHARA\n      KEIJI HIRAI\n      NAOKI YANAGI\n      HIRO{d0}OMI SUGINO\n      MUNEHIRO TOKITA\n      HISAO EGAWA\n\n      MEGUMI OGATA\n      KAZUYA NAKAI\n      TETSU INADA\n      YUKA IMAI\n\n      JUN{d0}ICHI SUWABE\n\n\n   PACKAGE DESIGNER\n      MIZUHO TOYONAGA\n\n\n   GAME TESTERS\n      AKINORI MURATA\n      MASAHIRO IKEGAWA\n      TAKAHIRO TOKUDA\n      SEISHAKU TAKAYAMA\n\n\n   DEBUGGING TEAM\n      KUNISHIGE MATSUBARA\n      TETSUNORI MATSUOKA\n      MAKO FUJIMOTO\n      HIDEKI TANAKA\n      KENJI MIYANISHI\n      NORIKO KAMIKAWA\n      TAKAYA KONDO\n      MASAYASU MUKAI\n\n\n   SPECIAL THANKS\n      KUNIHITO TAKASHIMA\n      SHINYA IKUTA\n      SATOSHI UKAI\n      SHIGEYOSHI KOBAYASHI\n      MITSUNORI SAKANO\n      DAISUKE SASAKI\n      TAKAYUKI SANO\n      TETSUYA TAKAGI\n      MAKOTO TOMOZAWA\n      HIROKO NAKAMURA\n      ASUKA HAYASHI\n      TAKESHI HORINOUCHI\n      NAOTO MINAMIDE\n\n      AONI PRODUCTION\n        KAZUSHI KISEN\n      HOLY PEAK\n      AKSENT\n      DRAMATIC DEPARTMENT\n      T{d0}S FACTORY\n      CRYSTA\n      J&L STUDIO\n      RIVERSIDE MUSIC\n        TAKEHIRO KAWABE\n        AKI TATSUNO\n\n      ENTIRE INTI STAFF\n      ENTIRE CAPCOM STAFF\n\n\n   PRODUCERS\n      TAKUYA AIZU\n      KEIJI INAFUNE\n\n\n\n   PRODUCED AND COPYRIGHT BY\n      CAPCOM\n\n\n\n\n\n\n   Thank you for playing！
+547	   STAFF\n\n\n\n\n   DIRECTOR\n      RYOTA ITO\n      YOSHINORI KAWANO\n\n\n   GAME DESIGNER\n      YOSHIHISA TSUDA\n\n\n   CHARACTER DESIGNER\n      TORU NAKAYAMA\n\n\n   CHARACTER STAFF\n      MASAYA SUZUKI\n\n      AKIHIRO NOTSU\n      YUKIMASA TAMURA\n      RIE OONISHI\n\n      STUDIO A-CAT\n        KENICHIRO SAKUNO\n        MASAKO TANAKA\n        TAKAHIKO KIMURA\n        TOSHIHIRO HONDA\n        KAZUNORI YAHATA\n\n\n   BACKGROUND DESIGNERS\n      MAKOTO YABE\n\n      SATORU NARITA\n      HIDETAKA KATSUKI\n      HIROYUKI TAMURA\n\n\n   PROGRAMMERS\n      KAZUTAKA YANAGISAWA\n\n      AKIHIRO SHISHIDO\n      GEN KAMADA\n\n\n   SOUND PRODUCTION\n   SOUND DESIGNER / MUSIC\n      IPPO YAMADA\n\n\n   MUSIC\n      MASAKI SUZUKI\n      TSUTOMU KURIHARA\n      LUNA UMEGAKI\n\n\n   VOICE CAST\n      YUTO KAZAMA\n      RIE TANAKA\n\n      HIROAKI MIURA\n      YUKIKO HIROTSU\n      HIDEKI OGIHARA\n      KEIJI HIRAI\n      NAOKI YANAGI\n      HIRO{d0}OMI SUGINO\n      MUNEHIRO TOKITA\n      HISAO EGAWA\n\n      MEGUMI OGATA\n      KAZUYA NAKAI\n      TETSU INADA\n      YUKA IMAI\n\n      JUN{d0}ICHI SUWABE\n\n\n   PACKAGE DESIGNER\n      MIZUHO TOYONAGA\n\n\n   GAME TESTERS\n      AKINORI MURATA\n      MASAHIRO IKEGAWA\n      TAKAHIRO TOKUDA\n      SEISHAKU TAKAYAMA\n\n\n   DEBUGGING TEAM\n      KUNISHIGE MATSUBARA\n      TETSUNORI MATSUOKA\n      MAKO FUJIMOTO\n      HIDEKI TANAKA\n      KENJI MIYANISHI\n      NORIKO KAMIKAWA\n      TAKAYA KONDO\n      MASAYASU MUKAI\n\n\n   SPECIAL THANKS\n      KUNIHITO TAKASHIMA\n      SHINYA IKUTA\n      SATOSHI UKAI\n      SHIGEYOSHI KOBAYASHI\n      MITSUNORI SAKANO\n      DAISUKE SASAKI\n      TAKAYUKI SANO\n      TETSUYA TAKAGI\n      MAKOTO TOMOZAWA\n      HIROKO NAKAMURA\n      ASUKA HAYASHI\n      TAKESHI HORINOUCHI\n      NAOTO MINAMIDE\n\n      AONI PRODUCTION\n        KAZUSHI KISEN\n      HOLY PEAK\n      AKSENT\n      DRAMATIC DEPARTMENT\n      T{d0}S FACTORY\n      CRYSTA\n      J&L STUDIO\n      RIVERSIDE MUSIC\n        TAKEHIRO KAWABE\n        AKI TATSUNO\n\n      ENTIRE INTI STAFF\n      ENTIRE CAPCOM STAFF\n\n\n   PRODUCERS\n      TAKUYA AIZU\n      KEIJI INAFUNE\n\n\n\n   PRODUCED AND COPYRIGHT BY\n      CAPCOM\n\n\n\n\n\n\n   Thank you for playing！
+548	   STAFF\n\n\n\n\n   DIRECTOR\n      RYOTA ITO\n      YOSHINORI KAWANO\n\n\n   GAME DESIGNER\n      YOSHIHISA TSUDA\n\n\n   CHARACTER DESIGNER\n      TORU NAKAYAMA\n\n\n   CHARACTER STAFF\n      MASAYA SUZUKI\n\n      AKIHIRO NOTSU\n      YUKIMASA TAMURA\n      RIE OONISHI\n\n      STUDIO A-CAT\n        KENICHIRO SAKUNO\n        MASAKO TANAKA\n        TAKAHIKO KIMURA\n        TOSHIHIRO HONDA\n        KAZUNORI YAHATA\n\n\n   BACKGROUND DESIGNERS\n      MAKOTO YABE\n\n      SATORU NARITA\n      HIDETAKA KATSUKI\n      HIROYUKI TAMURA\n\n\n   PROGRAMMERS\n      KAZUTAKA YANAGISAWA\n\n      AKIHIRO SHISHIDO\n      GEN KAMADA\n\n\n   SOUND PRODUCTION\n   SOUND DESIGNER / MUSIC\n      IPPO YAMADA\n\n\n   MUSIC\n      MASAKI SUZUKI\n      TSUTOMU KURIHARA\n      LUNA UMEGAKI\n\n\n   VOICE CAST\n      YUTO KAZAMA\n      RIE TANAKA\n\n      HIROAKI MIURA\n      YUKIKO HIROTSU\n      HIDEKI OGIHARA\n      KEIJI HIRAI\n      NAOKI YANAGI\n      HIRO{d0}OMI SUGINO\n      MUNEHIRO TOKITA\n      HISAO EGAWA\n\n      MEGUMI OGATA\n      KAZUYA NAKAI\n      TETSU INADA\n      YUKA IMAI\n\n      JUN{d0}ICHI SUWABE\n\n\n   PACKAGE DESIGNER\n      MIZUHO TOYONAGA\n\n\n   GAME TESTERS\n      AKINORI MURATA\n      MASAHIRO IKEGAWA\n      TAKAHIRO TOKUDA\n      SEISHAKU TAKAYAMA\n\n\n   DEBUGGING TEAM\n      KUNISHIGE MATSUBARA\n      TETSUNORI MATSUOKA\n      MAKO FUJIMOTO\n      HIDEKI TANAKA\n      KENJI MIYANISHI\n      NORIKO KAMIKAWA\n      TAKAYA KONDO\n      MASAYASU MUKAI\n\n\n   SPECIAL THANKS\n      KUNIHITO TAKASHIMA\n      SHINYA IKUTA\n      SATOSHI UKAI\n      SHIGEYOSHI KOBAYASHI\n      MITSUNORI SAKANO\n      DAISUKE SASAKI\n      TAKAYUKI SANO\n      TETSUYA TAKAGI\n      MAKOTO TOMOZAWA\n      HIROKO NAKAMURA\n      ASUKA HAYASHI\n      TAKESHI HORINOUCHI\n      NAOTO MINAMIDE\n\n      AONI PRODUCTION\n        KAZUSHI KISEN\n      HOLY PEAK\n      AKSENT\n      DRAMATIC DEPARTMENT\n      T{d0}S FACTORY\n      CRYSTA\n      J&L STUDIO\n      RIVERSIDE MUSIC\n        TAKEHIRO KAWABE\n        AKI TATSUNO\n\n      ENTIRE INTI STAFF\n      ENTIRE CAPCOM STAFF\n\n\n   PRODUCERS\n      TAKUYA AIZU\n      KEIJI INAFUNE\n\n\n\n   PRODUCED AND COPYRIGHT BY\n      CAPCOM\n\n\n\n\n\n\n   Thank you for playing！
+549	   STAFF\n\n\n\n\n   DIRECTOR\n      RYOTA ITO\n      YOSHINORI KAWANO\n\n\n   GAME DESIGNER\n      YOSHIHISA TSUDA\n\n\n   CHARACTER DESIGNER\n      TORU NAKAYAMA\n\n\n   CHARACTER STAFF\n      MASAYA SUZUKI\n\n      AKIHIRO NOTSU\n      YUKIMASA TAMURA\n      RIE OONISHI\n\n      STUDIO A-CAT\n        KENICHIRO SAKUNO\n        MASAKO TANAKA\n        TAKAHIKO KIMURA\n        TOSHIHIRO HONDA\n        KAZUNORI YAHATA\n\n\n   BACKGROUND DESIGNERS\n      MAKOTO YABE\n\n      SATORU NARITA\n      HIDETAKA KATSUKI\n      HIROYUKI TAMURA\n\n\n   PROGRAMMERS\n      KAZUTAKA YANAGISAWA\n\n      AKIHIRO SHISHIDO\n      GEN KAMADA\n\n\n   SOUND PRODUCTION\n   SOUND DESIGNER / MUSIC\n      IPPO YAMADA\n\n\n   MUSIC\n      MASAKI SUZUKI\n      TSUTOMU KURIHARA\n      LUNA UMEGAKI\n\n\n   VOICE CAST\n      YUTO KAZAMA\n      RIE TANAKA\n\n      HIROAKI MIURA\n      YUKIKO HIROTSU\n      HIDEKI OGIHARA\n      KEIJI HIRAI\n      NAOKI YANAGI\n      HIRO{d0}OMI SUGINO\n      MUNEHIRO TOKITA\n      HISAO EGAWA\n\n      MEGUMI OGATA\n      KAZUYA NAKAI\n      TETSU INADA\n      YUKA IMAI\n\n      JUN{d0}ICHI SUWABE\n\n\n   PACKAGE DESIGNER\n      MIZUHO TOYONAGA\n\n\n   GAME TESTERS\n      AKINORI MURATA\n      MASAHIRO IKEGAWA\n      TAKAHIRO TOKUDA\n      SEISHAKU TAKAYAMA\n\n\n   DEBUGGING TEAM\n      KUNISHIGE MATSUBARA\n      TETSUNORI MATSUOKA\n      MAKO FUJIMOTO\n      HIDEKI TANAKA\n      KENJI MIYANISHI\n      NORIKO KAMIKAWA\n      TAKAYA KONDO\n      MASAYASU MUKAI\n\n\n   SPECIAL THANKS\n      KUNIHITO TAKASHIMA\n      SHINYA IKUTA\n      SATOSHI UKAI\n      SHIGEYOSHI KOBAYASHI\n      MITSUNORI SAKANO\n      DAISUKE SASAKI\n      TAKAYUKI SANO\n      TETSUYA TAKAGI\n      MAKOTO TOMOZAWA\n      HIROKO NAKAMURA\n      ASUKA HAYASHI\n      TAKESHI HORINOUCHI\n      NAOTO MINAMIDE\n\n      AONI PRODUCTION\n        KAZUSHI KISEN\n      HOLY PEAK\n      AKSENT\n      DRAMATIC DEPARTMENT\n      T{d0}S FACTORY\n      CRYSTA\n      J&L STUDIO\n      RIVERSIDE MUSIC\n        TAKEHIRO KAWABE\n        AKI TATSUNO\n\n      ENTIRE INTI STAFF\n      ENTIRE CAPCOM STAFF\n\n\n   PRODUCERS\n      TAKUYA AIZU\n      KEIJI INAFUNE\n\n\n\n   PRODUCED AND COPYRIGHT BY\n      CAPCOM\n\n\n\n\n\n\n   Thank you for playing！
+550	   STAFF\n\n\n\n\n   DIRECTOR\n      RYOTA ITO\n      YOSHINORI KAWANO\n\n\n   GAME DESIGNER\n      YOSHIHISA TSUDA\n\n\n   CHARACTER DESIGNER\n      TORU NAKAYAMA\n\n\n   CHARACTER STAFF\n      MASAYA SUZUKI\n\n      AKIHIRO NOTSU\n      YUKIMASA TAMURA\n      RIE OONISHI\n\n      STUDIO A-CAT\n        KENICHIRO SAKUNO\n        MASAKO TANAKA\n        TAKAHIKO KIMURA\n        TOSHIHIRO HONDA\n        KAZUNORI YAHATA\n\n\n   BACKGROUND DESIGNERS\n      MAKOTO YABE\n\n      SATORU NARITA\n      HIDETAKA KATSUKI\n      HIROYUKI TAMURA\n\n\n   PROGRAMMERS\n      KAZUTAKA YANAGISAWA\n\n      AKIHIRO SHISHIDO\n      GEN KAMADA\n\n\n   SOUND PRODUCTION\n   SOUND DESIGNER / MUSIC\n      IPPO YAMADA\n\n\n   MUSIC\n      MASAKI SUZUKI\n      TSUTOMU KURIHARA\n      LUNA UMEGAKI\n\n\n   VOICE CAST\n      YUTO KAZAMA\n      RIE TANAKA\n\n      HIROAKI MIURA\n      YUKIKO HIROTSU\n      HIDEKI OGIHARA\n      KEIJI HIRAI\n      NAOKI YANAGI\n      HIRO{d0}OMI SUGINO\n      MUNEHIRO TOKITA\n      HISAO EGAWA\n\n      MEGUMI OGATA\n      KAZUYA NAKAI\n      TETSU INADA\n      YUKA IMAI\n\n      JUN{d0}ICHI SUWABE\n\n\n   PACKAGE DESIGNER\n      MIZUHO TOYONAGA\n\n\n   GAME TESTERS\n      AKINORI MURATA\n      MASAHIRO IKEGAWA\n      TAKAHIRO TOKUDA\n      SEISHAKU TAKAYAMA\n\n\n   DEBUGGING TEAM\n      KUNISHIGE MATSUBARA\n      TETSUNORI MATSUOKA\n      MAKO FUJIMOTO\n      HIDEKI TANAKA\n      KENJI MIYANISHI\n      NORIKO KAMIKAWA\n      TAKAYA KONDO\n      MASAYASU MUKAI\n\n\n   SPECIAL THANKS\n      KUNIHITO TAKASHIMA\n      SHINYA IKUTA\n      SATOSHI UKAI\n      SHIGEYOSHI KOBAYASHI\n      MITSUNORI SAKANO\n      DAISUKE SASAKI\n      TAKAYUKI SANO\n      TETSUYA TAKAGI\n      MAKOTO TOMOZAWA\n      HIROKO NAKAMURA\n      ASUKA HAYASHI\n      TAKESHI HORINOUCHI\n      NAOTO MINAMIDE\n\n      AONI PRODUCTION\n        KAZUSHI KISEN\n      HOLY PEAK\n      AKSENT\n      DRAMATIC DEPARTMENT\n      T{d0}S FACTORY\n      CRYSTA\n      J&L STUDIO\n      RIVERSIDE MUSIC\n        TAKEHIRO KAWABE\n        AKI TATSUNO\n\n      ENTIRE INTI STAFF\n      ENTIRE CAPCOM STAFF\n\n\n   PRODUCERS\n      TAKUYA AIZU\n      KEIJI INAFUNE\n\n\n\n   PRODUCED AND COPYRIGHT BY\n      CAPCOM\n\n\n\n\n\n\n   Thank you for playing！
+551	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+552	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+553	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+554	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+555	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+556	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+557	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+558	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+559	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+560	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+561	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+562	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+563	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+564	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+565	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+566	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+567	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+568	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+569	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+570	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+571	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+572	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+573	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+574	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+575	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+576	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+577	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+578	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+579	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+580	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+581	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+582	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+583	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+584	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+585	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+586	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+587	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+588	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+589	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+590	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+591	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+592	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+593	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+594	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+595	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+596	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+597	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+598	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+599	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+600	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+601	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+602	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+603	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+604	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+605	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+606	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+607	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+608	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+609	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+610	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+611	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+612	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+613	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+614	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+615	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+616	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+617	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+618	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+619	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+620	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+621	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+622	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+623	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+624	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+625	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+626	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+627	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+628	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+629	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+630	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+631	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+632	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+633	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+634	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+635	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+636	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+637	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+638	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+639	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+640	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+641	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+642	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+643	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+644	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+645	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+646	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+647	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+648	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+649	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+650	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+651	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+652	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+653	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+654	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+655	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+656	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+657	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+658	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+659	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+660	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+661	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+662	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+663	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+664	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+665	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+666	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+667	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+668	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+669	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+670	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+671	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+672	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+673	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+674	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+675	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+676	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+677	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+678	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+679	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+680	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+681	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+682	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+683	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+684	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+685	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+686	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+687	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+688	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+689	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+690	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+691	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+692	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+693	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+694	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+695	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+696	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+697	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+698	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+699	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+700	AUTO-CHARGE\n{f2}(Head Chip){f1}\n\nAutomatic\ncharge to\nyour weapon.
+701	AUTO-RECOVER\n{f2}(Head Chip){f1}\n\nAutomatic\nrecovery of\nvitality.
+702	QUICK-CHARGE\n{f2}(Head Chip){f1}\n\nBoosts your\ncharge spd.
+703	FROG\n{f2}(Foot Chip){f1}\n\nSlide slower\ndown walls.
+704	SPLASH JUMP\n{f2}(Foot Chip){f1}\n\nJump on\nwater.
+705	ULTIMA FOOT\n{f2}(Foot Chip){f1}\n\nCan use all\nFoot Chip\ntraits.
+706	{f2}FILE A{f1}\nThe beast-\nlike Mutos\nReploids\ndefend the \nhuman race.
+707	{f2}FILE B{f1}\nNeo Arcadia\nis a utopia\nof peace\nwithout any\nMavericks.
+708	{f2}FILE C{f1}\nCyber-elves\nare smart\nprograms for\nhelping man\nand Reploid.
+709	{f2}FILE D{f1}\nWeil altered\nMother Elf{e8}\nstarting the\nElf Wars.
+710	{f2}FILE E{f1}\nPantheon are\ndegraded{e8}\nmassproduced\nReploid\ncopies of X.
+711	{f2}FILE F{f1}\nMaverick\nReploids\nfated to die\nformed the\nResistance.
+712	{f2}FILE G{f1}\nCyber-elf X\nwas once the\noriginal X{e8}\nbut now he\nhas no body.
+713	{f2}FILE H{f1}\nThe Four\nGuardians\nare Reploids\nmade from\nDNA of X.
+714	{f2}FILE I{f1}\nElpizo was a\nNeo Arcadian\nReploid that\nwas seduced\nby Dark Elf.
+715	{f2}FILE J{f1}\nDark Elf was\nMother Elf\nbefore Dr.\nWeil altered\nher.
+716	{f2}FILE K{f1}\nOmega was\nmade by Dr.\nWeil{e8} but \nwas banished\nto space.
+717	{f2}FILE L{f1}\nUse of Dark\nElf made the\nElf Wars\nterribly\ntragic.
+718	{f2}FILE M{f1}\nA Maverick\nnow means\nsomebody who\nfights Neo\nArcadia.
+719	{f2}FILE N{f1}\nThe Sigma\nvirus turned\nReploids\ninto \nMavericks.
+720	A Cyber-elf
+721	
+722	was inside.
+723	
+724	E-Crystals
+725	were inside.
+726	Omega\n\nThis Reploid\nhas a the\nsignature\nof Dark Elf.
+727	D. Mantisk\n\nUses scythes\nto dispose\nof old\nReploids.
+728	C. Inarbitta\n\nCan become\nsmall to \nboost speed.
+729	B. Flizard\n\nThis lizard\ncan detach\nhis tail and\nfrill.
+730	D. Schilt\n\nAttacks with\nsmall bat\ndrones from\nhis cape.
+731	Crea\n\nA blue Baby\nElf named by\nAlouette.
+732	Prea\n\nA red Baby\nElf named by\nAlouette.
+733	Anubis\nNecromncss V\n\nJackal {d0}loid\nrevived by\nDr. Weil.
+734	Hanumachne R\n\nMonkey {d0}loid\nrevived by\nDr. Weil.
+735	B. Stagrff R\n\nElk Reploid\nrevived by\nDr. Weil.
+736	Copy X MK.II\n\nA revised\nCopy X\nrevived by\nDr. Weil.
+737	T. Kelverian\n\nCan detach\nthe 2 heads\non his\nshoulders.
+738	Glacier\nLe Cactank\n\nSwings\nchained\narms around.
+739	Cubit\nFoxtar\n\nFox Reploid\nthat uses 9\nremotes.
+740	Volteel\nBiblio\n\nEel Reploid\nthat uses\nelectricity.
+741	P. Hunter\n\nCarries a\n3 shot gun.
+742	P. Guardian\n\nCarries an\nelectric\nclub.
+743	P. Aqua\n\nShoots a\nharpoon\nfrom its\narm.
+744	P. Fist\n\nPunches\nwhen close.
+745	P. Base\n\nRides a\nhovercraft{e8}\nuses hammer.
+746	Deathlock\n\nMechaniloid\nmade from\nold parts.\n
+747	Gyro Cannon\n\nFloats up\nwith a\npropeller.
+748	Grand Cannon\n\nA cannon\nmade for\nfrozen\nterrain.
+749	Tile Cannon\n\nA cannon\nthat hides\nin walls.
+750	P. Cannon\n\nA cannon\nthat attacks\nfrom poles.
+751	Heavy Cannon\n\nShoots a\none-ton\ncannonball.
+752	C. Cannon\n\nShoots 2\nshots from\na capsule.
+753	G. Cannon\n\nCreates\nsmall Mech-\naniloids.
+754	Eye Cannon\n\nSpots\nintruders\nand attacks.
+755	Shrimpolin\n\nThis foe can\nmove quickly\nin sand or \nsnow.
+756	Volcaire\n\nStores lava\ninside body\nthen splits\nmid-air.
+757	Claveker\n\nThis foe\nshoots from\nceilings.
+758	Petatria\n\nRevives if\neye is not\nattacked.
+759	Shotloid\n\nShoots while\nmoving in\nsmall steps.
+760	Seimeran\n\nThis plant\nMechaniloid\nsmells nice.
+761	Lamplort\n\nMechaniloid\nmade to cook\nfish.
+762	Lemmingles\n\n4 mouse-like\nMechaniloids\nin a group.
+763	Cattatank\n\nGuards with\nshield then\npunches.
+764	Top Gabyoall\n\nPatrols\nfloors and\nwalls.
+765	Snakecord\n\nHangs from\nceilings and\nbites when\nseparated.
+766	Gallisni\n\nAppears\nwhen alarm\nis tripped.
+767	Crossbyne\n\nShoots 4-way\nbullets and\nwarps.
+768	Flopper\n\nExplodes{e8}\ndamaging\nclose units.
+769	PurpleNerple\n\nThis foe\nhas a bomb\nunderneath.
+770	Mothjiro\n\nCongregates\nnear light.
+771	Batring\n\nRepels any\nattack when\nwings close.
+772	Mellnet\n\nA bee-type\nMechaniloid\nthat stings.
+773	Shotcounter\n\nCan block\nfrontal\nattacks.
+774	Sharkseal X\n\nA shark-type\nMechaniloid\nthat bites.
+775	Shelluno\n\nAttacks from\nbehind its\ntarget.
+776	Icebon\n\nProduces ice\nunderwater.
+777	Shellcrawler\n\nRuns when it\nloses its\nshell.
+778	Cannonhopper\n\nShoots from\nceilings and\nfloors.
+779	Weil\n\nScientist \nwho created\nReploids.
+780	Ciel\n\nResearcher\nspecializing\nin energy.
+781	Cerveau\n\nEngineer who\nmakes Zero{d0}s\nweapons.
+782	Andrew\n\nOld Reploid\nwho likes to\ntalk a lot.
+783	Alouette\n\nTreasures\na doll Ciel\ngave her.
+784	Hibou\n\nThis hungry\nReploid eats\nE-Crystals.
+785	Rocinolle\n\nHelps with\nwounded\nReploids.
+786	Perroquiet\n\nA brilliant\nassistant\nto Ciel.
+787	Autruche\n\nA tall Rep-\nloid known\nfor his dull\nspeeches.
+788	Hirondelle\n\nFlies around\nand gathers\ninformation.
+789	Doigt\n\nCerveau{d0}s\nhelper and\nweaponmaker.
+790	Menart\n\nA mischief-\nmaker who\nplays hooky.
+791	Pic\n\nA cynical\nReploid who\nmakes snide\ncomments.
+792	Harpuia\n\nThe shrewd\nGreen Lord\nleads the\nRekku Army.
+793	Fefnir\n\nThe fierce\nRed Lord\nleads the\nJin{d0}en Army.
+794	Leviathan\n\nThe sly\nBlue Lord\nleads the\nMeikai Army.
+795	Phantom\n\nThe evil\nDark Lord\nLeads the\nZan{d0}ei Army.
+796	{f2}000{f1}
+797	{f2}000{f1}
+798	{f2}000{f1}
+799	{f2}000{f1}
+800	{f2}000{f1}
+801	{f2}001{f1}
+802	{f2}002{f1}
+803	{f2}003{f1}
+804	{f2}004{f1}
+805	{f2}005{f1}
+806	{f2}006{f1}
+807	{f2}007{f1}
+808	{f2}008{f1}
+809	{f2}009{f1}
+810	{f2}010{f1}
+811	{f2}011{f1}
+812	{f2}012{f1}
+813	{f2}013{f1}
+814	{f2}014{f1}
+815	{f2}015{f1}
+816	{f2}016{f1}
+817	{f2}017{f1}
+818	{f2}018{f1}
+819	{f2}019{f1}
+820	{f2}020{f1}
+821	{f2}021{f1}
+822	{f2}022{f1}
+823	{f2}023{f1}
+824	{f2}024{f1}
+825	{f2}025{f1}
+826	{f2}026{f1}
+827	{f2}027{f1}
+828	{f2}028{f1}
+829	{f2}029{f1}
+830	{f2}030{f1}
+831	{f2}031{f1}
+832	{f2}032{f1}
+833	{f2}033{f1}
+834	{f2}034{f1}
+835	{f2}035{f1}
+836	{f2}036{f1}
+837	{f2}037{f1}
+838	{f2}038{f1}
+839	{f2}039{f1}
+840	{f2}040{f1}
+841	{f2}041{f1}
+842	{f2}042{f1}
+843	{f2}043{f1}
+844	{f2}044{f1}
+845	{f2}045{f1}
+846	{f2}046{f1}
+847	{f2}047{f1}
+848	{f2}048{f1}
+849	{f2}049{f1}
+850	{f2}050{f1}
+851	{f2}051{f1}
+852	{f2}052{f1}
+853	{f2}053{f1}
+854	{f2}054{f1}
+855	{f2}055{f1}
+856	{f2}056{f1}
+857	{f2}057{f1}
+858	{f2}058{f1}
+859	{f2}059{f1}
+860	{f2}060{f1}
+861	{f2}061{f1}
+862	{f2}062{f1}
+863	{f2}063{f1}
+864	{f2}064{f1}
+865	{f2}065{f1}
+866	{f2}066{f1}
+867	{f2}067{f1}
+868	{f2}068{f1}
+869	{f2}069{f1}
+870	{f2}070{f1}
+871	{f2}071{f1}
+872	{f2}072{f1}
+873	{f2}073{f1}
+874	{f2}074{f1}
+875	{f2}075{f1}
+876	{f2}076{f1}
+877	{f2}077{f1}
+878	{f2}078{f1}
+879	{f2}079{f1}
+880	{f2}080{f1}
+881	{f2}081{f1}
+882	{f2}082{f1}
+883	{f2}083{f1}
+884	{f2}084{f1}
+885	{f2}085{f1}
+886	{f2}086{f1}
+887	{f2}087{f1}
+888	{f2}088{f1}
+889	{f2}089{f1}
+890	{f2}090{f1}
+891	{f2}091{f1}
+892	{f2}092{f1}
+893	{f2}093{f1}
+894	{f2}094{f1}
+895	{f2}095{f1}
+896	{f2}096{f1}
+897	{f2}097{f1}
+898	{f2}098{f1}
+899	{f2}099{f1}
+900	{f2}100{f1}
+901	{f2}101{f1}
+902	{f2}102{f1}
+903	{f2}103{f1}
+904	{f2}104{f1}
+905	{f2}105{f1}
+906	{f2}106{f1}
+907	{f2}107{f1}
+908	{f2}108{f1}
+909	{f2}109{f1}
+910	{f2}110{f1}
+911	{f2}111{f1}
+912	{f2}112{f1}
+913	{f2}113{f1}
+914	{f2}114{f1}
+915	{f2}115{f1}
+916	{f2}116{f1}
+917	{f2}117{f1}
+918	{f2}118{f1}
+919	{f2}119{f1}
+920	{f2}120{f1}
+921	{f2}121{f1}
+922	{f2}122{f1}
+923	{f2}123{f1}
+924	{f2}124{f1}
+925	{f2}125{f1}
+926	{f2}126{f1}
+927	{f2}127{f1}
+928	{f2}128{f1}
+929	{f2}129{f1}
+930	{f2}130{f1}
+931	{f2}131{f1}
+932	{f2}132{f1}
+933	{f2}133{f1}
+934	{f2}134{f1}
+935	{f2}135{f1}
+936	{f2}136{f1}
+937	{f2}137{f1}
+938	{f2}138{f1}
+939	{f2}139{f1}
+940	{f2}140{f1}
+941	{f2}141{f1}
+942	{f2}142{f1}
+943	{f2}143{f1}
+944	{f2}144{f1}
+945	{f2}145{f1}
+946	{f2}146{f1}
+947	{f2}147{f1}
+948	{f2}148{f1}
+949	{f2}149{f1}
+950	{f2}150{f1}
+951	{f2}151{f1}
+952	{f2}152{f1}
+953	{f2}153{f1}
+954	{f2}154{f1}
+955	{f2}155{f1}
+956	{f2}156{f1}
+957	{f2}157{f1}
+958	{f2}158{f1}
+959	{f2}159{f1}
+960	{f2}160{f1}
+961	{f2}161{f1}
+962	{f2}162{f1}
+963	{f2}163{f1}
+964	{f2}164{f1}
+965	{f2}165{f1}
+966	{f2}166{f1}
+967	{f2}167{f1}
+968	{f2}168{f1}
+969	{f2}169{f1}
+970	{f2}170{f1}
+971	{f2}171{f1}
+972	{f2}172{f1}
+973	{f2}173{f1}
+974	{f2}174{f1}
+975	{f2}175{f1}
+976	{f2}176{f1}
+977	{f2}177{f1}
+978	{f2}178{f1}
+979	{f2}179{f1}
+980	{f2}180{f1}
+981	Dr. Weil
+982	Dr. Weil
+983	Dr. Weil
+984	Dr. Weil
+985	Dr. Weil
+986	Dr. Weil
+987	Dr. Weil
+988	Dr. Weil
+989	Dr. Weil
+990	Dr. Weil
+991	Omega
+992	Dark Elf
+993	Elf Wars
+994	{f2}RULES{f1}
+995	{f2}RULES{f1}
+996	{f2}RULES{f1}
+997	{f2}RULES{f1}
+998	{f2}RULES{f1}
+999	{f2}RULES{f1}
+1000	{f2}RULES{f1}
+1001	{f2}RULES{f1}
+1002	{f2}RULES{f1}
+1003	{f2}RULES{f1}
+1004	{f2}RULES{f1}
+1005	{f2}RULES{f1}
+1006	{f2}RULES{f1}
+1007	{f2}RULES{f1}
+1008	{f2}RULES{f1}
+1009	{f2}RULES{f1}
+1010	{f2}RULES{f1}
+1011	{f2}RULES{f1}
+1012	{f2}RULES{f1}
+1013	{f2}RULES{f1}
+1014	{f2}RULES{f1}
+1015	{f2}RULES{f1}
+1016	{f2}RULES{f1}
+1017	{f2}RULES{f1}
+1018	{f2}RULES{f1}
+1019	{f2}RULES{f1}
+1020	{f2}RULES{f1}
+1021	{f2}RULES{f1}
+1022	{f2}RULES{f1}
+1023	{f2}RULES{f1}
+1024	{f2}RULES{f1}
+1025	{f2}RULES{f1}
+1026	{f2}RULES{f1}
+1027	{f2}RULES{f1}
+1028	{f2}RULES{f1}
+1029	{f2}RULES{f1}
+1030	{f2}RULES{f1}
+1031	{f2}RULES{f1}
+1032	{f2}RULES{f1}
+1033	{f2}RULES{f1}
+1034	{f2}RULES{f1}
+1035	{f2}RULES{f1}
+1036	{f2}RULES{f1}
+1037	{f2}RULES{f1}
+1038	{f2}RULES{f1}
+1039	{f2}RULES{f1}
+1040	{f2}RULES{f1}
+1041	{f2}RULES{f1}
+1042	{f2}RULES{f1}
+1043	{f2}RULES{f1}
+1044	{f2}RULES{f1}
+1045	{f2}RULES{f1}
+1046	{f2}RULES{f1}
+1047	{f2}RULES{f1}
+1048	{f2}RULES{f1}
+1049	{f2}RULES{f1}
+1050	{f2}RULES{f1}
+1051	{f2}RULES{f1}
+1052	{f2}RULES{f1}
+1053	{f2}RULES{f1}
+1054	{f2}RULES{f1}
+1055	{f2}RULES{f1}
+1056	{f2}RULES{f1}
+1057	{f2}RULES{f1}
+1058	{f2}RULES{f1}
+1059	{f2}RULES{f1}
+1060	{f2}RULES{f1}
+1061	{f2}RULES{f1}
+1062	{f2}RULES{f1}
+1063	{f2}RULES{f1}
+1064	{f2}RULES{f1}
+1065	{f2}RULES{f1}
+1066	{f2}RULES{f1}
+1067	{f2}RULES{f1}
+1068	{f2}RULES{f1}
+1069	{f2}RULES{f1}
+1070	{f2}RULES{f1}
+1071	{f2}RULES{f1}
+1072	{f2}RULES{f1}
+1073	{f2}RULES{f1}
+1074	{f2}RULES{f1}
+1075	{f2}RULES{f1}
+1076	{f2}RULES{f1}
+1077	{f2}RULES{f1}
+1078	{f2}RULES{f1}
+1079	{f2}RULES{f1}
+1080	{f2}RULES{f1}
+1081	{f2}RULES{f1}
+1082	{f2}RULES{f1}
+1083	{f2}RULES{f1}
+1084	{f2}RULES{f1}
+1085	{f2}RULES{f1}
+1086	{f2}RULES{f1}
+1087	{f2}RULES{f1}
+1088	{f2}RULES{f1}
+1089	Aim with +Control Pad and\nuse B BUTTON to hit\nMellnets with Recoil Rod.\nDifferent colored Mellnets\nare harder and require 2\nshots or a charged shot.\n3 misses = game over.
+1090	Guide 5 colored jewels to\nthe right colored beaker.\nThe jewels will take all\npossible turns.\nUse A BUTTON or B BUTTON\nto open or close paths.\n3 misses = game over.
+1091	Using 3 elements{e8} destroy\npanels on a belt conveyor.\nThe L BUTTON and R BUTTON\nchange elements{e8} B BUTTON\nattacks. Thunder on Ice{e8}\nIce on Fire{e8} Fire on Thun-\nder. 3 misses = game over.
+1092	Riding Aztec Falcon jump\nover obstacles and slash\nfoes. A BUTTON to jump{ed}\nB BUTTON to slash. Ends\nwhen you get hit 3 times{e8}\ncrash{e8} or fall in a pit.
+1093	Stop Carryarms from taking\nthe items. +Control Pad \nto move Fefnir{ed} B BUTTON\nto fire Meteor Rain. Score\nbonus points when items\nDrop.Game ends when an\nitem is taken.
+1094	Move Leviathan w/ +Control\nPad{ed} B BUTTON for spear.\nEarn score and time by\nhitting only Mechaniloids.\nConsecutive hits score\nbonus points. Game ends \nwhen time runs out.
+1095	Jump from one shuriken to\nanother. +Control Pad to\nmove{ed} A BUTTON to jump. \nEnds when hit 3 times{e8} or\nyou fall from a shuriken.

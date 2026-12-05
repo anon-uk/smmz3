@@ -1330,6 +1330,47 @@ static void _UpdateTextWindow_3_Unk3(TextWindowText* t) {
 
 // --------------------------------------------
 
+// English (US) script, see tools/english_text.py
+extern const u16 gEnTextOfs_00[];
+extern const char_t gEnText_00[];
+extern const u16 gEnTextOfs_01[];
+extern const char_t gEnText_01[];
+extern const u16 gEnTextOfs_02[];
+extern const char_t gEnText_02[];
+extern const u16 gEnTextOfs_03[];
+extern const char_t gEnText_03[];
+extern const u16 gEnTextOfs_04[];
+extern const char_t gEnText_04[];
+extern const u16 gEnTextOfs_05[];
+extern const char_t gEnText_05[];
+extern const u16 gEnTextOfs_06[];
+extern const char_t gEnText_06[];
+extern const u16 gEnTextOfs_07[];
+extern const char_t gEnText_07[];
+extern const u16 gEnTextOfs_08[];
+extern const char_t gEnText_08[];
+extern const u16 gEnTextOfs_09[];
+extern const char_t gEnText_09[];
+extern const u16 gEnTextOfs_10[];
+extern const char_t gEnText_10[];
+extern const u16 gEnTextOfs_11[];
+extern const char_t gEnText_11[];
+extern const u16 gEnTextOfs_12[];
+extern const char_t gEnText_12[];
+extern const u16 gEnTextOfs_13[];
+extern const char_t gEnText_13[];
+extern const u16 gEnTextOfs_14[];
+extern const char_t gEnText_14[];
+extern const u16 gEnTextOfs_15[];
+extern const char_t gEnText_15[];
+extern const u16 gEnTextOfs_16[];
+extern const char_t gEnText_16[];
+extern const u16 gEnTextOfs_17[];
+extern const char_t gEnText_17[];
+extern const u16 gEnTextOfs_18[];
+extern const char_t gEnText_18[];
+extern const u16 gEnTextOfs_19[];
+extern const char_t gEnText_19[];
 extern const u16 TextOfs_System[];
 extern const u16 TextOffsets_OpenSecretDisk[];
 extern const u16 TextOfs_CielChats[];
@@ -1354,26 +1395,26 @@ extern const u16 TextOfs_Others[];
 // clang-format off
 // 0x083767b8
 static const u16* const gTextOffsetTable[20] = {
-  TextOfs_System,
-  TextOffsets_OpenSecretDisk,
-  TextOfs_CielChats,
-  TextOfs_SpaceCraft,
-  TextOfs_Volcano,
-  TextOfs_OceanHighwayRuins,
-  TextOfs_WeaponRepairFactory,
-  TextOfs_OldLifeSpace,
-  TextOfs_MissileFactory,
-  TextOfs_TwilightDesert,
-  TextOfs_AnatreForest,
-  TextOfs_IceBase,
-  TextOfs_AreaX2,
-  TextOfs_EnergyFactory,
-  TextOfs_SnowyPlains,
-  TextOfs_SunkenLibrary,
-  TextOfs_GiantElevator,
-  TextOfs_SubArcadia,
-  TextOfs_WeilLabo,
-  TextOfs_Others,
+  gEnTextOfs_00,
+  gEnTextOfs_01,
+  gEnTextOfs_02,
+  gEnTextOfs_03,
+  gEnTextOfs_04,
+  gEnTextOfs_05,
+  gEnTextOfs_06,
+  gEnTextOfs_07,
+  gEnTextOfs_08,
+  gEnTextOfs_09,
+  gEnTextOfs_10,
+  gEnTextOfs_11,
+  gEnTextOfs_12,
+  gEnTextOfs_13,
+  gEnTextOfs_14,
+  gEnTextOfs_15,
+  gEnTextOfs_16,
+  gEnTextOfs_17,
+  gEnTextOfs_18,
+  gEnTextOfs_19,
 };
 // clang-format on
 
@@ -1401,26 +1442,26 @@ extern const char_t Text_Others[];
 // clang-format off
 // 0x08376808
 static const char_t* const gTextTable[20] = {
-  [TB_SYSTEM] =    Text_System,
-  [TB_OPEN_DISK] = Texts_OpenSecretDisk,
-  [TB_BANK2]     = Text_CielChats,
-  [TB_SPACECRAFT] = Text_SpaceCraft,
-    Text_Volcano,
-    Text_OceanHighwayRuins,
-    Text_WeaponRepairFactory,
-    Text_OldLifeSpace,
-    Text_MissileFactory,
-    Text_TwilightDesert,
-    Texts_AnatreForest,
-    Texts_IceBase,
-    Texts_AreaX2,
-    Texts_EnergyFactory,
-    Texts_SnowyPlains,
-    Text_SunkenLibrary,
-    Texts_GiantElevator,
-    Text_SubArcadia,
-    Text_WeilLabo,
-    Text_Others,
+  gEnText_00,
+  gEnText_01,
+  gEnText_02,
+  gEnText_03,
+  gEnText_04,
+  gEnText_05,
+  gEnText_06,
+  gEnText_07,
+  gEnText_08,
+  gEnText_09,
+  gEnText_10,
+  gEnText_11,
+  gEnText_12,
+  gEnText_13,
+  gEnText_14,
+  gEnText_15,
+  gEnText_16,
+  gEnText_17,
+  gEnText_18,
+  gEnText_19,
 };
 // clang-format on
 

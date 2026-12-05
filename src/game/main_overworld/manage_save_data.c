@@ -342,13 +342,13 @@ _080F0938:\n\
 	ldrb r0, [r0]\n\
 	cmp r0, #0\n\
 	bne _080F09F8\n\
-	ldr r1, _080F09F0 @ =StringOfsTable\n\
+	ldr r1, _080F09F0 @ =gEnStringOfsTable\n\
 	adds r0, r5, #0\n\
 	adds r0, #0x1f\n\
 	lsls r0, r0, #1\n\
 	adds r0, r0, r1\n\
 	ldrh r1, [r0]\n\
-	ldr r0, _080F09F4 @ =gStringData\n\
+	ldr r0, _080F09F4 @ =gEnStringData\n\
 	adds r3, r1, r0\n\
 	movs r2, #0\n\
 	ldr r1, _080F09E4 @ =gTextWindow+8\n\
@@ -374,9 +374,9 @@ _080F097E:\n\
 	adds r2, r2, r0\n\
 	adds r0, r3, #0\n\
 	bl PrintString\n\
-	ldr r0, _080F09F0 @ =StringOfsTable\n\
+	ldr r0, _080F09F0 @ =gEnStringOfsTable\n\
 	ldrh r1, [r0, #2]\n\
-	ldr r0, _080F09F4 @ =gStringData\n\
+	ldr r0, _080F09F4 @ =gEnStringData\n\
 	adds r3, r1, r0\n\
 	movs r1, #0\n\
 	ldrb r0, [r5, #6]\n\
@@ -410,8 +410,8 @@ _080F09E0: .4byte 0x02000634\n\
 _080F09E4: .4byte gTextWindow+8\n\
 _080F09E8: .4byte gJoypad\n\
 _080F09EC: .4byte gSaveSlotMetadata\n\
-_080F09F0: .4byte StringOfsTable\n\
-_080F09F4: .4byte gStringData\n\
+_080F09F0: .4byte gEnStringOfsTable\n\
+_080F09F4: .4byte gEnStringData\n\
 _080F09F8:\n\
 	lsls r0, r4, #0x18\n\
 	lsrs r0, r0, #0x18\n\
@@ -445,9 +445,9 @@ _080F0A26:\n\
 	bgt _080F0A36\n\
 	b _080F0938\n\
 _080F0A36:\n\
-	ldr r0, _080F0B10 @ =StringOfsTable\n\
+	ldr r0, _080F0B10 @ =gEnStringOfsTable\n\
 	ldrh r1, [r0]\n\
-	ldr r0, _080F0B14 @ =gStringData\n\
+	ldr r0, _080F0B14 @ =gEnStringData\n\
 	adds r3, r1, r0\n\
 	movs r2, #0\n\
 	ldr r0, _080F0B18 @ =gTextWindow+8\n\
@@ -558,8 +558,8 @@ _080F0B00: .4byte 0x02000618\n\
 _080F0B04: .4byte 0x02000600\n\
 _080F0B08: .4byte 0x0200062C\n\
 _080F0B0C: .4byte 0x02000634\n\
-_080F0B10: .4byte StringOfsTable\n\
-_080F0B14: .4byte gStringData\n\
+_080F0B10: .4byte gEnStringOfsTable\n\
+_080F0B14: .4byte gEnStringData\n\
 _080F0B18: .4byte gTextWindow+8\n\
 _080F0B1C: .4byte Unicode_CursorUp\n\
 _080F0B20: .4byte Unicode_CursorDown\n\
@@ -740,14 +740,14 @@ _080F0C74:\n\
 	adds r0, #1\n\
 	strb r0, [r6, #3]\n\
 _080F0C84:\n\
-	ldr r1, _080F0D04 @ =StringOfsTable\n\
+	ldr r1, _080F0D04 @ =gEnStringOfsTable\n\
 	movs r2, #4\n\
 	ldrsh r0, [r6, r2]\n\
 	adds r0, #0x1f\n\
 	lsls r0, r0, #1\n\
 	adds r0, r0, r1\n\
 	ldrh r1, [r0]\n\
-	ldr r0, _080F0D08 @ =gStringData\n\
+	ldr r0, _080F0D08 @ =gEnStringData\n\
 	adds r3, r1, r0\n\
 	movs r2, #0\n\
 	ldr r0, _080F0D0C @ =gTextWindow+8\n\
@@ -804,8 +804,8 @@ _080F0CDE:\n\
 	bl sram_08003330\n\
 	b _080F0DC0\n\
 	.align 2, 0\n\
-_080F0D04: .4byte StringOfsTable\n\
-_080F0D08: .4byte gStringData\n\
+_080F0D04: .4byte gEnStringOfsTable\n\
+_080F0D08: .4byte gEnStringData\n\
 _080F0D0C: .4byte gTextWindow+8\n\
 _080F0D10: .4byte 0x00006270\n\
 _080F0D14: .4byte 0x000064AC\n\
@@ -845,14 +845,14 @@ _080F0D4C:\n\
 	adds r0, #1\n\
 	strb r0, [r6, #3]\n\
 _080F0D5C:\n\
-	ldr r1, _080F0DC8 @ =StringOfsTable\n\
+	ldr r1, _080F0DC8 @ =gEnStringOfsTable\n\
 	movs r2, #4\n\
 	ldrsh r0, [r6, r2]\n\
 	adds r0, #0x1f\n\
 	lsls r0, r0, #1\n\
 	adds r0, r0, r1\n\
 	ldrh r1, [r0]\n\
-	ldr r0, _080F0DCC @ =gStringData\n\
+	ldr r0, _080F0DCC @ =gEnStringData\n\
 	adds r3, r1, r0\n\
 	movs r2, #0\n\
 	ldr r0, _080F0DD0 @ =gTextWindow+8\n\
@@ -902,8 +902,8 @@ _080F0DC0:\n\
 	strb r0, [r6, #3]\n\
 	b _RETURN\n\
 	.align 2, 0\n\
-_080F0DC8: .4byte StringOfsTable\n\
-_080F0DCC: .4byte gStringData\n\
+_080F0DC8: .4byte gEnStringOfsTable\n\
+_080F0DCC: .4byte gEnStringData\n\
 _080F0DD0: .4byte gTextWindow+8\n\
 _080F0DD4: .4byte gGameState+0x625C\n\
 _080F0DD8:\n\
@@ -912,14 +912,14 @@ _080F0DD8:\n\
 	strb r0, [r6, #3]\n\
 	b _RETURN\n\
 _080F0DE0:\n\
-	ldr r1, _080F0F00 @ =StringOfsTable\n\
+	ldr r1, _080F0F00 @ =gEnStringOfsTable\n\
 	movs r5, #4\n\
 	ldrsh r0, [r6, r5]\n\
 	adds r0, #0x1f\n\
 	lsls r0, r0, #1\n\
 	adds r0, r0, r1\n\
 	ldrh r1, [r0]\n\
-	ldr r0, _080F0F04 @ =gStringData\n\
+	ldr r0, _080F0F04 @ =gEnStringData\n\
 	adds r3, r1, r0\n\
 	movs r2, #0\n\
 	ldr r0, _080F0F08 @ =gTextWindow+8\n\
@@ -1060,8 +1060,8 @@ _080F0EF0:\n\
 	bl InitStageRun\n\
 	b _080F0FD0\n\
 	.align 2, 0\n\
-_080F0F00: .4byte StringOfsTable\n\
-_080F0F04: .4byte gStringData\n\
+_080F0F00: .4byte gEnStringOfsTable\n\
+_080F0F04: .4byte gEnStringData\n\
 _080F0F08: .4byte gTextWindow+8\n\
 _080F0F0C: .4byte gSramState\n\
 _080F0F10: .4byte 0x00006260\n\
@@ -1168,14 +1168,14 @@ _080F0FE0:\n\
 	adds r0, #1\n\
 	strb r0, [r6, #3]\n\
 _080F0FF0:\n\
-	ldr r1, _080F1058 @ =StringOfsTable\n\
+	ldr r1, _080F1058 @ =gEnStringOfsTable\n\
 	movs r5, #4\n\
 	ldrsh r0, [r6, r5]\n\
 	adds r0, #0x1f\n\
 	lsls r0, r0, #1\n\
 	adds r0, r0, r1\n\
 	ldrh r1, [r0]\n\
-	ldr r0, _080F105C @ =gStringData\n\
+	ldr r0, _080F105C @ =gEnStringData\n\
 	adds r3, r1, r0\n\
 	movs r2, #0\n\
 	ldr r0, _080F1060 @ =gTextWindow+8\n\
@@ -1220,8 +1220,8 @@ _080F1050:\n\
 	strb r0, [r6, #3]\n\
 	b _RETURN\n\
 	.align 2, 0\n\
-_080F1058: .4byte StringOfsTable\n\
-_080F105C: .4byte gStringData\n\
+_080F1058: .4byte gEnStringOfsTable\n\
+_080F105C: .4byte gEnStringData\n\
 _080F1060: .4byte gTextWindow+8\n\
 _080F1064:\n\
 	movs r0, #0x52\n\

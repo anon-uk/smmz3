@@ -1,0 +1,29 @@
+0	{f3}むOperator:\nFirst{e8} please go to\nthe Data Room.▼That room has the\nhighest probability\nof containing▼information about\nWeil and Omega.
+1	{f3}むOperator:\nThis is the Data\nRoom.▼Please search for\ninformation on Weil\nat that console.▼After searching{e8}\nthe data{d0}s location\nwill be displayed.▼Please go to that\narea{e8} and recover\nthe data.
+2	{f3} Push Up on +Control Pad.
+3	{f3}3Four matches...▼Weil{e8} Omega{e8} Dark\nElf{e8} Elf Wars...
+4	{f3}3Three more matches.
+5	{f3}3Two more matches.
+6	{f3}3Last one...
+7	{f3}ゆSpecify search data.
+8	{f3}ゆArea with Weil{d0}s\ndata found.▼To search for more\ninformation{e8} use the\nconsole again.
+9	{f3}ゆArea with Omega{d0}s\ndata found.▼To search for more\ninformation{e8} use the\nconsole again.
+10	{f3}ゆArea with Dark Elf{d0}s\ndata found.▼To search for more\ninformation{e8} use the\nconsole again.\n
+11	{f3}ゆArea with data\nconcerning the Elf\nWars found.▼To search for more\ninformation{e8} use the\nconsole again.
+12	{f3}YWho dares intrude\nupon my territory？▼...Ze-Zero！ Heheh！\nSo{e8} it{d0}s you！\nHeheh！
+13	{f3}II am Volteel Biblio{e8}\nof Weil{d0}s Numbers.▼What is that you{d0}ve\ngot there？ Give that\ndata back！ Nooowww！
+14	{f3}HHeheheheh！▼You can{d0}t have this\ndata！ Nyah nyah\nnyah nyaaaah nyah！
+15	{f3}HWhat{d0}s up with you！▼You{d0}re opposing\nLord Weil？！ Aren{d0}t\nyou afraid of him？！▼You...you{d0}re crazy！▼Aaaaaarrrggghhh！！！
+16	{f3} Operator: Mission\ncompleted. Commencing\ntransfer.
+17	{f3} You got Weil{d0}s data！
+18	{f3} You got Omega{d0}s data！
+19	{f3} You got the Dark Elf data！
+20	{f3} You got the Elf Wars data！
+21	{f3}3File ↾650326\n== Dr. Weil ==▼From Neo Arcadia...▼Creator of Omega...▼Altered the Mother\nElf{e8} sparking the\nElf Wars...▼Banished from Neo\nArcadia after the\nElf Wars...
+22	{f3}3If we can analyze\nthis data{e8} we might\nbe able to find some▼new information\nabout Weil...
+23	{f3}3File ↾815156\n== Omega ==▼The ultimate\nReploid{e8} created by\nDr. Weil...▼Possesses incredible\npower when combined\nwith the Dark Elf.▼Banished to outer\nspace to avoid\nanother Elf War...
+24	{f3}3If we can analyze\nthis data{e8} we might\nbe able to find out▼something new\nabout Omega...
+25	{f3}3File ↾351848\n== Dark Elf ==▼Officially known as\nthe "Mother Elf."\nCreator unknown.▼This Cyber-elf was\noriginally created\nfor the purpose of▼restoring Maverick\nPrograms to their\noriginal state...▼But the Mother Elf\nwas altered by Dr.\nWeil so she could be▼used to manipulate\nReploids{e8} by freely\nrewriting programs.▼Although the\norganized fighting\nof the Reploids▼manipulated by the\naltered Mother Elf\ndid end the wars{e8}▼this terrible power\nwas sealed off to\nprevent misuse.
+26	{f3}3So{e8} the Dark Elf...\nWhat{d0}s going on？▼...▼If we can analyze\nthis data{e8} we might\nbe able to find out▼something new\nabout her...
+27	{f3}3File ↾945388\n== Elf Wars ==▼.........end of the\n.........Wars......\nCyber-elves......used...▼...........from this time\n....................\n...........................▼....Elf Wars..............▼...............the use...\n.........................\n...."Dark Elf{e8}"▼and copies........\n...................\n.......▼...amplify the power\n..............▼while............\n............at\nwill...▼..........the worst\n....in.........\n..........▼....................\n............the war...\n...end.................▼Approximately 90%...\n.............▼......................\n.........wiped.....
+28	{f3} Ciel: Zero？ It looks like▼that data is corrupt. I▼think we may be able to▼repair it at the base.▼Thank you...Zero...

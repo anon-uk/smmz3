@@ -1,0 +1,3 @@
+0	{f3}gHmph. I am impressed\nyou made it to this\nbase.▼Still...▼I cannot dishonor\nLord Weil{e8} the man\nwho brought me back.▼I{d0}ll just have to\nfreeze you{e8} now.\nHmph.
+1	{f3}fHmph.▼A century is not\nenough. This time{e8}\nsleep forever！
+2	{f3}f*groan*\nForgive me...\nLord Weil...▼Hm...phahh！

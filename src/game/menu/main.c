@@ -3244,24 +3244,24 @@ _080F563C:\n\
 	ands r0, r1\n\
 	cmp r0, #0\n\
 	beq _080F5668\n\
-	ldr r0, _080F5664 @ =StringOfsTable\n\
+	ldr r0, _080F5664 @ =gEnStringOfsTable\n\
 	movs r1, #0x99\n\
 	lsls r1, r1, #2\n\
 	b _080F57D8\n\
 	.align 2, 0\n\
 _080F565C: .4byte 0x00000DCC\n\
 _080F5660: .4byte gCurStory\n\
-_080F5664: .4byte StringOfsTable\n\
+_080F5664: .4byte gEnStringOfsTable\n\
 _080F5668:\n\
-	ldr r0, _080F5674 @ =StringOfsTable\n\
+	ldr r0, _080F5674 @ =gEnStringOfsTable\n\
 	movs r2, #0x9a\n\
 	lsls r2, r2, #2\n\
 	adds r0, r0, r2\n\
 	b _080F57DA\n\
 	.align 2, 0\n\
-_080F5674: .4byte StringOfsTable\n\
+_080F5674: .4byte gEnStringOfsTable\n\
 _080F5678:\n\
-	ldr r1, _080F5688 @ =StringOfsTable\n\
+	ldr r1, _080F5688 @ =gEnStringOfsTable\n\
 	ldrb r0, [r2]\n\
 	movs r2, #0x96\n\
 	lsls r2, r2, #1\n\
@@ -3269,7 +3269,7 @@ _080F5678:\n\
 	lsls r0, r0, #1\n\
 	b _080F57D8\n\
 	.align 2, 0\n\
-_080F5688: .4byte StringOfsTable\n\
+_080F5688: .4byte gEnStringOfsTable\n\
 _080F568C:\n\
 	ldr r0, _080F56A8 @ =0x00000DCC\n\
 	adds r2, r4, r0\n\
@@ -3280,7 +3280,7 @@ _080F568C:\n\
 	bne _080F569C\n\
 	b _080F5812\n\
 _080F569C:\n\
-	ldr r1, _080F56B0 @ =StringOfsTable\n\
+	ldr r1, _080F56B0 @ =gEnStringOfsTable\n\
 	ldrb r0, [r2, #1]\n\
 	ldr r2, _080F56B4 @ =0x00000135\n\
 	adds r0, r0, r2\n\
@@ -3289,7 +3289,7 @@ _080F569C:\n\
 	.align 2, 0\n\
 _080F56A8: .4byte 0x00000DCC\n\
 _080F56AC: .4byte 0x00000E17\n\
-_080F56B0: .4byte StringOfsTable\n\
+_080F56B0: .4byte gEnStringOfsTable\n\
 _080F56B4: .4byte 0x00000135\n\
 _080F56B8:\n\
 	ldr r0, _080F56D4 @ =0x00000DCC\n\
@@ -3301,7 +3301,7 @@ _080F56B8:\n\
 	bne _080F56C8\n\
 	b _080F5812\n\
 _080F56C8:\n\
-	ldr r1, _080F56DC @ =StringOfsTable\n\
+	ldr r1, _080F56DC @ =gEnStringOfsTable\n\
 	ldrb r0, [r2, #1]\n\
 	ldr r2, _080F56E0 @ =0x00000135\n\
 	adds r0, r0, r2\n\
@@ -3310,7 +3310,7 @@ _080F56C8:\n\
 	.align 2, 0\n\
 _080F56D4: .4byte 0x00000DCC\n\
 _080F56D8: .4byte 0x00000E17\n\
-_080F56DC: .4byte StringOfsTable\n\
+_080F56DC: .4byte gEnStringOfsTable\n\
 _080F56E0: .4byte 0x00000135\n\
 _080F56E4:\n\
 	ldr r1, _080F571C @ =0x00000E17\n\
@@ -3320,11 +3320,11 @@ _080F56E4:\n\
 	bne _080F56F0\n\
 	b _080F5812\n\
 _080F56F0:\n\
-	ldr r0, _080F5720 @ =StringOfsTable\n\
+	ldr r0, _080F5720 @ =gEnStringOfsTable\n\
 	ldr r2, _080F5724 @ =0x00000272\n\
 	adds r0, r0, r2\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _080F5728 @ =gStringData\n\
+	ldr r1, _080F5728 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	movs r1, #1\n\
 	movs r2, #0x12\n\
@@ -3342,9 +3342,9 @@ _080F56F0:\n\
 	b _080F5732\n\
 	.align 2, 0\n\
 _080F571C: .4byte 0x00000E17\n\
-_080F5720: .4byte StringOfsTable\n\
+_080F5720: .4byte gEnStringOfsTable\n\
 _080F5724: .4byte 0x00000272\n\
-_080F5728: .4byte gStringData\n\
+_080F5728: .4byte gEnStringData\n\
 _080F572C: .4byte 0x00000E1B\n\
 _080F5730:\n\
 	movs r1, #0xd\n\
@@ -3363,7 +3363,7 @@ _080F573A:\n\
 	ldrb r1, [r1, #1]\n\
 	adds r0, r4, #0\n\
 	bl CheckUnlockedFoot\n\
-	ldr r1, _080F5764 @ =StringOfsTable\n\
+	ldr r1, _080F5764 @ =gEnStringOfsTable\n\
 	lsls r0, r0, #0x18\n\
 	lsrs r0, r0, #0x17\n\
 	movs r2, #0x9d\n\
@@ -3372,7 +3372,7 @@ _080F573A:\n\
 	b _080F57D8\n\
 	.align 2, 0\n\
 _080F5760: .4byte 0x00000DCC\n\
-_080F5764: .4byte StringOfsTable\n\
+_080F5764: .4byte gEnStringOfsTable\n\
 _080F5768:\n\
 	ldr r0, _080F578C @ =0x00000DCC\n\
 	adds r1, r4, r0\n\
@@ -3384,7 +3384,7 @@ _080F5768:\n\
 	ldrb r1, [r1, #1]\n\
 	adds r0, r4, #0\n\
 	bl CheckUnlockedFoot\n\
-	ldr r1, _080F5794 @ =StringOfsTable\n\
+	ldr r1, _080F5794 @ =gEnStringOfsTable\n\
 	lsls r0, r0, #0x18\n\
 	lsrs r0, r0, #0x17\n\
 	movs r2, #0x9f\n\
@@ -3394,7 +3394,7 @@ _080F5768:\n\
 	.align 2, 0\n\
 _080F578C: .4byte 0x00000DCC\n\
 _080F5790: .4byte 0x00000E17\n\
-_080F5794: .4byte StringOfsTable\n\
+_080F5794: .4byte gEnStringOfsTable\n\
 _080F5798:\n\
 	ldr r0, _080F57BC @ =0x00000DCC\n\
 	adds r1, r4, r0\n\
@@ -3406,7 +3406,7 @@ _080F5798:\n\
 	ldrb r1, [r1, #1]\n\
 	adds r0, r4, #0\n\
 	bl CheckUnlockedFoot\n\
-	ldr r1, _080F57C4 @ =StringOfsTable\n\
+	ldr r1, _080F57C4 @ =gEnStringOfsTable\n\
 	lsls r0, r0, #0x18\n\
 	lsrs r0, r0, #0x17\n\
 	movs r2, #0xa2\n\
@@ -3416,7 +3416,7 @@ _080F5798:\n\
 	.align 2, 0\n\
 _080F57BC: .4byte 0x00000DCC\n\
 _080F57C0: .4byte 0x00000E17\n\
-_080F57C4: .4byte StringOfsTable\n\
+_080F57C4: .4byte gEnStringOfsTable\n\
 _080F57C8:\n\
 	ldr r0, _080F57EC @ =gCurStory\n\
 	ldrb r1, [r0, #4]\n\
@@ -3424,13 +3424,13 @@ _080F57C8:\n\
 	ands r0, r1\n\
 	cmp r0, #0\n\
 	beq _080F57FC\n\
-	ldr r0, _080F57F0 @ =StringOfsTable\n\
+	ldr r0, _080F57F0 @ =gEnStringOfsTable\n\
 	ldr r1, _080F57F4 @ =0x00000266\n\
 _080F57D8:\n\
 	adds r0, r0, r1\n\
 _080F57DA:\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _080F57F8 @ =gStringData\n\
+	ldr r1, _080F57F8 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	movs r1, #1\n\
 	movs r2, #0x12\n\
@@ -3438,16 +3438,16 @@ _080F57DA:\n\
 	b _080F5812\n\
 	.align 2, 0\n\
 _080F57EC: .4byte gCurStory\n\
-_080F57F0: .4byte StringOfsTable\n\
+_080F57F0: .4byte gEnStringOfsTable\n\
 _080F57F4: .4byte 0x00000266\n\
-_080F57F8: .4byte gStringData\n\
+_080F57F8: .4byte gEnStringData\n\
 _080F57FC:\n\
-	ldr r0, _080F5818 @ =StringOfsTable\n\
+	ldr r0, _080F5818 @ =gEnStringOfsTable\n\
 	movs r2, #0x9a\n\
 	lsls r2, r2, #2\n\
 	adds r0, r0, r2\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _080F581C @ =gStringData\n\
+	ldr r1, _080F581C @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	movs r1, #1\n\
 	movs r2, #0x12\n\
@@ -3457,8 +3457,8 @@ _080F5812:\n\
 	pop {r0}\n\
 	bx r0\n\
 	.align 2, 0\n\
-_080F5818: .4byte StringOfsTable\n\
-_080F581C: .4byte gStringData\n\
+_080F5818: .4byte gEnStringOfsTable\n\
+_080F581C: .4byte gEnStringData\n\
  .syntax divided\n");
 }
 

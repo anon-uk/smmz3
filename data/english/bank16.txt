@@ -1,0 +1,4 @@
+0	
+1	{f3}KGrrr... So you{d0}re\nZerrooo？▼You{d0}re so tiny{e8} I\nalmost stepped on\nyah！▼My name is Tretista\nKelverian{e8} of Weil{d0}s\nNumbers.▼Your neck is so\ntiny... I{d0}ll snap it\nwith one chomp！▼Grrrrrrr！
+2	{f3}JWhat{d0}s this？▼Ahh{e8} I must{d0}ve\nstepped on you.▼You{d0}re so tiny{e8} I\ndidn{d0}t even realize\nit！
+3	{f3}JHuh？\nZero... Where did\nyou go？ I don{d0}t▼see you...▼And my whole body\nhurts... Ouch...\nOouuuch！▼Gaarrrwwwrrr！

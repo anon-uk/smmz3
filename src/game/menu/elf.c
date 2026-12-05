@@ -1598,21 +1598,21 @@ _080F74F6:\n\
 	ldrb r0, [r6]\n\
 	cmp r0, #0xff\n\
 	bne _080F751C\n\
-	ldr r0, _080F7518 @ =StringOfsTable\n\
+	ldr r0, _080F7518 @ =gEnStringOfsTable\n\
 	movs r1, #0xc3\n\
 	lsls r1, r1, #1\n\
 	b _080F762A\n\
 	.align 2, 0\n\
 _080F7514: .4byte 0x00000DFC\n\
-_080F7518: .4byte StringOfsTable\n\
+_080F7518: .4byte gEnStringOfsTable\n\
 _080F751C:\n\
-	ldr r5, _080F754C @ =StringOfsTable\n\
+	ldr r5, _080F754C @ =gEnStringOfsTable\n\
 	ldrb r0, [r2, #7]\n\
 	adds r0, #0xaf\n\
 	lsls r0, r0, #1\n\
 	adds r0, r0, r5\n\
 	ldrh r0, [r0]\n\
-	ldr r4, _080F7550 @ =gStringData\n\
+	ldr r4, _080F7550 @ =gEnStringData\n\
 	adds r0, r0, r4\n\
 	movs r1, #0x11\n\
 	movs r2, #5\n\
@@ -1628,8 +1628,8 @@ _080F751C:\n\
 	movs r1, #0x11\n\
 	b _080F7834\n\
 	.align 2, 0\n\
-_080F754C: .4byte StringOfsTable\n\
-_080F7550: .4byte gStringData\n\
+_080F754C: .4byte gEnStringOfsTable\n\
+_080F7550: .4byte gEnStringData\n\
 _080F7554:\n\
 	cmp r0, #1\n\
 	bne _080F75A8\n\
@@ -1638,21 +1638,21 @@ _080F7554:\n\
 	ldrb r0, [r6, #1]\n\
 	cmp r0, #0xff\n\
 	bne _080F7570\n\
-	ldr r0, _080F756C @ =StringOfsTable\n\
+	ldr r0, _080F756C @ =gEnStringOfsTable\n\
 	movs r2, #0xc4\n\
 	lsls r2, r2, #1\n\
 	adds r0, r0, r2\n\
 	b _080F762C\n\
 	.align 2, 0\n\
-_080F756C: .4byte StringOfsTable\n\
+_080F756C: .4byte gEnStringOfsTable\n\
 _080F7570:\n\
-	ldr r5, _080F75A0 @ =StringOfsTable\n\
+	ldr r5, _080F75A0 @ =gEnStringOfsTable\n\
 	ldrb r0, [r2, #7]\n\
 	adds r0, #0xaf\n\
 	lsls r0, r0, #1\n\
 	adds r0, r0, r5\n\
 	ldrh r0, [r0]\n\
-	ldr r4, _080F75A4 @ =gStringData\n\
+	ldr r4, _080F75A4 @ =gEnStringData\n\
 	adds r0, r0, r4\n\
 	movs r1, #0x11\n\
 	movs r2, #5\n\
@@ -1668,18 +1668,18 @@ _080F7570:\n\
 	movs r1, #0x11\n\
 	b _080F7834\n\
 	.align 2, 0\n\
-_080F75A0: .4byte StringOfsTable\n\
-_080F75A4: .4byte gStringData\n\
+_080F75A0: .4byte gEnStringOfsTable\n\
+_080F75A4: .4byte gEnStringData\n\
 _080F75A8:\n\
-	ldr r1, _080F75B4 @ =StringOfsTable\n\
+	ldr r1, _080F75B4 @ =gEnStringOfsTable\n\
 	ldrb r0, [r2, #7]\n\
 	adds r0, #0xaf\n\
 	lsls r0, r0, #1\n\
 	b _080F762A\n\
 	.align 2, 0\n\
-_080F75B4: .4byte StringOfsTable\n\
+_080F75B4: .4byte gEnStringOfsTable\n\
 _080F75B8:\n\
-	ldr r1, _080F75C8 @ =StringOfsTable\n\
+	ldr r1, _080F75C8 @ =gEnStringOfsTable\n\
 	ldr r2, _080F75CC @ =0x00000DFC\n\
 	adds r0, r7, r2\n\
 	ldrb r0, [r0, #8]\n\
@@ -1687,7 +1687,7 @@ _080F75B8:\n\
 	lsls r0, r0, #1\n\
 	b _080F762A\n\
 	.align 2, 0\n\
-_080F75C8: .4byte StringOfsTable\n\
+_080F75C8: .4byte gEnStringOfsTable\n\
 _080F75CC: .4byte 0x00000DFC\n\
 _080F75D0:\n\
 	ldr r0, _080F75E0 @ =0x00000DFC\n\
@@ -1695,12 +1695,12 @@ _080F75D0:\n\
 	ldrb r0, [r2]\n\
 	cmp r0, #0xff\n\
 	bne _080F75EC\n\
-	ldr r0, _080F75E4 @ =StringOfsTable\n\
+	ldr r0, _080F75E4 @ =gEnStringOfsTable\n\
 	ldr r1, _080F75E8 @ =0x00000252\n\
 	b _080F762A\n\
 	.align 2, 0\n\
 _080F75E0: .4byte 0x00000DFC\n\
-_080F75E4: .4byte StringOfsTable\n\
+_080F75E4: .4byte gEnStringOfsTable\n\
 _080F75E8: .4byte 0x00000252\n\
 _080F75EC:\n\
 	ldrb r0, [r2, #9]\n\
@@ -1728,22 +1728,22 @@ _080F761C:\n\
 	adds r0, r7, #0\n\
 	adds r1, r6, #0\n\
 	bl getElfDescStrID\n\
-	ldr r1, _080F763C @ =StringOfsTable\n\
+	ldr r1, _080F763C @ =gEnStringOfsTable\n\
 	lsls r0, r0, #0x10\n\
 	lsrs r0, r0, #0xf\n\
 _080F762A:\n\
 	adds r0, r0, r1\n\
 _080F762C:\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _080F7640 @ =gStringData\n\
+	ldr r1, _080F7640 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	movs r1, #0x11\n\
 	movs r2, #5\n\
 	bl PrintString\n\
 	b _080F7862\n\
 	.align 2, 0\n\
-_080F763C: .4byte StringOfsTable\n\
-_080F7640: .4byte gStringData\n\
+_080F763C: .4byte gEnStringOfsTable\n\
+_080F7640: .4byte gEnStringData\n\
 _080F7644:\n\
 	ldr r2, _080F765C @ =0x00000E17\n\
 	adds r0, r7, r2\n\
@@ -1806,12 +1806,12 @@ _080F76B4:\n\
 _080F76C0:\n\
 	ldrh r0, [r0]\n\
 	mov r8, r0\n\
-	ldr r5, _080F7730 @ =StringOfsTable\n\
+	ldr r5, _080F7730 @ =gEnStringOfsTable\n\
 	movs r1, #0xbb\n\
 	lsls r1, r1, #1\n\
 	adds r0, r5, r1\n\
 	ldrh r0, [r0]\n\
-	ldr r4, _080F7734 @ =gStringData\n\
+	ldr r4, _080F7734 @ =gEnStringData\n\
 	adds r0, r0, r4\n\
 	movs r1, #0x11\n\
 	movs r2, #5\n\
@@ -1853,8 +1853,8 @@ _080F76C0:\n\
 	b _080F7862\n\
 	.align 2, 0\n\
 _080F772C: .4byte u16_ARRAY_08371afc\n\
-_080F7730: .4byte StringOfsTable\n\
-_080F7734: .4byte gStringData\n\
+_080F7730: .4byte gEnStringOfsTable\n\
+_080F7734: .4byte gEnStringData\n\
 _080F7738:\n\
 	ldr r1, _080F7774 @ =gElfBreedInfo\n\
 	lsls r0, r6, #2\n\
@@ -1881,7 +1881,7 @@ _080F7738:\n\
 	adds r0, r0, r3\n\
 	ldrh r0, [r0]\n\
 	mov r8, r0\n\
-	ldr r0, _080F7780 @ =StringOfsTable\n\
+	ldr r0, _080F7780 @ =gEnStringOfsTable\n\
 	movs r1, #0xbc\n\
 	lsls r1, r1, #1\n\
 	b _080F77BE\n\
@@ -1889,7 +1889,7 @@ _080F7738:\n\
 _080F7774: .4byte gElfBreedInfo\n\
 _080F7778: .4byte gElfAvailability\n\
 _080F777C: .4byte u16_ARRAY_08371afc\n\
-_080F7780: .4byte StringOfsTable\n\
+_080F7780: .4byte gEnStringOfsTable\n\
 _080F7784:\n\
 	ldr r2, _080F77B0 @ =u16_ARRAY_08371afc\n\
 	ldrb r1, [r4, #3]\n\
@@ -1908,49 +1908,49 @@ _080F7784:\n\
 	ands r0, r1\n\
 	cmp r0, #0\n\
 	beq _080F77B8\n\
-	ldr r0, _080F77B4 @ =StringOfsTable\n\
+	ldr r0, _080F77B4 @ =gEnStringOfsTable\n\
 	movs r2, #0xbe\n\
 	lsls r2, r2, #1\n\
 	adds r0, r0, r2\n\
 	b _080F77C0\n\
 	.align 2, 0\n\
 _080F77B0: .4byte u16_ARRAY_08371afc\n\
-_080F77B4: .4byte StringOfsTable\n\
+_080F77B4: .4byte gEnStringOfsTable\n\
 _080F77B8:\n\
-	ldr r0, _080F77D0 @ =StringOfsTable\n\
+	ldr r0, _080F77D0 @ =gEnStringOfsTable\n\
 	movs r1, #0xbd\n\
 	lsls r1, r1, #1\n\
 _080F77BE:\n\
 	adds r0, r0, r1\n\
 _080F77C0:\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _080F77D4 @ =gStringData\n\
+	ldr r1, _080F77D4 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	movs r1, #0x11\n\
 	movs r2, #9\n\
 	bl PrintString\n\
 	b _080F77EE\n\
 	.align 2, 0\n\
-_080F77D0: .4byte StringOfsTable\n\
-_080F77D4: .4byte gStringData\n\
+_080F77D0: .4byte gEnStringOfsTable\n\
+_080F77D4: .4byte gEnStringData\n\
 _080F77D8:\n\
-	ldr r0, _080F783C @ =StringOfsTable\n\
+	ldr r0, _080F783C @ =gEnStringOfsTable\n\
 	movs r2, #0xbf\n\
 	lsls r2, r2, #1\n\
 	adds r0, r0, r2\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _080F7840 @ =gStringData\n\
+	ldr r1, _080F7840 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	movs r1, #0x11\n\
 	movs r2, #9\n\
 	bl PrintString\n\
 _080F77EE:\n\
-	ldr r5, _080F783C @ =StringOfsTable\n\
+	ldr r5, _080F783C @ =gEnStringOfsTable\n\
 	movs r1, #0xbb\n\
 	lsls r1, r1, #1\n\
 	adds r0, r5, r1\n\
 	ldrh r0, [r0]\n\
-	ldr r4, _080F7840 @ =gStringData\n\
+	ldr r4, _080F7840 @ =gEnStringData\n\
 	adds r0, r0, r4\n\
 	movs r1, #0x11\n\
 	movs r2, #5\n\
@@ -1981,18 +1981,18 @@ _080F7834:\n\
 	bl PrintString\n\
 	b _080F7862\n\
 	.align 2, 0\n\
-_080F783C: .4byte StringOfsTable\n\
-_080F7840: .4byte gStringData\n\
+_080F783C: .4byte gEnStringOfsTable\n\
+_080F7840: .4byte gEnStringData\n\
 _080F7844:\n\
 	adds r0, r7, #0\n\
 	adds r1, r6, #0\n\
 	bl getElfDescStrID\n\
-	ldr r1, _080F7870 @ =StringOfsTable\n\
+	ldr r1, _080F7870 @ =gEnStringOfsTable\n\
 	lsls r0, r0, #0x10\n\
 	lsrs r0, r0, #0xf\n\
 	adds r0, r0, r1\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _080F7874 @ =gStringData\n\
+	ldr r1, _080F7874 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	movs r1, #0x11\n\
 	movs r2, #5\n\
@@ -2005,8 +2005,8 @@ _080F7862:\n\
 	pop {r0}\n\
 	bx r0\n\
 	.align 2, 0\n\
-_080F7870: .4byte StringOfsTable\n\
-_080F7874: .4byte gStringData\n\
+_080F7870: .4byte gEnStringOfsTable\n\
+_080F7874: .4byte gEnStringData\n\
  .syntax divided\n");
 }
 
@@ -2083,11 +2083,11 @@ _080F78FC:\n\
 	cmp r3, #0\n\
 	beq _080F7914\n\
 _080F7900:\n\
-	ldr r1, _080F791C @ =StringOfsTable\n\
+	ldr r1, _080F791C @ =gEnStringOfsTable\n\
 	lsls r0, r3, #1\n\
 	adds r0, r0, r1\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _080F7920 @ =gStringData\n\
+	ldr r1, _080F7920 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	movs r1, #1\n\
 	movs r2, #0x12\n\
@@ -2097,8 +2097,8 @@ _080F7914:\n\
 	bx r0\n\
 	.align 2, 0\n\
 _080F7918: .4byte 0x00000E17\n\
-_080F791C: .4byte StringOfsTable\n\
-_080F7920: .4byte gStringData\n\
+_080F791C: .4byte gEnStringOfsTable\n\
+_080F7920: .4byte gEnStringData\n\
  .syntax divided\n");
 }
 
@@ -2128,12 +2128,12 @@ NAKED static str_id_t getElfDescStrID(struct GameState* g, u8 r1) {
 	lsls r0, r0, #0x18\n\
 	cmp r0, #0\n\
 	bne _080F7996\n\
-	ldr r0, _080F7978 @ =StringOfsTable\n\
+	ldr r0, _080F7978 @ =gEnStringOfsTable\n\
 	movs r1, #0xbb\n\
 	lsls r1, r1, #2\n\
 	adds r0, r0, r1\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _080F797C @ =gStringData\n\
+	ldr r1, _080F797C @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	movs r1, #0x11\n\
 	movs r2, #0xd\n\
@@ -2142,15 +2142,15 @@ NAKED static str_id_t getElfDescStrID(struct GameState* g, u8 r1) {
 	.align 2, 0\n\
 _080F7970: .4byte 0x000064AC\n\
 _080F7974: .4byte gElfAvailability\n\
-_080F7978: .4byte StringOfsTable\n\
-_080F797C: .4byte gStringData\n\
+_080F7978: .4byte gEnStringOfsTable\n\
+_080F797C: .4byte gEnStringData\n\
 _080F7980:\n\
-	ldr r0, _080F79C0 @ =StringOfsTable\n\
+	ldr r0, _080F79C0 @ =gEnStringOfsTable\n\
 	movs r1, #0xbb\n\
 	lsls r1, r1, #2\n\
 	adds r0, r0, r1\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _080F79C4 @ =gStringData\n\
+	ldr r1, _080F79C4 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	movs r1, #0x11\n\
 	movs r2, #0xd\n\
@@ -2178,8 +2178,8 @@ _080F7996:\n\
 	adds r0, r4, r1\n\
 	b _080F79E4\n\
 	.align 2, 0\n\
-_080F79C0: .4byte StringOfsTable\n\
-_080F79C4: .4byte gStringData\n\
+_080F79C0: .4byte gEnStringOfsTable\n\
+_080F79C4: .4byte gEnStringData\n\
 _080F79C8: .4byte gElfBreedInfo\n\
 _080F79CC: .4byte gElfAvailability\n\
 _080F79D0: .4byte 0x0000010B\n\

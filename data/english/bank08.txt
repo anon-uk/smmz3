@@ -1,0 +1,29 @@
+0	{f3}むCiel:\nYou made it！\nWhat a relief！▼{f3}3Have you determined\nthe missile{d0}s\ntarget？▼{f3}むCiel:\nThe target is...\nArea Z... 3079.▼What？！ That{d0}s a\nhuman residential\ndistrict！！！▼Wait{e8} that{d0}s not\nall... The Dark Elf\nis there{e8} too！▼{f3}3So he{d0}s trying to\njump right in and\ntake the Dark Elf...▼Understood.
+1	{f3}3No！
+2	{f3} Ciel: They launched it！▼Zero！ Don{d0}t get any▼closer！
+3	{f3}4I have to act now{e8}\nwhile Omega is\nimmobile...▼I{d0}ll sneak in and\nstop both him and\nthe missile.
+4	{f3} Ciel: Zero！！！
+5	{f3}3Baby Elves？！
+6	{f3}もHe came！\nThe bad Reploid！
+7	{f3}ゅHe came！\nThe nasty Reploid！
+8	{f3}もOmega will go\nrescue Mama！▼Don{d0}t get in his\nway！ Leave！
+9	{f3}ゅWe{d0}ll protect him\nfrom you！▼Don{d0}t get in his\nway！ Leave！
+10	{f3}もHehe！ Grandpa will\nbe so proud of us！▼{f3}ゅHaha！ Grandpa will\nbe so proud of us！
+11	{f3}もWaaaaah！\nYou horrible thing！
+12	{f3}ゅOwwwwww！\nThat hurt！
+13	{f3}もWe may have lost{e8}\nbut the missile will\nland soon！▼Our mission is a\nsuccess！
+14	{f3}ゅWe may have lost{e8}\nbut we{d0}ll see our\nMama soon！▼Our mission is a\nsuccess！▼{f3}3*gulp！*
+15	{f3}xGrrawrrr！
+16	{f3}もYay！\nMaaama！ Maaama！
+17	{f3}ゅYay！\nMaaama！ Maaama！
+18	{f3}yGrrarraarrrr！
+19	{f3}せGrrarraarrrr！
+20	{f3}もHey{e8} can you beat up\nthat bad Reploid for\nus？
+21	{f3}ゅYeah{e8} can you beat\nup that fake Reploid\nfor us？
+22	{f3}h...▼We{e8} the Reploids of\nNeo Arcadia...▼We are defenders of\nhumanity. The only\njustice here.▼Is this wasteland\nwhat you people\ncall justice？！▼Weil！！！
+23	{f3}hArrrrggh！▼I... I am...
+24	{f3}3Harpuia！
+25	{f3}もPerfect！
+26	{f3}ゅGet him！ Get him！
+27	{f3} Ciel: Zero{e8} don{d0}t move！▼I{d0}ll transfer you to the▼base{e8} now！
+28	{f3} Operator: Transferring！

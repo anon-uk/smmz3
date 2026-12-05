@@ -104,7 +104,9 @@ extern const ShapeChecker gShapeCheckerDown[16];
 extern const ShapeChecker gShapeCheckerLeft[16];
 extern const ShapeChecker gShapeCheckerRight[16];
 
-extern const char_t gStringData[];
+extern const char_t gEnStringData[];
+extern const u16 gEnStringOfsTable[1096];
 extern const u16 StringOfsTable[1096];
+extern const char_t gStringData[];
 
 #endif  // GUARD_RMZ3_DEFINITION_H

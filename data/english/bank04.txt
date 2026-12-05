@@ -1,0 +1,6 @@
+0	{f3}むOperator:\nA strong energy\nreading detected.▼They are building\na huge missile\noutside the base.▼The base must be\nhere to support the\nconstruction.▼Ciel:\nAnalyzing a route to\nthe missile factory▼will take quite a\nwhile... Zero{e8} what\nshould we do？！▼{f3}3All right. I{d0}ll\nbuy us some time by\nattacking the base.▼Start your analysis！
+1	{f3}MI almost gave up on\nfinding a foe worthy\nof fighting me...▼You look like you\nmight at least be a\nminor challenge.▼I{d0}m gonna enjoy\nthis{e8} Zero！
+2	{f3}MI almost gave up on\nfinding a foe worthy\nof fighting me...▼You look like you\nmight at least be a\nminor challenge.▼I{d0}m gonna enjoy\nthis{e8} Zero！
+3	{f3}6Ssyaaaaah！▼Get ready for\nBlazin{d0} Flizard{e8} one\nof Weil{d0}s Numbers！▼Let{d0}s heat it up{e8}\nZerrroooo！！！
+4	{f3}5What{e8} is that all\nyou got？▼How...tepid. And I\nwas hoping to have a\nlittle fun{e8} too.▼Ssyahahah！
+5	{f3}5Who are you to...put\nout my flames？▼Lord Weil will get\nyou{e8} though... Make\nno mistake...▼He{d0}ll cover the\nwhole world in\nflames{e8} you{d0}ll see.▼You can{d0}t...put out\nthe flames...of our\nnew world...▼Ssyah...aaaarrgh！

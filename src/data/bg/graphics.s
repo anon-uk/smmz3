@@ -7,45 +7,45 @@
 gBgGraphics::
 
 gGraphic_Capcom:: @ Gfx0 in 0x08547280
-	.4byte Capcom_Tiles-. @ data: 0x08547CF8
-	.4byte 2400 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 256, (LZ77 | BPP4) 	@ rowsize(unused), props
+	.4byte gEn_bg000_Tiles-. @ data: 0x08547CF8
+	.4byte 0xae4 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 256, 0x22 	@ rowsize(unused), props
   gPalette_Capcom::
-		.4byte Capcom_Pal-. @ data: 0x08548658 = .+5068
+		.4byte gEn_bg000_Pal-. @ data: 0x08548658 = .+5068
 		.2byte 32 @ bytesize
 		.byte 0, 2 @ lz77(bool8), dst = PaletteID
 
 gGraphic_Inti:: @ Gfx1 in 0x08547294
-	.4byte Inti_Tiles-. @ data: 0x08548678
-	.4byte 1260 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 256, (LZ77 | BPP4) 	@ rowsize(unused), props
+	.4byte gEn_bg001_Tiles-. @ data: 0x08548678
+	.4byte 0x3ec 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 256, 0x22 	@ rowsize(unused), props
   gPalette_Inti::
 		.4byte Inti_Pal-. @ data: 0x08548B64
 		.2byte 32 @ bytesize
 		.byte 0, 2 @ lz77(bool8), dst = PaletteID
 
 gGraphic_085472a8:: @ Gfx2 in 0x085472A8
-	.4byte 6364 @ data: 0x08548B84 = .+6364
-	.4byte 9456 | (256 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 256, (LZ77 | BPP8) 	@ rowsize(unused), props
+	.4byte gEn_bg002_Tiles-. @ data: 0x08548B84 = .+6364
+	.4byte 0x40002828 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 256, 0x42 	@ rowsize(unused), props
   gPalette_085472a8::
-		.4byte 15808 @ data: 0x0854B074 = .+15808
+		.4byte gEn_bg002_Pal-. @ data: 0x0854B074 = .+15808
 		.2byte 256 @ bytesize
 		.byte 0, 6 @ lz77(bool8), dst = PaletteID
 
 gGraphic_TitleZero:: @ Gfx3 in 0x085472BC
-	.4byte TitleZero_Tiles-. @ data: 0x0854B174
-	.4byte 11468 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 256, (LZ77 | BPP4) 	@ rowsize(unused), props
+	.4byte gEn_bg003_Tiles-. @ data: 0x0854B174
+	.4byte 0x2a4c 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 256, 0x22 	@ rowsize(unused), props
   gPalette_TitleZero::
 		.4byte TitleZero_Pal-. @ data: 0x0854DE40
 		.2byte 64 @ bytesize
 		.byte 0, 14 @ lz77(bool8), dst = PaletteID
 
 gGraphic_TitleCiel:: @ Gfx4 in 0x085472D0
-	.4byte TitleCiel_Tiles-. @ data: 0x0854DE80 = .+27568
-	.4byte 8260 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 256, (LZ77 | BPP4) 	@ rowsize(unused), props
+	.4byte gEn_bg004_Tiles-. @ data: 0x0854DE80 = .+27568
+	.4byte 0x1dc0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 256, 0x22 	@ rowsize(unused), props
   gPalette_TitleCiel::
 		.4byte TitleCiel_Pal-. @ data: 0x0854FEC4 = .+35816
 		.2byte 64 @ bytesize
@@ -124,9 +124,9 @@ gGraphic_MissionFailed:: @ Gfx12 in 0x08547370
 		.byte 0, 1 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx13 in 0x08547384
-	.4byte 44548 @ data: 0x08552188 = .+44548
-	.4byte 2368 | (512 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 256, BPP4 	@ rowsize(unused), props
+	.4byte gEn_bg013_Tiles-. @ data: 0x08552188 = .+44548
+	.4byte 0x80000374 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 256, 0x22 	@ rowsize(unused), props
 		@ Palette
 		.4byte 46904 @ data: 0x08552AC8 = .+46904
 		.2byte 32 @ bytesize
@@ -169,54 +169,54 @@ gGraphic_Unk17:: @ Gfx17 in 0x085473D4
 		.byte 0, 1 @ lz77(bool8), dst = PaletteID
 
 gGraphic_LogoDemo::	@ Gfx18 in 0x085473E8
-	.4byte 52124 @ data: 0x08553F84 = .+52124
-	.4byte 1152 | (512 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 256, BPP4 	@ rowsize(unused), props
+	.4byte gEn_bg018_Tiles-. @ data: 0x08553F84 = .+52124
+	.4byte 0x80000500 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 256, 0x20 	@ rowsize(unused), props
 	gPalette_LogoDemo::
-		.4byte 53264 @ data: 0x08554404 = .+53264
+		.4byte gEn_bg018_Pal-. @ data: 0x08554404 = .+53264
 		.2byte 32 @ bytesize
 		.byte 0, 1 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx19 in 0x085473FC
-	.4byte 53288 @ data: 0x08554424 = .+53288
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg019_Tiles-. @ data: 0x08554424 = .+53288
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 53276 @ data: 0x08554424 = .+53276
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx20 in 0x08547410
-	.4byte 53268 @ data: 0x08554424 = .+53268
-	.4byte 7072 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 256, (LZ77 | BPP4) 	@ rowsize(unused), props
+	.4byte gEn_bg020_Tiles-. @ data: 0x08554424 = .+53268
+	.4byte 0x1b68 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 256, 0x22 	@ rowsize(unused), props
 		@ Palette
 		.4byte 60328 @ data: 0x08555FC4 = .+60328
 		.2byte 224 @ bytesize
 		.byte 0, 2 @ lz77(bool8), dst = PaletteID
 
 gGraphic_ExSkillMenu::	@ Gfx21 in 0x08547424
-	.4byte 60544 @ data: 0x085560A4 = .+60544
-	.4byte 2616 | (512 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 256, (LZ77 | BPP4) 	@ rowsize(unused), props
+	.4byte gEn_bg021_Tiles-. @ data: 0x085560A4 = .+60544
+	.4byte 0x80000a00 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 256, 0x22 	@ rowsize(unused), props
 	gPalette_ExSkillMenu::
 		.4byte 63148 @ data: 0x08556ADC = .+63148
 		.2byte 96 @ bytesize
 		.byte 0, 9 @ lz77(bool8), dst = PaletteID
 
 gGraphic_MiscMenu:: @ Gfx22 in 0x08547438
-	.4byte MiscMenu_Tiles-. @ data: 0x08556B3C = .+63236
-	.4byte 6740 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 256, (LZ77 | BPP4) 	@ rowsize(unused), props
+	.4byte gEn_bg022_Tiles-. @ data: 0x08556B3C = .+63236
+	.4byte 0x1bb4 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 256, 0x22 	@ rowsize(unused), props
   gPalette_MiscMenu::
 		.4byte MiscMenu_Pal-. @ data: 0x08558590 = .+69964
 		.2byte 224 @ bytesize
 		.byte 0, 2 @ lz77(bool8), dst = PaletteID
 
 gGraphic_ElfMenu::	@ Gfx23 in 0x0854744C
-	.4byte ElfMenu_Tiles-. @ data: 0x08558670 = .+70180
-	.4byte 3140 | (512 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 256, (LZ77 | BPP4) 	@ rowsize(unused), props
+	.4byte gEn_bg023_Tiles-. @ data: 0x08558670 = .+70180
+	.4byte 0x80000be0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 256, 0x22 	@ rowsize(unused), props
 	gPalette_ElfMenu::
 		.4byte ElfMenu_Pal-. @ data: 0x085592B4 = .+73308
 		.2byte 160 @ bytesize
@@ -305,27 +305,27 @@ gGraphic_Zero3D:: @ Gfx24 in 0x08547460
 
 gGraphics_ElfCat::	@ Gfx33 in 0x08547514
 Graphic_ElfCat_Nurse:
-	.4byte ElfCatNurse_Tiles-. @ data: 0x0855AA88 = .+79220
-	.4byte 576 | (576 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 288, (MAP2D | BPP4) 	@ rowsize, props
+	.4byte gEn_bg033_Tiles-. @ data: 0x0855AA88 = .+79220
+	.4byte 0x90000240 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 288, 0x21 	@ rowsize, props
 	gPalettes_ElfCat::
 		.4byte ElfCatNurse_Pal-. @ data: 0x0855ACC8 = .+79784
 		.2byte 32 @ bytesize
 		.byte 0, 13 @ lz77(bool8), dst = PaletteID
 
 Graphic_ElfCat_Animal: @ Gfx34 in 0x08547528
-	.4byte ElfCatAnimal_Tiles-. @ data: 0x0855ACE8 = .+79808
-	.4byte 576 | (576 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 288, (MAP2D | BPP4) 	@ rowsize, props
+	.4byte gEn_bg034_Tiles-. @ data: 0x0855ACE8 = .+79808
+	.4byte 0x90000240 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 288, 0x21 	@ rowsize, props
 		@ Palette
 		.4byte ElfCatAnimal_Pal-. @ data: 0x0855AF28 = .+80372
 		.2byte 32 @ bytesize
 		.byte 0, 13 @ lz77(bool8), dst = PaletteID
 
 Graphic_ElfCat_Hacker: @ Gfx35 in 0x0854753C
-	.4byte ElfCatHacker_Tiles-. @ data: 0x0855AF48 = .+80396
-	.4byte 576 | (576 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 288, (MAP2D | BPP4) 	@ rowsize, props
+	.4byte gEn_bg035_Tiles-. @ data: 0x0855AF48 = .+80396
+	.4byte 0x90000240 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 288, 0x21 	@ rowsize, props
 		@ Palette
 		.4byte ElfCatHacker_Pal-. @ data: 0x0855B188 = .+80960
 		.2byte 32 @ bytesize
@@ -395,11 +395,11 @@ gGraphics_CyberElfTab:: @ Gfx40 in 0x085475A0
 		.byte 0, 11 @ lz77(bool8), dst = PaletteID
 
 gGraphic_CodeName:: @ Gfx43 in 0x085475DC
-	.4byte CodeName_Tiles-. @ data: 0x0855BCA8
-	.4byte 2540 | (768 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 256, (LZ77 | BPP4) 	@ rowsize(unused), props
+	.4byte gEn_bg043_Tiles-. @ data: 0x0855BCA8
+	.4byte 0xc0000ac8 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 256, 0x22 	@ rowsize(unused), props
   gPalette_CodeName::
-		.4byte CodeName_Pal-. @ data: 0x0855C694
+		.4byte gEn_bg043_Pal-. @ data: 0x0855C694
 		.2byte 32 @ bytesize
 		.byte 0, 15 @ lz77(bool8), dst = PaletteID
 
@@ -407,531 +407,531 @@ gGraphic_CodeName:: @ Gfx43 in 0x085475DC
 @ 多分タイルデータは、ステージと同じものを使って、タイルマップのみこっちで用意していると思われる
 
 	@ Gfx44 in 0x085475F0
-	.4byte 86212 @ data: 0x0855C6B4 = .+86212
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg044_Tiles-. @ data: 0x0855C6B4 = .+86212
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 86200 @ data: 0x0855C6B4 = .+86200
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx45 in 0x08547604
-	.4byte 86192 @ data: 0x0855C6B4 = .+86192
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg045_Tiles-. @ data: 0x0855C6B4 = .+86192
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 86180 @ data: 0x0855C6B4 = .+86180
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx46 in 0x08547618
-	.4byte 86172 @ data: 0x0855C6B4 = .+86172
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg046_Tiles-. @ data: 0x0855C6B4 = .+86172
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 86160 @ data: 0x0855C6B4 = .+86160
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx47 in 0x0854762C
-	.4byte 86152 @ data: 0x0855C6B4 = .+86152
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg047_Tiles-. @ data: 0x0855C6B4 = .+86152
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 86140 @ data: 0x0855C6B4 = .+86140
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx48 in 0x08547640
-	.4byte 86132 @ data: 0x0855C6B4 = .+86132
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg048_Tiles-. @ data: 0x0855C6B4 = .+86132
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 86120 @ data: 0x0855C6B4 = .+86120
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx49 in 0x08547654
-	.4byte 86112 @ data: 0x0855C6B4 = .+86112
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg049_Tiles-. @ data: 0x0855C6B4 = .+86112
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 86100 @ data: 0x0855C6B4 = .+86100
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx50 in 0x08547668
-	.4byte 86092 @ data: 0x0855C6B4 = .+86092
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg050_Tiles-. @ data: 0x0855C6B4 = .+86092
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 86080 @ data: 0x0855C6B4 = .+86080
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx51 in 0x0854767C
-	.4byte 86072 @ data: 0x0855C6B4 = .+86072
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg051_Tiles-. @ data: 0x0855C6B4 = .+86072
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 86060 @ data: 0x0855C6B4 = .+86060
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx52 in 0x08547690
-	.4byte 86052 @ data: 0x0855C6B4 = .+86052
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg052_Tiles-. @ data: 0x0855C6B4 = .+86052
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 86040 @ data: 0x0855C6B4 = .+86040
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx53 in 0x085476A4
-	.4byte 86032 @ data: 0x0855C6B4 = .+86032
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg053_Tiles-. @ data: 0x0855C6B4 = .+86032
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 86020 @ data: 0x0855C6B4 = .+86020
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx54 in 0x085476B8
-	.4byte 86012 @ data: 0x0855C6B4 = .+86012
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg054_Tiles-. @ data: 0x0855C6B4 = .+86012
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 86000 @ data: 0x0855C6B4 = .+86000
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx55 in 0x085476CC
-	.4byte 85992 @ data: 0x0855C6B4 = .+85992
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg055_Tiles-. @ data: 0x0855C6B4 = .+85992
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85980 @ data: 0x0855C6B4 = .+85980
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx56 in 0x085476E0
-	.4byte 85972 @ data: 0x0855C6B4 = .+85972
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg056_Tiles-. @ data: 0x0855C6B4 = .+85972
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85960 @ data: 0x0855C6B4 = .+85960
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx57 in 0x085476F4
-	.4byte 85952 @ data: 0x0855C6B4 = .+85952
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg057_Tiles-. @ data: 0x0855C6B4 = .+85952
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85940 @ data: 0x0855C6B4 = .+85940
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx58 in 0x08547708
-	.4byte 85932 @ data: 0x0855C6B4 = .+85932
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg058_Tiles-. @ data: 0x0855C6B4 = .+85932
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85920 @ data: 0x0855C6B4 = .+85920
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx59 in 0x0854771C
-	.4byte 85912 @ data: 0x0855C6B4 = .+85912
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg059_Tiles-. @ data: 0x0855C6B4 = .+85912
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85900 @ data: 0x0855C6B4 = .+85900
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx60 in 0x08547730
-	.4byte 85892 @ data: 0x0855C6B4 = .+85892
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg060_Tiles-. @ data: 0x0855C6B4 = .+85892
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85880 @ data: 0x0855C6B4 = .+85880
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx61 in 0x08547744
-	.4byte 85872 @ data: 0x0855C6B4 = .+85872
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg061_Tiles-. @ data: 0x0855C6B4 = .+85872
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85860 @ data: 0x0855C6B4 = .+85860
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx62 in 0x08547758
-	.4byte 85852 @ data: 0x0855C6B4 = .+85852
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg062_Tiles-. @ data: 0x0855C6B4 = .+85852
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85840 @ data: 0x0855C6B4 = .+85840
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx63 in 0x0854776C
-	.4byte 85832 @ data: 0x0855C6B4 = .+85832
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg063_Tiles-. @ data: 0x0855C6B4 = .+85832
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85820 @ data: 0x0855C6B4 = .+85820
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx64 in 0x08547780
-	.4byte 85812 @ data: 0x0855C6B4 = .+85812
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg064_Tiles-. @ data: 0x0855C6B4 = .+85812
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85800 @ data: 0x0855C6B4 = .+85800
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx65 in 0x08547794
-	.4byte 85792 @ data: 0x0855C6B4 = .+85792
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg065_Tiles-. @ data: 0x0855C6B4 = .+85792
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85780 @ data: 0x0855C6B4 = .+85780
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx66 in 0x085477A8
-	.4byte 85772 @ data: 0x0855C6B4 = .+85772
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg066_Tiles-. @ data: 0x0855C6B4 = .+85772
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85760 @ data: 0x0855C6B4 = .+85760
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx67 in 0x085477BC
-	.4byte 85752 @ data: 0x0855C6B4 = .+85752
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg067_Tiles-. @ data: 0x0855C6B4 = .+85752
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85740 @ data: 0x0855C6B4 = .+85740
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx68 in 0x085477D0
-	.4byte 85732 @ data: 0x0855C6B4 = .+85732
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg068_Tiles-. @ data: 0x0855C6B4 = .+85732
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85720 @ data: 0x0855C6B4 = .+85720
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx69 in 0x085477E4
-	.4byte 85712 @ data: 0x0855C6B4 = .+85712
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg069_Tiles-. @ data: 0x0855C6B4 = .+85712
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85700 @ data: 0x0855C6B4 = .+85700
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx70 in 0x085477F8
-	.4byte 85692 @ data: 0x0855C6B4 = .+85692
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg070_Tiles-. @ data: 0x0855C6B4 = .+85692
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85680 @ data: 0x0855C6B4 = .+85680
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx71 in 0x0854780C
-	.4byte 85672 @ data: 0x0855C6B4 = .+85672
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg071_Tiles-. @ data: 0x0855C6B4 = .+85672
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85660 @ data: 0x0855C6B4 = .+85660
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx72 in 0x08547820
-	.4byte 85652 @ data: 0x0855C6B4 = .+85652
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg072_Tiles-. @ data: 0x0855C6B4 = .+85652
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85640 @ data: 0x0855C6B4 = .+85640
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx73 in 0x08547834
-	.4byte 85632 @ data: 0x0855C6B4 = .+85632
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg073_Tiles-. @ data: 0x0855C6B4 = .+85632
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85620 @ data: 0x0855C6B4 = .+85620
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx74 in 0x08547848
-	.4byte 85612 @ data: 0x0855C6B4 = .+85612
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg074_Tiles-. @ data: 0x0855C6B4 = .+85612
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85600 @ data: 0x0855C6B4 = .+85600
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx75 in 0x0854785C
-	.4byte 85592 @ data: 0x0855C6B4 = .+85592
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg075_Tiles-. @ data: 0x0855C6B4 = .+85592
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85580 @ data: 0x0855C6B4 = .+85580
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx76 in 0x08547870
-	.4byte 85572 @ data: 0x0855C6B4 = .+85572
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg076_Tiles-. @ data: 0x0855C6B4 = .+85572
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85560 @ data: 0x0855C6B4 = .+85560
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx77 in 0x08547884
-	.4byte 85552 @ data: 0x0855C6B4 = .+85552
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg077_Tiles-. @ data: 0x0855C6B4 = .+85552
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85540 @ data: 0x0855C6B4 = .+85540
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx78 in 0x08547898
-	.4byte 85532 @ data: 0x0855C6B4 = .+85532
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg078_Tiles-. @ data: 0x0855C6B4 = .+85532
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85520 @ data: 0x0855C6B4 = .+85520
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx79 in 0x085478AC
-	.4byte 85512 @ data: 0x0855C6B4 = .+85512
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg079_Tiles-. @ data: 0x0855C6B4 = .+85512
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85500 @ data: 0x0855C6B4 = .+85500
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx80 in 0x085478C0
-	.4byte 85492 @ data: 0x0855C6B4 = .+85492
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg080_Tiles-. @ data: 0x0855C6B4 = .+85492
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85480 @ data: 0x0855C6B4 = .+85480
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx81 in 0x085478D4
-	.4byte 85472 @ data: 0x0855C6B4 = .+85472
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg081_Tiles-. @ data: 0x0855C6B4 = .+85472
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85460 @ data: 0x0855C6B4 = .+85460
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx82 in 0x085478E8
-	.4byte 85452 @ data: 0x0855C6B4 = .+85452
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg082_Tiles-. @ data: 0x0855C6B4 = .+85452
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85440 @ data: 0x0855C6B4 = .+85440
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx83 in 0x085478FC
-	.4byte 85432 @ data: 0x0855C6B4 = .+85432
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg083_Tiles-. @ data: 0x0855C6B4 = .+85432
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85420 @ data: 0x0855C6B4 = .+85420
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx84 in 0x08547910
-	.4byte 85412 @ data: 0x0855C6B4 = .+85412
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg084_Tiles-. @ data: 0x0855C6B4 = .+85412
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85400 @ data: 0x0855C6B4 = .+85400
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx85 in 0x08547924
-	.4byte 85392 @ data: 0x0855C6B4 = .+85392
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg085_Tiles-. @ data: 0x0855C6B4 = .+85392
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85380 @ data: 0x0855C6B4 = .+85380
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx86 in 0x08547938
-	.4byte 85372 @ data: 0x0855C6B4 = .+85372
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg086_Tiles-. @ data: 0x0855C6B4 = .+85372
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85360 @ data: 0x0855C6B4 = .+85360
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx87 in 0x0854794C
-	.4byte 85352 @ data: 0x0855C6B4 = .+85352
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg087_Tiles-. @ data: 0x0855C6B4 = .+85352
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85340 @ data: 0x0855C6B4 = .+85340
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx88 in 0x08547960
-	.4byte 85332 @ data: 0x0855C6B4 = .+85332
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg088_Tiles-. @ data: 0x0855C6B4 = .+85332
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85320 @ data: 0x0855C6B4 = .+85320
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx89 in 0x08547974
-	.4byte 85312 @ data: 0x0855C6B4 = .+85312
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg089_Tiles-. @ data: 0x0855C6B4 = .+85312
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85300 @ data: 0x0855C6B4 = .+85300
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx90 in 0x08547988
-	.4byte 85292 @ data: 0x0855C6B4 = .+85292
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg090_Tiles-. @ data: 0x0855C6B4 = .+85292
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85280 @ data: 0x0855C6B4 = .+85280
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx91 in 0x0854799C
-	.4byte 85272 @ data: 0x0855C6B4 = .+85272
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg091_Tiles-. @ data: 0x0855C6B4 = .+85272
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85260 @ data: 0x0855C6B4 = .+85260
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx92 in 0x085479B0
-	.4byte 85252 @ data: 0x0855C6B4 = .+85252
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg092_Tiles-. @ data: 0x0855C6B4 = .+85252
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85240 @ data: 0x0855C6B4 = .+85240
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx93 in 0x085479C4
-	.4byte 85232 @ data: 0x0855C6B4 = .+85232
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg093_Tiles-. @ data: 0x0855C6B4 = .+85232
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85220 @ data: 0x0855C6B4 = .+85220
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx94 in 0x085479D8
-	.4byte 85212 @ data: 0x0855C6B4 = .+85212
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg094_Tiles-. @ data: 0x0855C6B4 = .+85212
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85200 @ data: 0x0855C6B4 = .+85200
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx95 in 0x085479EC
-	.4byte 85192 @ data: 0x0855C6B4 = .+85192
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg095_Tiles-. @ data: 0x0855C6B4 = .+85192
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85180 @ data: 0x0855C6B4 = .+85180
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx96 in 0x08547A00
-	.4byte 85172 @ data: 0x0855C6B4 = .+85172
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg096_Tiles-. @ data: 0x0855C6B4 = .+85172
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85160 @ data: 0x0855C6B4 = .+85160
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx97 in 0x08547A14
-	.4byte 85152 @ data: 0x0855C6B4 = .+85152
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg097_Tiles-. @ data: 0x0855C6B4 = .+85152
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85140 @ data: 0x0855C6B4 = .+85140
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx98 in 0x08547A28
-	.4byte 85132 @ data: 0x0855C6B4 = .+85132
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg098_Tiles-. @ data: 0x0855C6B4 = .+85132
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85120 @ data: 0x0855C6B4 = .+85120
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx99 in 0x08547A3C
-	.4byte 85112 @ data: 0x0855C6B4 = .+85112
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg099_Tiles-. @ data: 0x0855C6B4 = .+85112
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85100 @ data: 0x0855C6B4 = .+85100
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx100 in 0x08547A50
-	.4byte 85092 @ data: 0x0855C6B4 = .+85092
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg100_Tiles-. @ data: 0x0855C6B4 = .+85092
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85080 @ data: 0x0855C6B4 = .+85080
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Gfx101 in 0x08547A64
-	.4byte 85072 @ data: 0x0855C6B4 = .+85072
-	.4byte 0 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 0, 0 	@ rowsize(unused), props
+	.4byte gEn_bg101_Tiles-. @ data: 0x0855C6B4 = .+85072
+	.4byte 0x0 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 0, 0x0 	@ rowsize(unused), props
 		@ Palette
 		.4byte 85060 @ data: 0x0855C6B4 = .+85060
 		.2byte 0 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 gGraphic_GameOverString:: @ Gfx102 in 0x08547A78
-	.4byte GameOverString_Tiles-. @ data: 0x0855C6B4
-	.4byte 1404 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
-	.2byte 256, (LZ77 | BPP4) 	@ rowsize(unused), props
+	.4byte gEn_bg102_Tiles-. @ data: 0x0855C6B4
+	.4byte 0x688 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
+	.2byte 256, 0x22 	@ rowsize(unused), props
   gPalette_GameOverString::
 		.4byte GameOverString_Pal-. @ data: 0x0855CC30
 		.2byte 64 @ bytesize

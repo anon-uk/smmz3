@@ -1,0 +1,6 @@
+0	{f3}むOperator:\nAhead is the factory\ncontrol unit.▼Data from cameras\nin the factory is\nsent to this unit.▼Destroy the cameras\nas you proceed.
+1	{f3}QWell{e8} if it isn{d0}t\nthe legendary hero.▼The Mechaniloids\ndo all the repairs\non their own.▼So I was just\ntrying to enjoy a\nlittle tea break.▼How dare you disturb\nmy peace and quiet！▼Where are your\nmanners{e8} sir hero？▼I{e8} Devilbat Schilt{e8}\nof Weil{d0}s Numbers{e8}\nshall educate you.
+2	{f3}QWell{e8} if it isn{d0}t\nthe legendary hero.▼The Mechaniloids\ndo all the repairs\non their own.▼So I was just\ntrying to enjoy a\nlittle tea break.▼How dare you disturb\nmy peace and quiet！▼Where are your\nmanners{e8} sir hero？▼I{e8} Devilbat Schilt{e8}\nof Weil{d0}s Numbers{e8}\nshall educate you.
+3	{f3}AKekeke！▼The first lesson a\ngentleman must learn\nin refinement is...▼Intruders are to die\nwithout a fuss！
+4	{f3}9Keke！▼The blood of a\ncentury-old hero has\nsuch a lovely odor！
+5	{f3}9Ke...keke！▼No manners...\nNo manners at all！▼Trying to defy Lord\nWeil{e8} what dismal\nbehavior！▼Ke...kekekekeeee！

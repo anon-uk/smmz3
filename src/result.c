@@ -1033,12 +1033,12 @@ _08024A44:\n\
 	bl PrintResultInline\n\
 	b _08024A64\n\
 _08024A4E:\n\
-	ldr r0, _08024A6C @ =StringOfsTable\n\
+	ldr r0, _08024A6C @ =gEnStringOfsTable\n\
 	movs r1, #0xee\n\
 	lsls r1, r1, #2\n\
 	adds r0, r0, r1\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _08024A70 @ =gStringData\n\
+	ldr r1, _08024A70 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	movs r1, #1\n\
 	movs r2, #0x12\n\
@@ -1050,8 +1050,8 @@ _08024A66:\n\
 	pop {r1}\n\
 	bx r1\n\
 	.align 2, 0\n\
-_08024A6C: .4byte StringOfsTable\n\
-_08024A70: .4byte gStringData\n\
+_08024A6C: .4byte gEnStringOfsTable\n\
+_08024A70: .4byte gEnStringData\n\
  .syntax divided\n");
 }
 

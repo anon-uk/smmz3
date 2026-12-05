@@ -1972,7 +1972,7 @@ _080EDCEA:\n\
 	mov r1, r8\n\
 	strb r1, [r0]\n\
 _080EDD20:\n\
-	ldr r4, _080EDD48 @ =StringOfsTable\n\
+	ldr r4, _080EDD48 @ =gEnStringOfsTable\n\
 	ldr r0, _080EDD4C @ =u16_ARRAY_08386084\n\
 	lsls r1, r6, #1\n\
 	adds r1, r1, r0\n\
@@ -1988,14 +1988,14 @@ _080EDD38: .4byte 0x00000241\n\
 _080EDD3C: .4byte gSystemSavedata+24\n\
 _080EDD40: .4byte u8_ARRAY_0838607c\n\
 _080EDD44: .4byte gSineTable\n\
-_080EDD48: .4byte StringOfsTable\n\
+_080EDD48: .4byte gEnStringOfsTable\n\
 _080EDD4C: .4byte u16_ARRAY_08386084\n\
 _080EDD50:\n\
 	lsls r0, r1, #1\n\
 _080EDD52:\n\
 	adds r0, r4, r0\n\
 	ldrh r0, [r0]\n\
-	ldr r1, _080EDDB0 @ =gStringData\n\
+	ldr r1, _080EDDB0 @ =gEnStringData\n\
 	adds r0, r0, r1\n\
 	mov r2, sb\n\
 	lsls r4, r2, #0x10\n\
@@ -2042,7 +2042,7 @@ _080EDDA0:\n\
 	pop {r0}\n\
 	bx r0\n\
 	.align 2, 0\n\
-_080EDDB0: .4byte gStringData\n\
+_080EDDB0: .4byte gEnStringData\n\
 _080EDDB4: .4byte 0x00000241\n\
  .syntax divided\n");
 }
