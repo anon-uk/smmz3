@@ -579,45 +579,45 @@ gSonicMetaSprite_IDLE:
 	.2byte 124
 	.byte 2, 12
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 .balign 4, 0
 .global gSonicAnimSeq_IDLE
 gSonicAnimSeq_IDLE:
@@ -1016,35 +1016,35 @@ gSonicMetaSprite_WALK:
 	.2byte 84
 	.byte 2, 7
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 .balign 4, 0
 .global gSonicAnimSeq_WALK
 gSonicAnimSeq_WALK:
@@ -1234,15 +1234,15 @@ gSonicMetaSprite_RUN:
 	.2byte 32
 	.byte 1, 3
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 .balign 4, 0
 .global gSonicAnimSeq_RUN
 gSonicAnimSeq_RUN:
@@ -1420,13 +1420,13 @@ gSonicMetaSprite_SPIN:
 	.2byte 28
 	.byte 1, 3
 	.2byte 0x2000
-	.byte 240, 226
+	.byte 240, 230
 	.2byte 0x2000
-	.byte 240, 226
+	.byte 240, 230
 	.2byte 0x2000
-	.byte 240, 226
+	.byte 240, 230
 	.2byte 0x2000
-	.byte 240, 226
+	.byte 240, 230
 .balign 4, 0
 .global gSonicAnimSeq_SPIN
 gSonicAnimSeq_SPIN:
@@ -1760,21 +1760,21 @@ gSonicMetaSprite_SPINDASH:
 	.2byte 60
 	.byte 1, 7
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 .balign 4, 0
 .global gSonicAnimSeq_SPINDASH
 gSonicAnimSeq_SPINDASH:
@@ -1941,17 +1941,17 @@ gSonicMetaSprite_BRAKE:
 	.2byte 28
 	.byte 2, 2
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 .balign 4, 0
 .global gSonicAnimSeq_BRAKE
 gSonicAnimSeq_BRAKE:
@@ -2207,25 +2207,25 @@ gSonicMetaSprite_CROUCH:
 	.2byte 52
 	.byte 2, 4
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 .balign 4, 0
 .global gSonicAnimSeq_CROUCH
 gSonicAnimSeq_CROUCH:
@@ -2656,37 +2656,37 @@ gSonicMetaSprite_FALL:
 	.2byte 88
 	.byte 2, 7
 	.2byte 0x2000
-	.byte 240, 208
+	.byte 240, 212
 	.2byte 0x6010
-	.byte 240, 240
+	.byte 240, 244
 	.2byte 0x2000
-	.byte 240, 208
+	.byte 240, 212
 	.2byte 0x6010
-	.byte 240, 240
+	.byte 240, 244
 	.2byte 0x2000
-	.byte 240, 208
+	.byte 240, 212
 	.2byte 0x6010
-	.byte 240, 240
+	.byte 240, 244
 	.2byte 0x2000
-	.byte 240, 208
+	.byte 240, 212
 	.2byte 0x6010
-	.byte 240, 240
+	.byte 240, 244
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 .balign 4, 0
 .global gSonicAnimSeq_FALL
 gSonicAnimSeq_FALL:
@@ -3197,35 +3197,35 @@ gSonicMetaSprite_SOMERSAULT:
 	.2byte 96
 	.byte 2, 10
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 232, 224
+	.byte 232, 228
 	.2byte 0xa010
-	.byte 8, 224
+	.byte 8, 228
 	.2byte 0x2000
-	.byte 232, 224
+	.byte 232, 228
 	.2byte 0xa010
-	.byte 8, 224
+	.byte 8, 228
 	.2byte 0x2000
-	.byte 232, 224
+	.byte 232, 228
 	.2byte 0xa010
-	.byte 8, 224
+	.byte 8, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 .balign 4, 0
 .global gSonicAnimSeq_SOMERSAULT
 gSonicAnimSeq_SOMERSAULT:
@@ -3536,23 +3536,23 @@ gSonicMetaSprite_SLIDE:
 	.2byte 56
 	.byte 1, 5
 	.2byte 0x2000
-	.byte 232, 224
+	.byte 232, 228
 	.2byte 0xa010
-	.byte 8, 224
+	.byte 8, 228
 	.2byte 0x2000
-	.byte 232, 224
+	.byte 232, 228
 	.2byte 0xa010
-	.byte 8, 224
+	.byte 8, 228
 	.2byte 0x2000
-	.byte 232, 224
+	.byte 232, 228
 	.2byte 0xa010
-	.byte 8, 224
+	.byte 8, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 .balign 4, 0
 .global gSonicAnimSeq_SLIDE
 gSonicAnimSeq_SLIDE:
@@ -4014,37 +4014,37 @@ gSonicMetaSprite_AIRDASH:
 	.2byte 96
 	.byte 2, 9
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 .balign 4, 0
 .global gSonicAnimSeq_AIRDASH
 gSonicAnimSeq_AIRDASH:
@@ -4166,13 +4166,13 @@ gSonicMetaSprite_HURT:
 	.2byte 16
 	.byte 2, 1
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 .balign 4, 0
 .global gSonicAnimSeq_HURT
 gSonicAnimSeq_HURT:
@@ -4411,21 +4411,21 @@ gSonicMetaSprite_DEAD:
 	.2byte 44
 	.byte 2, 4
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 .balign 4, 0
 .global gSonicAnimSeq_DEAD
 gSonicAnimSeq_DEAD:
@@ -4628,17 +4628,17 @@ gSonicMetaSprite_WALL:
 	.2byte 32
 	.byte 2, 3
 	.2byte 0x2000
-	.byte 232, 224
+	.byte 232, 228
 	.2byte 0xa010
-	.byte 8, 224
+	.byte 8, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 216
+	.byte 240, 220
 	.2byte 0x5010
-	.byte 240, 248
+	.byte 240, 252
 .balign 4, 0
 .global gSonicAnimSeq_WALL
 gSonicAnimSeq_WALL:
@@ -4777,11 +4777,11 @@ gSonicMetaSprite_DOOR:
 	.2byte 20
 	.byte 1, 2
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 	.2byte 0x2000
-	.byte 240, 224
+	.byte 240, 228
 .balign 4, 0
 .global gSonicAnimSeq_DOOR
 gSonicAnimSeq_DOOR:
@@ -4862,13 +4862,13 @@ gSonicMetaSprite_RING:
 	.2byte 28
 	.byte 1, 3
 	.2byte 0x1000
-	.byte 248, 234
+	.byte 248, 238
 	.2byte 0x1000
-	.byte 248, 234
+	.byte 248, 238
 	.2byte 0x1000
-	.byte 248, 234
+	.byte 248, 238
 	.2byte 0x1000
-	.byte 248, 234
+	.byte 248, 238
 .balign 4, 0
 .global gSonicAnimSeq_RING
 gSonicAnimSeq_RING:

@@ -106,12 +106,12 @@ def convert_animation(name, anim_id, max_frames, durations, loop=True, center_y=
             # Align bottom of Sonic's feet (max_y + 1) to bottom of total_h
             crop_y0 = (max_y + 1) - total_h
 
-        # OAM position relative to entity origin (feet = (0, 0), or center for ring/spin)
+        # OAM position relative to entity origin (MMZ3 player feet baseline is y = +4)
         base_oam_x = -total_w // 2
         if center_y:
-            base_oam_y = -total_h // 2 - 14
+            base_oam_y = -total_h // 2 - 10
         else:
-            base_oam_y = -total_h
+            base_oam_y = -total_h + 4
 
         sheet_data = bytearray()
         subsprites = []
