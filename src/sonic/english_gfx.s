@@ -532,3 +532,11 @@ gEn_map110:
 	.global gEn_map111
 gEn_map111:
 	.incbin "graphics/english/map111.bin"
+	.balign 4
+	.global gEn_ms149
+gEn_ms149:
+	.incbin "graphics/english/ms149.bin"
+	.balign 4
+	.global gEn_ms150
+gEn_ms150:
+	.incbin "graphics/english/ms150.bin"

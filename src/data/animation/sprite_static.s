@@ -153,8 +153,8 @@ gStaticMotionMetaspriteTable:
   .word gStaticMetaSprite_resistance_base_ciel_comp_2
   .word gStaticMetaSprite_resistance_base_ciel_comp_3
   .word gStaticMetaSprite_resistance_base_ciel_comp_4
-  .word gStaticMetaSprite_logo_megaman
-  .word gStaticMetaSprite_logo_z
+  .word gEn_ms149
+  .word gEn_ms150
   .word gStaticMetaSprite_missile_platform
   .word gStaticMetaSprite_mother_elf_152
   .word gStaticMetaSprite_volcano_coffin
