@@ -45,6 +45,7 @@ struct GameState;
 #define SONIC_HOMING_SPEED    0x0800  // Q(8.0) homing rocket speed
 #define SONIC_HOMING_RANGE    PIXEL(128)
 #define SONIC_HOMING_MAX_TIME 26
+#define SONIC_HOMING_GRACE    20  // contact immunity after homing ends or connects
 #define SONIC_BOUNCE_VY      -0x04E0  // Bounce upward after spin/homing/monitor hit
 
 #define SONIC_AIRDASH_TIME     16
@@ -155,6 +156,12 @@ struct SonicState {
   u8 deadTimer;
   u8 initialized;
   u8 ladderDrop;  // Down+Jump: falling through ladder platforms
+  u8 homingGrace;  // frames of contact-damage immunity after a homing attack
+  u8 onRingBox;    // set by Sonic_UpdateRingBoxes while Sonic stands on a Ring Box
+  u8 wroteXFlip;   // X_FLIP value Sonic_UpdateAnim wrote last frame (detects script facing changes)
+  u8 menuCursor;
+  u8 menuConfirm;
+  u8 vanillaMenu;  // pause menu handed over to the original MMZ3 menu
   u16 rings;
   u16 nextExtraLifeRings;
   s32 ladderDropY;
@@ -187,6 +194,7 @@ void Sonic_ApplyAttackHitbox(struct Zero* z);
 
 // Rings, Ring Boxes & Score functions (src/sonic/sonic_rings.c)
 void Sonic_ResetStageState(void);
+void Sonic_ResetStageObjects(void);
 void Sonic_AddRings(struct Zero* z, u16 amount);
 void Sonic_AddScore(u32 points);
 void Sonic_ScatterRings(struct Zero* z);
@@ -200,5 +208,6 @@ void Sonic_TriggerDeath(struct Zero* z);
 void Sonic_LoadHudGraphics(void);
 void Sonic_DrawHud(u16* bg0, struct Zero* z);
 void Sonic_PauseMenuUpdate(struct GameState* g);
+#define SONIC_VANILLA_MENU_PENDING 2
 
 #endif  // GUARD_RMZ3_SONIC_H

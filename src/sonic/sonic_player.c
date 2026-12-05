@@ -163,6 +163,26 @@ static const struct Collision sSonicSpinCollision[2] = {
   },
 };
 
+// Homing attack reaches further than the enemy's contact hitbox, so the hit lands first
+static const struct Collision sSonicHomingCollision[1] = {
+  {
+    kind : DDP,
+    faction : FACTION_ALLY,
+    special : 0,
+    damage : 6,
+    atkType : ATK_SABER,
+    element : 0,
+    nature : 0,
+    comboLv : 0,
+    hitzone : 0,
+    hardness : 0,
+    unk_0a : 0,
+    remaining : 1,
+    layer : 0xFFFFFFFF,
+    range : { 0, -PIXEL(14), PIXEL(44), PIXEL(44) },
+  },
+};
+
 static const struct Collision sSonicInstaShieldCollision[1] = {
   {
     kind : DDP,
@@ -233,7 +253,14 @@ void Sonic_UpdateAnim(struct Zero* z) {
   spr->oam.tileNum = (z->s).tileNum;
   spr->oam.paletteNum = (z->s).palID;
 
+  // Vanilla code and cutscene scripts turn the player by writing X_FLIP
+  // (set = facing right). Adopt any change Sonic didn't write himself.
+  if ((((z->s).flags & X_FLIP) != 0) != (gSonic.wroteXFlip != 0)) {
+    gSonic.facingLeft = (((z->s).flags & X_FLIP) == 0);
+  }
+
   // Apply facing flip (SA1 raw PNG tiles face left, so xflip=TRUE faces right)
+  gSonic.wroteXFlip = !gSonic.facingLeft;
   if (gSonic.facingLeft) {
     (z->s).flags &= ~X_FLIP;
     spr->xflip = FALSE;
@@ -275,6 +302,8 @@ bool8 Sonic_IsAttacking(void) {
 void Sonic_ApplyAttackHitbox(struct Zero* z) {
   if (gSonic.state == SM_INSTASHIELD) {
     SetDDP(&z->body, sSonicInstaShieldCollision);
+  } else if (gSonic.state == SM_HOMING) {
+    SetDDP(&z->body, sSonicHomingCollision);
   } else if (Sonic_IsAttacking()) {
     SetDDP(&z->body, sSonicSpinCollision);
   } else {
@@ -500,6 +529,13 @@ void Sonic_Init(struct Zero* z) {
   gSonic.homingTarget = NULL;
   gSonic.deadTimer = 0;
   gSonic.ladderDrop = FALSE;
+  gSonic.homingGrace = 0;
+  gSonic.onRingBox = FALSE;
+  gSonic.wroteXFlip = TRUE;
+  gSonic.invulnTimer = 0;
+  gSonic.hitBounceTimer = 0;
+  gSonic.stageTimerFrames = 0;
+  Sonic_ResetStageObjects();
 
   if (!gSonic.initialized) {
     gSonic.initialized = TRUE;
@@ -833,6 +869,8 @@ apply_ground_motion:
     (z->s).coord.y -= PIXEL(6);
     if (isOnLadderTop(z)) {
       floorAttr = rawMetatileAttr((z->s).coord.x, (z->s).coord.y);
+    } else if (gSonic.onRingBox) {
+      floorAttr = SHAPE_BLOCK;
     }
   }
   if (floorAttr == 0) {
@@ -907,6 +945,7 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
     if (gSonic.actionTimer == 0) {
       gSonic.state = SM_JUMP;
       gSonic.homingTarget = NULL;
+      gSonic.homingGrace = SONIC_HOMING_GRACE;
       (z->s).d.x = (z->s).d.x >> 1;
       (z->s).d.y = 0;
     }
@@ -1032,6 +1071,7 @@ apply_air_motion:
     if (gSonic.state == SM_HOMING) {
       gSonic.state = SM_JUMP;
       gSonic.homingTarget = NULL;
+      gSonic.homingGrace = SONIC_HOMING_GRACE;
     }
   }
 
@@ -1068,13 +1108,31 @@ apply_air_motion:
 // ============================================================================
 static void syncSonicAnimation(struct Zero* z) {
   u8 mode = (z->s).mode[1];
+  s32 dx = (z->unk_b4).deltaX;
 
-  if ((mode == ZERO_DOOR_2D) || (mode == ZERO_DOOR_3D) || (mode == ZERO_CYBER) || (mode == ZERO_TELEPORT)) {
-    Sonic_SetAnim(z, SONIC_ANIM_DOOR);
+  // Scripted movement in vanilla-owned modes (walking through boss doors and
+  // screen transitions, running to a teleporter): walk in the moving direction.
+  if ((mode == ZERO_DOOR_2D) || (mode == ZERO_TELEPORT) || (mode == ZERO_TALK)) {
+    if (dx != 0) {
+      gSonic.facingLeft = (dx < 0);
+      Sonic_SetAnim(z, SONIC_ANIM_WALK);
+      return;
+    }
+  }
+  if (mode == ZERO_DOOR_3D) {
+    Sonic_SetAnim(z, SONIC_ANIM_DOOR);  // seen from behind, stepping into the background
     return;
   }
-  if (mode == ZERO_TALK) {
+  if ((mode == ZERO_TELEPORT) || (mode == ZERO_CYBER)) {
+    Sonic_SetAnim(z, SONIC_ANIM_SPIN);  // curls up while beaming in / out
+    return;
+  }
+  if ((mode == ZERO_DOOR_2D) || (mode == ZERO_TALK)) {
     Sonic_SetAnim(z, SONIC_ANIM_IDLE);
+    return;
+  }
+  if (mode == ZERO_BINDED) {
+    Sonic_SetAnim(z, SONIC_ANIM_HURT);
     return;
   }
   if (mode == ZERO_LADDER) {
@@ -1117,6 +1175,9 @@ void Sonic_Update(struct Zero* z) {
   }
   if (gSonic.hitBounceTimer > 0) {
     gSonic.hitBounceTimer--;
+  }
+  if (gSonic.homingGrace > 0) {
+    gSonic.homingGrace--;
   }
 
   if ((mode == ZERO_GROUND || mode == ZERO_AIR || mode == ZERO_WALL || mode == ZERO_LADDER) &&
@@ -1180,6 +1241,10 @@ void Sonic_Update(struct Zero* z) {
       return;
     }
     if (gCollisionManager.talkTo != NULL) {
+      struct Entity* npc = gCollisionManager.talkTo->parent;
+      if (npc != NULL) {
+        gSonic.facingLeft = ((npc->coord).x < (z->s).coord.x);
+      }
       (z->s).mode[1] = ZERO_TALK;
       (z->s).mode[2] = 0;
       gSonic.groundSpeed = 0;
@@ -1224,10 +1289,7 @@ void Sonic_OnCollision(struct Zero* z, struct Body* body) {
         gSonic.enemyChain++;
       }
 
-      // If enemy died from this hit, pop out 2 golden SA1 Rings!
-      if ((body->enemy != NULL) && (other != NULL) && ((body->enemy->hp <= 0) || (body->enemy->status & BODY_STATUS_DEAD))) {
-        Sonic_SpawnDroppedRings(&other->coord, 2);
-      }
+      // Rings for a kill come from the enemy's own death drop (TryDropItem)
 
       // Bounce upward if airborne!
       if ((z->s).mode[1] == ZERO_AIR) {
@@ -1236,6 +1298,7 @@ void Sonic_OnCollision(struct Zero* z, struct Body* body) {
           (z->s).d.x = hitFromRight ? -0x0180 : 0x0180;
           gSonic.state = SM_JUMP;
           gSonic.homingTarget = NULL;
+          gSonic.homingGrace = SONIC_HOMING_GRACE;
         }
         gSonic.airActionUsed = FALSE;
       }
@@ -1248,10 +1311,13 @@ void Sonic_OnCollision(struct Zero* z, struct Body* body) {
 
   // Case 2: Contact/projectile damage on Sonic's DRP from an enemy or hazard
   if ((body->hitboxFlags & (BODY_STATUS_WHITE | BODY_STATUS_DEAD)) != 0) {
-    if ((gSonic.hitBounceTimer > 0) || (gSonic.state == SM_INSTASHIELD) || (gSonic.state == SM_HOMING)) {
-      (z->body).hp = GetMaxHP(z);
-      return;
+    if ((gSonic.hitBounceTimer == 0) && (gSonic.homingGrace == 0) && (gSonic.state != SM_INSTASHIELD) && (gSonic.state != SM_HOMING)) {
+      Sonic_TriggerHurt(z, hitFromRight);
     }
-    Sonic_TriggerHurt(z, hitFromRight);
+  }
+  // Rings are Sonic's health: the collision system already took HP, so give it back
+  // unless he really died (HP 0 makes vanilla code kill him at the next door/teleport).
+  if (gSonic.state != SM_DEAD) {
+    (z->body).hp = GetMaxHP(z);
   }
 }

@@ -89,9 +89,17 @@ const MenuLoopFunc gMainMenuFocusLoops[8] = {
 // 01 02 xx xx
 SONIC_TRAMPOLINE_GLOBAL(EachMenuLoop_MainMenu, SonicPatch_EachMenuLoop_MainMenu, 24);
 SONIC_PATCH void SonicPatch_EachMenuLoop_MainMenu(struct GameState* g) {
-  (void)sMainManuLoops;
-  Sonic_PauseMenuUpdate(g);
-  return;
+  // MenuLoop_InitMenu calls us with mode[1] == 0 when the pause menu opens.
+  // The Sonic menu restarts it with SONIC_VANILLA_MENU_PENDING to show the
+  // original menu instead.
+  if (g->mode[1] == 0) {
+    gSonic.vanillaMenu = (gSonic.vanillaMenu == SONIC_VANILLA_MENU_PENDING) ? TRUE : FALSE;
+  }
+  if (!gSonic.vanillaMenu) {
+    Sonic_PauseMenuUpdate(g);
+    return;
+  }
+  (sMainManuLoops[g->mode[2]])(g);
 }
 
 // 01 02 00 xx

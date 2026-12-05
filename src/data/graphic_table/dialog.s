@@ -25,11 +25,11 @@ gGraphic_MsgBox0:: @ Gfx0 in 0x085a7ec4
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 
 	@ Graphic 2
-	.4byte gDialogGraphics_2-. @ src
+	.4byte gSonicMugshot-. @ src
 	.4byte 868 | (0 << 22) 	@ bit0..21: bytesize, bit22..31: dst (VRAM TileID)
 	.2byte 48, (LZ77 | BPP4) 	@ rowsize(unused), props
 		@ Palette
-		.4byte gDialogGraphics_2_Palettes-. @ src offset
+		.4byte gSonicMugshot_Pal-. @ src offset
 		.2byte 32 @ bytesize
 		.byte 0, 0 @ lz77(bool8), dst = PaletteID
 

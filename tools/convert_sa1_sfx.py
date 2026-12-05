@@ -9,13 +9,14 @@ import struct
 import subprocess
 import tempfile
 
-SA2_REF = "/home/antigravity/sa2-ref"
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SA2_REF = os.environ.get("SA2_REF", os.path.join(REPO_ROOT, "..", "sa2"))
 MID_DIR = os.path.join(SA2_REF, "sound/sa1/songs/midi")
 VG_DIR = os.path.join(SA2_REF, "sound/sa1/voicegroups")
 DS_INC = os.path.join(SA2_REF, "sound/sa1/direct_sound_data.inc")
 PW_INC = os.path.join(SA2_REF, "sound/sa1/programmable_wave_data.inc")
-MID2AGB = "/home/antigravity/anon-uk/smmz3/tools/mid2agb/mid2agb"
-OUT_PATH = "/home/antigravity/anon-uk/smmz3/src/sonic/sonic_sfx.s"
+MID2AGB = os.path.join(REPO_ROOT, "tools/mid2agb/mid2agb")
+OUT_PATH = os.path.join(REPO_ROOT, "src/sonic/sonic_sfx.s")
 
 # (name, song_num, voicegroup, prio, vol)
 SFX_LIST = [

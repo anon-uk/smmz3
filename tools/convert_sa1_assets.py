@@ -8,10 +8,12 @@ import glob
 import os
 from PIL import Image
 
-SA2_REF = "/home/antigravity/sa2-ref"
+# Usage: SA2_REF=/path/to/SAT-R/sa2 python3 tools/convert_sa1_assets.py
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SA2_REF = os.environ.get("SA2_REF", os.path.join(REPO_ROOT, "..", "sa2"))
 TILES_DIR = os.path.join(SA2_REF, "graphics/sa1/obj_tiles/4bpp")
 PAL_PATH = os.path.join(SA2_REF, "graphics/sa1/obj_palettes/pal_000.pal")
-OUT_PATH = "/home/antigravity/anon-uk/smmz3/src/sonic/sonic_sprites.s"
+OUT_PATH = os.path.join(REPO_ROOT, "src/sonic/sonic_sprites.s")
 
 # rmz3 SUBSPRITE_SIZE index table (must match include/motion.h / tools/dev/metasprite.ts)
 OAM_SIZES = [
@@ -444,6 +446,21 @@ def build_ringbox_sprite():
     lines.append(".balign 4, 0")
     return "\n".join(lines)
 
+MUGSHOT_PATH = os.path.join(REPO_ROOT, "graphics/sonic/mugshot.png")
+
+
+def build_mugshot():
+    """Replace Zero's 48x48 dialog portrait with Sonic's head (SA1 idle frame, 2x, facing right)."""
+    src = Image.open(os.path.join(TILES_DIR, "a0000_f000.png"))
+    head = src.crop((7, 5, 31, 29))  # 24x24 around Sonic's head
+    head = head.resize((48, 48), Image.NEAREST).transpose(Image.FLIP_LEFT_RIGHT)
+    out = Image.new("P", (48, 48), 0)
+    out.putpalette(src.getpalette()[:48] + [0] * (768 - 48))
+    out.paste(head, (0, 0))
+    out.save(MUGSHOT_PATH)
+    print(f"Wrote {MUGSHOT_PATH}")
+
+
 def main():
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     sa1_pal_rgb = load_jasc_pal(PAL_PATH)
@@ -482,7 +499,8 @@ def main():
         ("HURT",      17,  list(range(2)),  [6], True,  False),
         ("DEAD",      21,  list(range(5)),  [5], False, False),
         ("WALL",      37,  list(range(4)),  [6], True,  False),
-        ("DOOR",      29,  list(range(3)),  [6], False, False),
+        # Sonic seen from behind (SA1 a0025): entering 3D doors / background exits
+        ("DOOR",      25,  list(range(4)),  [6], True,  False),
         ("RING",     707,  list(range(4)),  [4], True,  True),
     ]
 
@@ -491,6 +509,7 @@ def main():
 
     out.append(build_ringbox_sprite())
     out.append(build_hud_section(sa1_pal_rgb))
+    build_mugshot()
 
     with open(OUT_PATH, "w") as f:
         f.write("\n".join(out) + "\n")

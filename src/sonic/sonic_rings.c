@@ -60,16 +60,10 @@ static void ensureRingPalette(void) {
 // ============================================================================
 // Stage Ring & Score State
 // ============================================================================
-void Sonic_ResetStageState(void) {
+// Called on every (re)spawn: drop rings left in the previous stage/life and
+// force the ring graphics to be uploaded again (stage loads overwrite OBJ VRAM).
+void Sonic_ResetStageObjects(void) {
   s32 i;
-  gSonic.rings = SONIC_START_RINGS;
-  gSonic.nextExtraLifeRings = 100;
-  gSonic.stageTimerFrames = 0;
-  gSonic.invulnTimer = 0;
-  gSonic.hitBounceTimer = 0;
-  gSonic.enemyChain = 0;
-  gSonic.deadTimer = 0;
-  gSonic.hudFlashFrame = 0;
   sRingVramFrame = 0;
   sRingBoxVramLoaded = 0;
   for (i = 0; i < SONIC_MAX_SCATTER_RINGS; i++) {
@@ -78,6 +72,18 @@ void Sonic_ResetStageState(void) {
   for (i = 0; i < SONIC_MAX_RINGBOX_POPUPS; i++) {
     gSonic.ringBoxPopups[i].active = FALSE;
   }
+}
+
+void Sonic_ResetStageState(void) {
+  gSonic.rings = SONIC_START_RINGS;
+  gSonic.nextExtraLifeRings = 100;
+  gSonic.stageTimerFrames = 0;
+  gSonic.invulnTimer = 0;
+  gSonic.hitBounceTimer = 0;
+  gSonic.enemyChain = 0;
+  gSonic.deadTimer = 0;
+  gSonic.hudFlashFrame = 0;
+  Sonic_ResetStageObjects();
 }
 
 void Sonic_AddScore(u32 points) {
@@ -323,6 +329,7 @@ void Sonic_UpdateRingBoxes(struct Zero* z) {
   s32 sprIdx = 0;
   bool8 anyBox = FALSE;
 
+  gSonic.onRingBox = FALSE;
   if (h == NULL) {
     return;
   }
@@ -371,6 +378,11 @@ void Sonic_UpdateRingBoxes(struct Zero* z) {
     if (dx < 0) dx = -dx;
     if (dy < 0) dy = -dy;
 
+    // Standing on top (outside the break/landing box below, which ends 2px under the top)
+    if ((dx < PIXEL(16)) && ((z->s).mode[1] == ZERO_GROUND) && ((z->s).coord.y == p->coord.y - PIXEL(16))) {
+      gSonic.onRingBox = TRUE;  // keeps updateGround from dropping him off the box
+    }
+
     if ((dx < PIXEL(16)) && (dy < PIXEL(20))) {
       if (Sonic_IsAttacking()) {
         // Break the Ring Box cleanly via ENTITY_DIE (MapItem_Die calls EXIT_BODY + DeleteEntity)!
@@ -399,6 +411,7 @@ void Sonic_UpdateRingBoxes(struct Zero* z) {
           (z->s).mode[2] = 0;
           gSonic.airActionUsed = FALSE;
           gSonic.state = (gSonic.groundSpeed != 0) ? SM_WALK : SM_IDLE;
+          gSonic.onRingBox = TRUE;
         }
       }
     }
@@ -406,7 +419,8 @@ void Sonic_UpdateRingBoxes(struct Zero* z) {
 
   if (anyBox) {
     ensureRingPalette();
-    if (!sRingBoxVramLoaded) {
+    // Re-upload now and then: menus and cutscenes can overwrite these OBJ tiles
+    if (!sRingBoxVramLoaded || ((gSonic.stageTimerFrames & 63) == 0)) {
       sRingBoxVramLoaded = 1;
       RequestGraphicTransfer((void*)&gSonicGraphicHeader_RINGBOX[0], (void*)(SONIC_RINGBOX_VRAM_TILE * 32 + 0x10000));
     }
