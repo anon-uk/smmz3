@@ -27,6 +27,7 @@ extern const struct Graphic gSonicGraphicHeader_SPIN[];
 extern const struct Graphic gSonicGraphicHeader_SPINDASH[];
 extern const struct Graphic gSonicGraphicHeader_BRAKE[];
 extern const struct Graphic gSonicGraphicHeader_CROUCH[];
+extern const struct Graphic gSonicGraphicHeader_LOOKUP[];
 extern const struct Graphic gSonicGraphicHeader_FALL[];
 extern const struct Graphic gSonicGraphicHeader_SOMERSAULT[];
 extern const struct Graphic gSonicGraphicHeader_SLIDE[];
@@ -43,6 +44,7 @@ extern const struct MetaspriteHeader gSonicMetaSprite_SPIN[];
 extern const struct MetaspriteHeader gSonicMetaSprite_SPINDASH[];
 extern const struct MetaspriteHeader gSonicMetaSprite_BRAKE[];
 extern const struct MetaspriteHeader gSonicMetaSprite_CROUCH[];
+extern const struct MetaspriteHeader gSonicMetaSprite_LOOKUP[];
 extern const struct MetaspriteHeader gSonicMetaSprite_FALL[];
 extern const struct MetaspriteHeader gSonicMetaSprite_SOMERSAULT[];
 extern const struct MetaspriteHeader gSonicMetaSprite_SLIDE[];
@@ -59,6 +61,7 @@ extern const AnimCmd* const gSonicAnimSeq_SPIN[];
 extern const AnimCmd* const gSonicAnimSeq_SPINDASH[];
 extern const AnimCmd* const gSonicAnimSeq_BRAKE[];
 extern const AnimCmd* const gSonicAnimSeq_CROUCH[];
+extern const AnimCmd* const gSonicAnimSeq_LOOKUP[];
 extern const AnimCmd* const gSonicAnimSeq_FALL[];
 extern const AnimCmd* const gSonicAnimSeq_SOMERSAULT[];
 extern const AnimCmd* const gSonicAnimSeq_SLIDE[];
@@ -87,6 +90,7 @@ static const struct Graphic* const sSonicGraphics[SONIC_ANIM_COUNT] = {
   NULL,
   gSonicGraphicHeader_AIRDASH,
   gSonicGraphicHeader_SPIN,
+  gSonicGraphicHeader_LOOKUP,
 };
 
 static const struct MetaspriteHeader* const sSonicMetasprites[SONIC_ANIM_COUNT] = {
@@ -108,6 +112,7 @@ static const struct MetaspriteHeader* const sSonicMetasprites[SONIC_ANIM_COUNT] 
   NULL,
   gSonicMetaSprite_AIRDASH,
   gSonicMetaSprite_SPIN,
+  gSonicMetaSprite_LOOKUP,
 };
 
 static const AnimCmd* const* const sSonicAnimSeqs[SONIC_ANIM_COUNT] = {
@@ -129,6 +134,7 @@ static const AnimCmd* const* const sSonicAnimSeqs[SONIC_ANIM_COUNT] = {
   NULL,
   gSonicAnimSeq_AIRDASH,
   gSonicAnimSeq_SPIN,
+  gSonicAnimSeq_LOOKUP,
 };
 
 extern const rgb555 gTailsSpritePalette[16], gKnucklesSpritePalette[16], gAmySpritePalette[16];
@@ -1436,13 +1442,22 @@ static void syncSonicAnimation(struct Zero* z) {
   }
 
   switch (gSonic.state) {
-    case SM_IDLE:        Sonic_SetAnim(z, SONIC_ANIM_IDLE); break;
+    case SM_IDLE:
+      // Look up while Up is held (scripted input never looks up)
+      Sonic_SetAnim(z, (((z->input.raw & INPUT_DISABLED) == 0) && ((gJoypad[0].input & DPAD_UP) != 0)) ? SONIC_ANIM_LOOKUP
+                                                                                                       : SONIC_ANIM_IDLE);
+      break;
     case SM_WALK:        Sonic_SetAnim(z, SONIC_ANIM_WALK); break;
     case SM_RUN:         Sonic_SetAnim(z, SONIC_ANIM_RUN); break;
     case SM_BRAKE:       Sonic_SetAnim(z, SONIC_ANIM_BRAKE); break;
     case SM_CROUCH:      Sonic_SetAnim(z, SONIC_ANIM_CROUCH); break;
-    case SM_SPINDASH:    Sonic_SetAnim(z, SONIC_ANIM_SPINDASH); break;
+    // Amy has no roll: she crouches to charge and leaps (her SPINDASH slot) instead
+    case SM_SPINDASH:    Sonic_SetAnim(z, (gSonic.character == CHAR_AMY) ? SONIC_ANIM_CROUCH : SONIC_ANIM_SPINDASH); break;
     case SM_ROLL:
+      if (gSonic.character == CHAR_AMY) {
+        Sonic_SetAnim(z, SONIC_ANIM_SPINDASH);
+        break;
+      }
     case SM_JUMP:
     case SM_HOMING:
     case SM_STOMP:       Sonic_SetAnim(z, SONIC_ANIM_SPIN); break;

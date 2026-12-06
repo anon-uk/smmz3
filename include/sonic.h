@@ -119,6 +119,7 @@ enum SonicAnimId {
   SONIC_ANIM_RING,
   SONIC_ANIM_SPECIAL_A,  // Tails fly, Knuckles glide, Amy air hammer
   SONIC_ANIM_SPECIAL_B,  // Tails tired, Knuckles climb
+  SONIC_ANIM_LOOKUP,     // holding Up while standing
   SONIC_ANIM_COUNT,
 };
 
