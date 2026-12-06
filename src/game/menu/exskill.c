@@ -1,6 +1,8 @@
 #include "game.h"
 #include "gfx.h"
 #include "global.h"
+#include "sonic.h"
+#include "sonic_patch.h"
 #include "menu.h"
 #include "palette_animation.h"
 #include "text.h"
@@ -11,7 +13,7 @@ extern const struct Graphic gGraphic_ExSkillMenu;
 extern const struct Palette gPalette_ExSkillMenu;
 
 static void ExMenuLoop_Init(struct GameState* g);
-static void ExMenuLoop_Update(struct GameState* g);
+void ExMenuLoop_Update(struct GameState* g);  // vanilla-address trampoline, see sonic_patch.h
 static void ExMenuLoop_SlideOut(struct GameState* g);
 static void ExMenuLoop_Exit(struct GameState* g);
 
@@ -53,8 +55,13 @@ static void ExMenuLoop_Init(struct GameState* g) {
   g->mode[2] = 2;
 }
 
-NON_MATCH static void ExMenuLoop_Update(struct GameState* g) {
-#if MODERN
+SONIC_TRAMPOLINE_LOCAL(ExMenuLoop_Update, SonicPatch_ExMenuLoop_Update, 0x1c0);
+
+// SONIC_PATCH: same as vanilla, but the description is the selected character's
+// (strings 463-474 for Sonic, then 12 each for Tails, Knuckles and Amy from 1096)
+#define EXSKILL_DESC_OTHERS 1096
+void SonicPatch_ExMenuLoop_Update(struct GameState* g);
+SONIC_PATCH void SonicPatch_ExMenuLoop_Update(struct GameState* g) {
   struct Zero* z = g->z2;
   if (!TrySlideMenu(g)) {
     u8 prev;
@@ -93,16 +100,17 @@ NON_MATCH static void ExMenuLoop_Update(struct GameState* g) {
     (EXSKILL_MENU->cursor)->py = (EXSKILL_MENU->selected >> 2) * 24 + 40;
 
     if ((((&z->unk_b4)->status).unlockedExSkill & (1 << EXSKILL_MENU->selected)) >> EXSKILL_MENU->selected) {
+      u16 desc = 463;
       PrintString(STRING(450 + EXSKILL_MENU->selected), 2, 14);
-      PrintString(STRING(463 + EXSKILL_MENU->selected), 17, 1);
+      if ((gSonic.character != CHAR_SONIC) && (gSonic.character < CHAR_COUNT)) {
+        desc = EXSKILL_DESC_OTHERS + (gSonic.character - 1) * 12;
+      }
+      PrintString(STRING(desc + EXSKILL_MENU->selected), 17, 1);
     } else {
       PrintString(STRING(462), 2, 14);
       PrintString(STRING(475), 17, 1);
     }
   }
-#else
-  INCCODE("asm/wip/ExMenuLoop_Update.inc");
-#endif
 }
 
 static void ExMenuLoop_SlideOut(struct GameState* g) {

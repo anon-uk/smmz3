@@ -1094,3 +1094,39 @@
 1093	Stop Carryarms from taking\nthe items. +Control Pad \nto move Fefnir{ed} B BUTTON\nto fire Meteor Rain. Score\nbonus points when items\nDrop.Game ends when an\nitem is taken.
 1094	Move Leviathan w/ +Control\nPad{ed} B BUTTON for spear.\nEarn score and time by\nhitting only Mechaniloids.\nConsecutive hits score\nbonus points. Game ends \nwhen time runs out.
 1095	Jump from one shuriken to\nanother. +Control Pad to\nmove{ed} A BUTTON to jump. \nEnds when hit 3 times{e8} or\nyou fall from a shuriken.
+1096	{f2}TAILS{f1}\nTails shock\nenemies\nwhile\nflying.
+1097	{f2}TAILS{f1}\nFlies 50%\nlonger.
+1098	{f2}TAILS{f1}\nGrants the\nFire Boost\nair dash.
+1099	{f2}TAILS{f1}\nGrants the\nIce Stomp.
+1100	{f2}TAILS{f1}\nTop speed\nup 25%.
+1101	{f2}TAILS{f1}\nNo effect.
+1102	{f2}TAILS{f1}\nUp+B for a\nRising\nSpin.
+1103	{f2}TAILS{f1}\nSpin Dash\nspeed\nup 25%.
+1104	{f2}TAILS{f1}\nFlight\nspeed up.
+1105	{f2}TAILS{f1}\n+1 ring for\neach hit.
+1106	{f2}TAILS{f1}\nShocking\ntails\nrange up.
+1107	{f2}TAILS{f1}\nBlocks one\nhit per\nlife.
+1108	{f2}KNUCKLES{f1}\nGlides\nstart\nfaster.
+1109	{f2}KNUCKLES{f1}\nDashing\npunch goes\nfurther.
+1110	{f2}KNUCKLES{f1}\nUppercut\ngoes twice\nas high.
+1111	{f2}KNUCKLES{f1}\nGrants the\nIce Stomp.
+1112	{f2}KNUCKLES{f1}\nTop speed\nup 25%.
+1113	{f2}KNUCKLES{f1}\nNo effect.
+1114	{f2}KNUCKLES{f1}\nUp+B for an\nUppercut.
+1115	{f2}KNUCKLES{f1}\nSpin Dash\nspeed\nup 25%.
+1116	{f2}KNUCKLES{f1}\nGlides and\nclimbs\nfaster.
+1117	{f2}KNUCKLES{f1}\n+1 ring for\neach hit.
+1118	{f2}KNUCKLES{f1}\nNo effect.
+1119	{f2}KNUCKLES{f1}\nBlocks one\nhit per\nlife.
+1120	{f2}AMY{f1}\nHammer\nJump goes\nhigher.
+1121	{f2}AMY{f1}\nAir hammer\nand Swirl\nreach\nfurther.
+1122	{f2}AMY{f1}\nLeap is\nfaster and\nattacks.
+1123	{f2}AMY{f1}\nDown+B in\nair: Ice\nStomp.
+1124	{f2}AMY{f1}\nTop speed\nup 25%.
+1125	{f2}AMY{f1}\nRelease A,\nhold it in\nthe air and\nland to\nslide.
+1126	{f2}AMY{f1}\nUp+B for a\nhigh Hammer\nJump.
+1127	{f2}AMY{f1}\nLeap speed\nup 25%.
+1128	{f2}AMY{f1}\nB,B,B for a\n3rd hammer\nswing.
+1129	{f2}AMY{f1}\n+1 ring for\neach hit.
+1130	{f2}AMY{f1}\nAir hammer\nrange up.
+1131	{f2}AMY{f1}\nBlocks one\nhit per\nlife.
