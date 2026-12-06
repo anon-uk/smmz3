@@ -170,6 +170,8 @@ struct SonicState {
   u8 bossDropIDs[4];   // uniqueIDs of bosses that already dropped their reward
   u16 regenTimer;      // Auto-recover head chip
   u8 rankBonusDone;
+  u16 ringsLost;   // rings lost to hits this mission (result screen)
+  u16 clearRings;  // rings held when the mission was cleared (result screen)
   u8 dropDash;         // Drop Dash charge frames
   u8 orbitShield;      // Orbit Shield: a hit can be blocked this life    // ring bonus applied at mission clear
   struct Collision attackCol[2];  // attack hitbox with the equipped chip's element/power

@@ -10,6 +10,8 @@
 #include "text_window.h"
 #include "widget.h"
 #include "zero.h"
+#include "sonic.h"
+#include "sonic_patch.h"
 
 #define STAGE_CHIP_NONE 0
 #define STAGE_CHIP_HEAD 1
@@ -25,7 +27,8 @@ static const TextID sUnlockEquipTextIDs[STAGE_COUNT];
 static const u32 sStageRewardExSkills[STAGE_COUNT];
 static const TextID sUnlockExSkillTextIDs[STAGE_COUNT];
 
-static void printNumOnResultScreen(s32 n, u8 x8, u8 y8);
+void printNumOnResultScreen(s32 n, u8 x8, u8 y8);  // vanilla-address trampoline, see sonic_patch.h
+static void printNumOrig(s32 n, u8 x8, u8 y8);
 static void PrintResultRank(u8 rank);
 static void PrintCodeName1(struct ResultState* p);
 static void PrintCodeName2(struct ResultState* p);
@@ -1059,7 +1062,34 @@ _08024A70: .4byte gEnStringData\n\
   リザルト画面用の数値描画関数
   数値nを(8*x px, 8*y px)に描画
 */
-NAKED static void printNumOnResultScreen(s32 n, u8 x8, u8 y8) {
+// The vanilla number printer, moved out of the way; the Damage row also draws
+// Sonic's ring row (rings held at clear, rings lost) on the free row 13.
+#define SONIC_GLYPH_TILE 0xD5  // 8 tiles unused by the result screen: R I N G S L O T
+extern const u32 gSonicResultGlyphs[8 * 8];
+
+SONIC_TRAMPOLINE_LOCAL(printNumOnResultScreen, SonicPatch_printNumOnResultScreen, 0xe0);
+SONIC_PATCH static void sonicPutLabel(u32 letters, u8 n, u8 x8) {
+  u16* m = Malloc(n * 2);
+  u8 i;
+  if (m == NULL) return;
+  for (i = 0; i < n; i++) {
+    m[i] = TILE_PAL(5) | (SONIC_GLYPH_TILE + ((letters >> (i * 4)) & 0xF));
+  }
+  RequestBgMapTransfer(m, (void*)SCREEN_BASE(1) + (13 * 32 + x8) * 2, n * 2);
+}
+
+SONIC_PATCH void SonicPatch_printNumOnResultScreen(s32 n, u8 x8, u8 y8) {
+  printNumOrig(n, x8, y8);
+  if ((x8 == 0x11) && (y8 == 5)) {
+    CpuFastCopy(gSonicResultGlyphs, (void*)(VRAM + (u32)CHAR_BASE(1) + SONIC_GLYPH_TILE * 32), sizeof(gSonicResultGlyphs));
+    sonicPutLabel(0x43210, 5, 3);   // RINGS
+    sonicPutLabel(0x7465, 4, 14);   // LOST
+    printNumOrig(gSonic.clearRings, 11, 13);
+    printNumOrig(gSonic.ringsLost, 21, 13);
+  }
+}
+
+SONIC_PATCH NAKED static void printNumOrig(s32 n, u8 x8, u8 y8) {
   asm(".syntax unified\n\
 	push {r4, r5, r6, r7, lr}\n\
 	mov r7, sl\n\

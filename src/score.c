@@ -1,4 +1,6 @@
 #include "score.h"
+#include "sonic.h"
+#include "sonic_patch.h"
 
 #include "game.h"
 #include "global.h"
@@ -69,7 +71,8 @@ void ClearPlayInfo(struct TotalScore* p) {
 }
 
 // 0x08019758
-void ResetMissionScore(u8 stageID, struct TotalScore* total_score) {
+SONIC_TRAMPOLINE_GLOBAL(ResetMissionScore, SonicPatch_ResetMissionScore, 0x38);
+SONIC_PATCH void SonicPatch_ResetMissionScore(u8 stageID, struct TotalScore* total_score) {
   gScore.total = total_score;
   gScore.stageID = stageID;
   gScore.resultScore = 0;
@@ -82,6 +85,8 @@ void ResetMissionScore(u8 stageID, struct TotalScore* total_score) {
   gScore.elfPenalty = 0;
   gScore.eachScore[0] = gScore.eachScore[1] = gScore.eachScore[2] = gScore.eachScore[3] = gScore.eachScore[4] = gScore.eachScore[5] = 0;
   gScore.weaponCount[0] = gScore.weaponCount[1] = gScore.weaponCount[2] = gScore.weaponCount[3] = 0;
+  gSonic.ringsLost = 0;
+  gSonic.clearRings = 0;
 }
 
 static void unused_08019790(void) {}

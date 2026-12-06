@@ -149,6 +149,7 @@ void Sonic_ScatterRings(struct Zero* z) {
     count = SONIC_MAX_SCATTER_RINGS / 2;
   }
   gSonic.rings -= (u16)count;
+  gSonic.ringsLost = (gSonic.ringsLost + count > 999) ? 999 : (gSonic.ringsLost + count);
 
   for (i = 0; i < SONIC_MAX_SCATTER_RINGS; i++) {
     gSonic.scatteredRings[i].active = FALSE;

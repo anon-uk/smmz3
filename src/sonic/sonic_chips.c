@@ -176,6 +176,7 @@ static void updateRankBonus(void) {
     return;
   }
   gSonic.rankBonusDone = TRUE;
+  gSonic.clearRings = gSonic.rings;
   refund = (gSonic.rings / SONIC_RANK_RINGS) * SONIC_RANK_HIT_DAMAGE;
   gScore.totalDamage = (gScore.totalDamage > refund) ? (gScore.totalDamage - refund) : 0;
   Sonic_AddScore(gSonic.rings * 100);
