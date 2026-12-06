@@ -227,6 +227,7 @@ struct SonicState {
   u8 wroteXFlip;   // X_FLIP value Sonic_UpdateAnim wrote last frame (detects script facing changes)
   u8 menuInfo;  // Sonic page open inside the pause menu (SELECT)
   bool8 comboQueued;  // B pressed again during a punch / hammer swing
+  bool8 thunderFlight;  // Tails flying with the Thunder chip: his tails attack
   u32 menuSavedWin[4];  // gWindowRegBuffer while the Sonic page masks menu sprites
   u16 rings;
   u16 nextExtraLifeRings;

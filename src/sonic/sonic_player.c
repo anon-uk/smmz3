@@ -350,9 +350,12 @@ bool8 Sonic_IsAttacking(void) {
     case SM_HAMMER_JUMP:
     case SM_SWIRL:
       return TRUE;
-    case SM_LEAP:
-    case SM_GROUND_SLIDE:
-      return (gSonic.character == CHAR_AMY) && (gSonic.comboStep == 1);  // Amy's dive
+    case SM_LEAP:  // Amy's dive, or a Flame leap
+      return gSonic.comboStep != 0;
+    case SM_GROUND_SLIDE:  // Amy's skid after a dive
+      return (gSonic.character == CHAR_AMY) && (gSonic.comboStep == 1);
+    case SM_FLY:  // Thunder: Tails' tails shock enemies
+      return gSonic.thunderFlight;
     default:
       return FALSE;
   }
@@ -372,7 +375,7 @@ static const struct Collision* chipAttack(struct Zero* z, const struct Collision
 }
 
 void Sonic_ApplyAttackHitbox(struct Zero* z) {
-  if ((gSonic.state == SM_INSTASHIELD) || (gSonic.state == SM_SWIRL)) {
+  if ((gSonic.state == SM_INSTASHIELD) || (gSonic.state == SM_SWIRL) || ((gSonic.state == SM_FLY) && gSonic.thunderFlight)) {
     const struct Collision* c = chipAttack(z, sSonicInstaShieldCollision, 1);
     if (Sonic_HasEx(z, EXSKILL_ID_SWEEP)) {
       // Crawl Shield: bigger Insta-Shield
@@ -726,13 +729,41 @@ static void startJump(struct Zero* z) {
   Sonic_PlaySfx(SONIC_SFX_JUMP);
 }
 
-// Amy's spin dash (SA1 Player_TryJump, Down+A): a low leap forward, 4.0 along and 1.25 up
-static void startLeap(struct Zero* z) {
+// Knuckles' uppercut (SA1 sub_8048B38): 2.0 up and 2.0 forward. Flame: twice as high.
+static void startUppercut(struct Zero* z) {
   startJump(z);
-  (z->s).d.x = gSonic.groundSpeed + (gSonic.facingLeft ? -SONIC_LEAP_SPEED : SONIC_LEAP_SPEED);
+  (z->s).d.x = gSonic.groundSpeed + (gSonic.facingLeft ? -0x0200 : 0x0200);
+  (z->s).d.y = Sonic_HasBody(z, BODY_CHIP_FLAME) ? -0x0400 : -0x0200;
+  gSonic.state = SM_UPPERCUT;
+  gSonic.airActionUsed = TRUE;
+  gSonic.jumpHeld = FALSE;
+  Sonic_PlaySfx(SONIC_SFX_SPINDASH);
+}
+
+// Amy's hammer jump (SA1 Player_Amy_8049370): 6.0 straight up. Thunder or Split Heavens: higher.
+static void startHammerJump(struct Zero* z, bool8 high) {
+  startJump(z);
+  (z->s).d.y = SONIC_HAMMER_JUMP_VY;
+  if (high || Sonic_HasBody(z, BODY_CHIP_THUNDER)) {
+    (z->s).d.y += (z->s).d.y >> 2;
+  }
+  gSonic.state = SM_HAMMER_JUMP;
+  gSonic.jumpHeld = FALSE;
+  gSonic.airActionUsed = TRUE;
+}
+
+// Amy's spin dash (SA1 Player_TryJump, Down+A): a low leap forward, 4.0 along and 1.25 up.
+// Flame: a faster leap that attacks (comboStep 2); Throw Blade: 25% faster.
+static void startLeap(struct Zero* z) {
+  s32 speed = SONIC_LEAP_SPEED;
+  bool8 flame = Sonic_HasBody(z, BODY_CHIP_FLAME);
+  if (flame) speed += speed >> 1;
+  if (Sonic_HasEx(z, EXSKILL_ID_THROW)) speed += speed >> 2;
+  startJump(z);
+  (z->s).d.x = gSonic.groundSpeed + (gSonic.facingLeft ? -speed : speed);
   (z->s).d.y = SONIC_LEAP_VY;
   gSonic.state = SM_LEAP;
-  gSonic.comboStep = 0;
+  gSonic.comboStep = flame ? 2 : 0;
   gSonic.jumpHeld = FALSE;
   gSonic.airActionUsed = TRUE;
 }
@@ -854,15 +885,7 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
     if ((gSonic.actionTimer == 0) && gSonic.comboQueued) {
       gSonic.comboQueued = FALSE;
       if ((gSonic.character == CHAR_KNUCKLES) && (gSonic.comboStep >= 2)) {
-        // SA1 sub_8048B38: the uppercut, 2.0 up and 2.0 forward
-        (z->s).d.x = gSonic.groundSpeed + (gSonic.facingLeft ? -0x0200 : 0x0200);
-        (z->s).d.y = -0x0200;
-        gSonic.state = SM_UPPERCUT;
-        gSonic.airActionUsed = TRUE;
-        gSonic.jumpHeld = FALSE;
-        (z->s).mode[1] = ZERO_AIR;
-        (z->s).mode[2] = 0;
-        Sonic_PlaySfx(SONIC_SFX_SPINDASH);
+        startUppercut(z);
         return;
       }
       if (gSonic.comboStep < 2) {
@@ -971,17 +994,21 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
   }
 
   if (atkPressed && down && (gSonic.character == CHAR_AMY)) {
-    // SA1 Player_Amy_8049370: hammer jump, 6.0 straight up
-    startJump(z);
-    (z->s).d.y = SONIC_HAMMER_JUMP_VY;
-    gSonic.state = SM_HAMMER_JUMP;
-    gSonic.jumpHeld = FALSE;
-    gSonic.airActionUsed = TRUE;
+    startHammerJump(z, FALSE);
     return;
   }
 
   if (atkPressed && ((held & DPAD_UP) != 0) && Sonic_HasEx(z, EXSKILL_ID_SPLIT)) {
-    // Split Heavens: Rising Spin, a high attacking jump
+    // Split Heavens: Knuckles uppercuts at once, Amy hammer-jumps higher, others Rising Spin
+    if (gSonic.character == CHAR_KNUCKLES) {
+      startUppercut(z);
+      return;
+    }
+    if (gSonic.character == CHAR_AMY) {
+      startHammerJump(z, TRUE);
+      return;
+    }
+    // Rising Spin, a high attacking jump
     startJump(z);
     (z->s).d.y = (SONIC_JUMP_FORCE * 3) / 2;
     gSonic.jumpHeld = FALSE;
@@ -1247,7 +1274,7 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
   }
 
   // Amy's leap: B dives (SA1 Player_Amy_80495F0); landing then skids along the ground
-  if ((gSonic.state == SM_LEAP) && (gSonic.comboStep == 0) && airDashPressed) {
+  if ((gSonic.state == SM_LEAP) && (gSonic.comboStep != 1) && airDashPressed) {
     gSonic.comboStep = 1;
     Sonic_PlaySfx(SONIC_SFX_SPIN);
   }
@@ -1255,6 +1282,7 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
   // Tails: flight (SA1 Player_Tails_8047A3C). A flap lifts him by 24/256 a frame for up to
   // 30 frames; otherwise he sinks at 8/256. The flight time ticks every other frame; once it
   // runs out he can no longer flap and sinks tired.
+  gSonic.thunderFlight = (gSonic.state == SM_FLY) && Sonic_HasBody(z, BODY_CHIP_THUNDER);
   if (gSonic.state == SM_FLY) {
     if (((gSonic.hudFlashFrame & 1) != 0) && (gSonic.actionTimer > 0)) {
       gSonic.actionTimer--;
@@ -1360,10 +1388,12 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
         Sonic_PlaySfx(SONIC_SFX_TAIL_SWIPE);
       } else {
         // Knuckles (SA1 Player_Knuckles_InitGlide)
+        // Thunder: a faster glide
+        s32 start = Sonic_HasBody(z, BODY_CHIP_THUNDER) ? (SONIC_GLIDE_START * 3) / 2 : SONIC_GLIDE_START;
         gSonic.state = SM_GLIDE;
-        gSonic.groundSpeed = SONIC_GLIDE_START;
+        gSonic.groundSpeed = start;
         gSonic.actionTimer = gSonic.facingLeft ? SONIC_GLIDE_TURN : 0;
-        (z->s).d.x = gSonic.facingLeft ? -SONIC_GLIDE_START : SONIC_GLIDE_START;
+        (z->s).d.x = gSonic.facingLeft ? -start : start;
         (z->s).d.y += 0x0180;
         if ((z->s).d.y < 0) (z->s).d.y = 0;
         Sonic_PlaySfx(SONIC_SFX_SPIN);
@@ -1429,7 +1459,8 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
       gSonic.actionTimer = SONIC_HAMMER_TIME;
       Sonic_PlaySfx(SONIC_SFX_TAIL_SWIPE);
       goto apply_air_motion;
-    } else if (airDashPressed && (gSonic.character == CHAR_SONIC) && Sonic_CanAirAction(z)) {
+    } else if (airDashPressed && Sonic_CanAirAction(z) &&
+               ((gSonic.character == CHAR_SONIC) || ((gSonic.character == CHAR_TAILS) && Sonic_HasBody(z, BODY_CHIP_FLAME)))) {
       bool8 fire = Sonic_HasBody(z, BODY_CHIP_FLAME);
       s32 boost = (SONIC_MAX_SPEED >> 2);
       s32 minSpeed = fire ? 0x0600 : 0x0400;  // Fire Boost: faster and longer
@@ -1529,6 +1560,10 @@ apply_air_motion:
         (z->s).mode[2] = 0;
         z->isGround = TRUE;
         gSonic.state = SM_ROLL;
+        if (gSonic.character == CHAR_AMY) {
+          gSonic.state = SM_GROUND_SLIDE;  // she cannot roll: an attacking skid instead
+          gSonic.comboStep = 1;
+        }
         Sonic_PlaySfx(SONIC_SFX_SPINDASH);
         return;
       }

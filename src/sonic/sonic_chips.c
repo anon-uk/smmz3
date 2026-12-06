@@ -32,6 +32,15 @@
 //   Soul Launcher: +1 ring per hit           Crawl Shield: bigger Insta-Shield
 //   Orbit Shield: blocks one hit per life
 // Rank: each hit adds mission damage; rings held at clear refund it (see sonic.h).
+// Tails, Knuckles and Amy get their own versions of Sonic's moves:
+//   Thunder  Tails' tails shock enemies in flight, Knuckles glides faster,
+//            Amy's hammer jump goes higher
+//   Flame    Tails gets the Fire Boost air dash, Knuckles' uppercut goes twice as
+//            high, Amy's leap is faster and attacks
+//   Split Heavens (Up+B)  Knuckles uppercuts at once, Amy hammer-jumps higher
+//   Sundering Fist  Amy lands in an attacking skid instead of a roll
+//   Throw Blade     Amy's leap is 25% faster
+// Homing upgrades (V-Shot, Thousand Slash) stay Sonic's: only he homes in.
 
 #include "sonic.h"
 #include "constants/cyberelf.h"
