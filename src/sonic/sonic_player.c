@@ -1345,6 +1345,7 @@ void Sonic_Update(struct Zero* z) {
   // Update scattered/dropped Rings and stage Ring Boxes!
   Sonic_UpdateScatteredRings(z);
   Sonic_UpdateRingBoxes(z);
+  Sonic_UpdateAura(z);
   Sonic_UpdateChips(z);
 
   if ((mode != ZERO_GROUND) && (mode != ZERO_AIR) && (mode != ZERO_WALL)) {

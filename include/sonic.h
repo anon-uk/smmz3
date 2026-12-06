@@ -65,6 +65,10 @@ struct GameState;
 #define SONIC_RING_VRAM_TILE      48   // 4 tiles: 48..51
 #define SONIC_RINGBOX_VRAM_TILE   52   // 4 tiles: 52..55
 #define SONIC_RING_PAL_ID         1    // OBJ Palette 1 (Zero's unused weapon palette!)
+#define SONIC_ITEM_VRAM_TILE      56   // 16 tiles: item box icons (ring, shield, invincible, 1-UP)
+#define SONIC_AURA_VRAM_TILE      72   // 36 tiles: shield / invincibility aura frame
+#define SONIC_ITEM_PAL_ID         5    // OBJ Palette 5 (Zero's unused sub weapon palette)
+#define SONIC_INVINC_FRAMES       1200 // 20 seconds
 
 // SA1 Sound Effect IDs (matching gSonicSfxHeaders in src/sonic/sonic_sfx.s)
 enum SonicSfxId {
@@ -172,6 +176,8 @@ struct SonicState {
   u8 rankBonusDone;
   u16 ringsLost;   // rings lost to hits this mission (result screen)
   u16 clearRings;  // rings held when the mission was cleared (result screen)
+  u8 itemShield;   // shield from an item box: blocks one hit
+  u16 invincTimer; // invincibility from an item box (frames left)
   u8 dropDash;         // Drop Dash charge frames
   u8 orbitShield;      // Orbit Shield: a hit can be blocked this life    // ring bonus applied at mission clear
   struct Collision attackCol[2];  // attack hitbox with the equipped chip's element/power
@@ -221,6 +227,7 @@ void Sonic_UpdateScatteredRings(struct Zero* z);
 void Sonic_UpdateRingBoxes(struct Zero* z);
 void Sonic_TriggerHurt(struct Zero* z, bool8 hitFromRight);
 bool8 Sonic_QuickFeet(struct Zero* z);
+void Sonic_UpdateAura(struct Zero* z);
 void Sonic_TriggerDeath(struct Zero* z);
 
 // Sonic Advance 1 HUD & Pause Menu (src/sonic/sonic_hud.c)

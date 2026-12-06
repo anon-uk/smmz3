@@ -15,6 +15,11 @@ extern const struct Graphic gSonicGraphicHeader_RING[];
 extern const struct MetaspriteHeader gSonicMetaSprite_RING[];
 extern const struct Graphic gSonicGraphicHeader_RINGBOX[];
 extern const struct MetaspriteHeader gSonicMetaSprite_RINGBOX[];
+extern const u16 gSonicItemPalette[16];
+extern const struct Graphic gSonicItemIconGfx[];
+extern const struct Graphic* const gSonicShieldGfx[6];
+extern const struct Graphic* const gSonicInvincGfx[6];
+extern const struct MetaspriteHeader gSonicAuraMetaSprite[];
 
 // SA1 Sound Effect headers (src/sonic/sonic_sfx.s)
 struct SongHeader;
@@ -31,6 +36,9 @@ extern struct MusicPlayerInfo gMPlayInfo_09;
 static u8 sRingVramFrame;
 static u8 sRingBoxVramLoaded;
 static struct Sprite sRingBoxSprites[10];
+static struct Sprite sAuraSprite;
+static Coords32 sAuraCoord;
+static u8 sAuraVramFrame;
 
 // ============================================================================
 // Authentic Sonic Advance 1 Sound Effect Playback (via MMZ3's m4a engine)
@@ -74,6 +82,9 @@ void Sonic_ResetStageObjects(void) {
   gSonic.regenTimer = 0;
   gSonic.airActionDouble = FALSE;
   sRingBoxVramLoaded = 0;
+  sAuraVramFrame = 0;
+  gSonic.itemShield = FALSE;
+  gSonic.invincTimer = 0;
   for (i = 0; i < SONIC_MAX_SCATTER_RINGS; i++) {
     gSonic.scatteredRings[i].active = FALSE;
   }
@@ -392,6 +403,84 @@ void Sonic_UpdateScatteredRings(struct Zero* z) {
 // - Breakable by Jump/Spin, Roll, Spin Dash, Somersault, Slide, Air Dash, Homing
 // - Bounces Sonic upward if broken from midair + spawns rising Ring icon + 10 Rings!
 // ============================================================================
+enum { ITEMBOX_RINGS, ITEMBOX_SHIELD, ITEMBOX_INVINCIBLE, ITEMBOX_ONEUP };
+
+static void ensureItemPalette(void) {
+  CpuFastCopy(gSonicItemPalette, &gPaletteManager.buf[256 + SONIC_ITEM_PAL_ID * 16], 32);
+}
+
+static void openItemBox(struct Zero* z, u8 type, Coords32* c) {
+  switch (type) {
+    case ITEMBOX_RINGS:
+      spawnRingBoxPopup(c);
+      Sonic_AddRings(z, 10);
+      break;
+    case ITEMBOX_SHIELD:
+      gSonic.itemShield = TRUE;
+      Sonic_PlaySfx(SONIC_SFX_SHIELD);
+      break;
+    case ITEMBOX_INVINCIBLE:
+      gSonic.invincTimer = SONIC_INVINC_FRAMES;
+      Sonic_PlaySfx(SONIC_SFX_ITEM_BOX);
+      break;
+    default:
+      if ((gScore.total != NULL) && (gScore.total->extraLife < 99)) {
+        gScore.total->extraLife++;
+      }
+      Sonic_PlaySfx(SONIC_SFX_ITEM_BOX);
+      break;
+  }
+}
+
+// Shield bubble / invincibility sparkles around Sonic (invincibility shows over the shield)
+void Sonic_UpdateAura(struct Zero* z) {
+  const struct Graphic* const* frames;
+  u8 key;
+  u8 frame;
+
+  if (gSonic.invincTimer > 0) {
+    gSonic.invincTimer--;
+  }
+  if ((z == NULL) || (gSonic.state == SM_DEAD)) {
+    return;
+  }
+  if (gSonic.invincTimer > 0) {
+    frames = gSonicInvincGfx;
+    key = 0x10;
+    if ((gSonic.invincTimer < 120) && (gSonic.invincTimer & 4)) {
+      return;  // blink out at the end
+    }
+  } else if (gSonic.itemShield) {
+    frames = gSonicShieldGfx;
+    key = 0x00;
+    if (gSonic.stageTimerFrames & 1) {
+      return;  // the bubble is opaque: flicker it so Sonic shows through
+    }
+  } else {
+    return;
+  }
+  frame = (gSonic.stageTimerFrames / 3) % 6;
+  key |= frame;
+  ensureItemPalette();
+  if (sAuraVramFrame != (u8)(key + 1)) {
+    sAuraVramFrame = (u8)(key + 1);
+    RequestGraphicTransfer((void*)frames[frame], (void*)(SONIC_AURA_VRAM_TILE * 32 + 0x10000));
+  }
+  // The sprite keeps a pointer to its position, so it must outlive this call
+  sAuraCoord = (z->s).coord;
+  sAuraCoord.y -= PIXEL(16);
+  InitNonAffineSprite(&sAuraSprite, (struct MetaspriteHeader*)gSonicAuraMetaSprite, &sAuraCoord);
+  sAuraSprite.spriteIdx = 0;
+  sAuraSprite.oam.tileNum = SONIC_AURA_VRAM_TILE;
+  sAuraSprite.oam.paletteNum = SONIC_ITEM_PAL_ID;
+  sAuraSprite.oam.priority = 1;
+  sAuraSprite.xflip = FALSE;
+  sAuraSprite.yflip = FALSE;
+  if (gStageRun.renderer != NULL) {
+    Renderer_SendTask(gStageRun.renderer, (void*)&sAuraSprite, 1, 8);
+  }
+}
+
 void Sonic_UpdateRingBoxes(struct Zero* z) {
   struct EntityHeader* h = gPickupHeaderPtr;
   struct Entity* e;
@@ -416,8 +505,12 @@ void Sonic_UpdateRingBoxes(struct Zero* z) {
     if (p->id != 0) {
       continue;
     }
+    // Item boxes: life energy S/M/L become ring / shield / invincibility boxes,
+    // the extra life a 1-UP box
     itemID = p->work[0];
-    if (itemID > 2) {
+    if (itemID == 5) {
+      itemID = ITEMBOX_ONEUP;
+    } else if (itemID > 2) {
       continue;
     }
 
@@ -427,8 +520,8 @@ void Sonic_UpdateRingBoxes(struct Zero* z) {
 
     InitNonAffineSprite(&sRingBoxSprites[sprIdx], (struct MetaspriteHeader*)gSonicMetaSprite_RINGBOX, &p->coord);
     sRingBoxSprites[sprIdx].spriteIdx = 0;
-    sRingBoxSprites[sprIdx].oam.tileNum = SONIC_RINGBOX_VRAM_TILE;
-    sRingBoxSprites[sprIdx].oam.paletteNum = SONIC_RING_PAL_ID;
+    sRingBoxSprites[sprIdx].oam.tileNum = SONIC_ITEM_VRAM_TILE + itemID * 4;
+    sRingBoxSprites[sprIdx].oam.paletteNum = SONIC_ITEM_PAL_ID;
     sRingBoxSprites[sprIdx].oam.priority = 1;
     sRingBoxSprites[sprIdx].xflip = FALSE;
     sRingBoxSprites[sprIdx].yflip = FALSE;
@@ -455,8 +548,7 @@ void Sonic_UpdateRingBoxes(struct Zero* z) {
     if ((dx < PIXEL(16)) && (dy < PIXEL(20))) {
       if (Sonic_IsAttacking()) {
         // Break the Ring Box cleanly via ENTITY_DIE (MapItem_Die calls EXIT_BODY + DeleteEntity)!
-        spawnRingBoxPopup(&p->coord);
-        Sonic_AddRings(z, 10);
+        openItemBox(z, itemID, &p->coord);
         PlaySound(SE_ZAKO_STUN);
         SET_ITEM_ROUTINE(p, ENTITY_DIE);
 
@@ -488,10 +580,11 @@ void Sonic_UpdateRingBoxes(struct Zero* z) {
 
   if (anyBox) {
     ensureRingPalette();
+    ensureItemPalette();
     // Re-upload now and then: menus and cutscenes can overwrite these OBJ tiles
     if (!sRingBoxVramLoaded || ((gSonic.stageTimerFrames & 63) == 0)) {
       sRingBoxVramLoaded = 1;
-      RequestGraphicTransfer((void*)&gSonicGraphicHeader_RINGBOX[0], (void*)(SONIC_RINGBOX_VRAM_TILE * 32 + 0x10000));
+      RequestGraphicTransfer((void*)&gSonicItemIconGfx[0], (void*)(SONIC_ITEM_VRAM_TILE * 32 + 0x10000));
     }
   }
 }
@@ -501,6 +594,18 @@ void Sonic_UpdateRingBoxes(struct Zero* z) {
 // ============================================================================
 void Sonic_TriggerHurt(struct Zero* z, bool8 hitFromRight) {
   if ((gSonic.invulnTimer > 0) || (gSonic.state == SM_HURT) || (gSonic.state == SM_DEAD)) {
+    return;
+  }
+  if (gSonic.invincTimer > 0) {
+    return;
+  }
+  if (gSonic.itemShield) {
+    // Item box shield: pops instead of costing rings
+    gSonic.itemShield = FALSE;
+    gSonic.invulnTimer = SONIC_INVULN_FRAMES;
+    (z->body).hp = GetMaxHP(z);
+    (z->body).invincibleTime = SONIC_INVULN_FRAMES;
+    Sonic_PlaySfx(SONIC_SFX_RINGS_LOST);
     return;
   }
   if (Sonic_OrbitShieldBlock(z)) {

@@ -209,8 +209,11 @@ bool8 Sonic_SpikeHit(struct Zero* z) {
   if ((gSonic.state == SM_DEAD) || (gSonic.state == SM_HURT) || (gSonic.invulnTimer > 0)) {
     return TRUE;
   }
-  // Spikes and lava are a normal hit while Sonic holds rings
-  if (gSonic.rings > 0) {
+  if (gSonic.invincTimer > 0) {
+    return TRUE;
+  }
+  // Spikes and lava are a normal hit while Sonic holds rings or a shield
+  if ((gSonic.rings > 0) || gSonic.itemShield) {
     Sonic_TriggerHurt(z, !gSonic.facingLeft);
     return TRUE;
   }
