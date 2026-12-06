@@ -1065,9 +1065,15 @@ _08024A70: .4byte gEnStringData\n\
 // The vanilla number printer, moved out of the way; the Damage row also draws
 // Sonic's ring row (rings held at clear, rings lost) on the free row 13.
 #define SONIC_GLYPH_TILE 0xD5  // 8 tiles unused by the result screen: R I N G S L O T
+#define SONIC_DIGIT_TILE 0x175  // 10 more unused tiles: 0..9 on the panel colour
 extern const u32 gSonicResultGlyphs[8 * 8];
+extern const u32 gSonicResultDigits[10 * 8];
 
 SONIC_TRAMPOLINE_LOCAL(printNumOnResultScreen, SonicPatch_printNumOnResultScreen, 0xe0);
+SONIC_PATCH static void sonicPutTiles(u16* m, u8 n, u8 x8) {
+  RequestBgMapTransfer(m, (void*)SCREEN_BASE(1) + (13 * 32 + x8) * 2, n * 2);
+}
+
 SONIC_PATCH static void sonicPutLabel(u32 letters, u8 n, u8 x8) {
   u16* m = Malloc(n * 2);
   u8 i;
@@ -1075,17 +1081,31 @@ SONIC_PATCH static void sonicPutLabel(u32 letters, u8 n, u8 x8) {
   for (i = 0; i < n; i++) {
     m[i] = TILE_PAL(5) | (SONIC_GLYPH_TILE + ((letters >> (i * 4)) & 0xF));
   }
-  RequestBgMapTransfer(m, (void*)SCREEN_BASE(1) + (13 * 32 + x8) * 2, n * 2);
+  sonicPutTiles(m, n, x8);
+}
+
+// Three digits ending at column x8, leading zeros blank
+SONIC_PATCH static void sonicPutNumber(u32 n, u8 x8) {
+  u16* m = Malloc(3 * 2);
+  s32 i;
+  if (m == NULL) return;
+  for (i = 2; i >= 0; i--) {
+    m[i] = ((n == 0) && (i != 2)) ? (TILE_PAL(3) | 0x029) : (TILE_PAL(5) | (SONIC_DIGIT_TILE + (n % 10)));
+    n /= 10;
+  }
+  sonicPutTiles(m, 3, x8 - 2);
 }
 
 SONIC_PATCH void SonicPatch_printNumOnResultScreen(s32 n, u8 x8, u8 y8) {
   printNumOrig(n, x8, y8);
   if ((x8 == 0x11) && (y8 == 5)) {
-    CpuFastCopy(gSonicResultGlyphs, (void*)(VRAM + (u32)CHAR_BASE(1) + SONIC_GLYPH_TILE * 32), sizeof(gSonicResultGlyphs));
-    sonicPutLabel(0x43210, 5, 3);   // RINGS
-    sonicPutLabel(0x7465, 4, 14);   // LOST
-    printNumOrig(gSonic.clearRings, 11, 13);
-    printNumOrig(gSonic.ringsLost, 21, 13);
+    void* chr = (void*)(VRAM + (u32)CHAR_BASE(1));
+    CpuFastCopy(gSonicResultGlyphs, chr + SONIC_GLYPH_TILE * 32, sizeof(gSonicResultGlyphs));
+    CpuFastCopy(gSonicResultDigits, chr + SONIC_DIGIT_TILE * 32, sizeof(gSonicResultDigits));
+    sonicPutLabel(0x43210, 5, 3);  // RINGS
+    sonicPutLabel(0x7465, 4, 14);  // LOST
+    sonicPutNumber(gSonic.clearRings, 11);
+    sonicPutNumber(gSonic.ringsLost, 21);
   }
 }
 
