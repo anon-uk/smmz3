@@ -212,7 +212,14 @@ SONIC_PATCH void SonicPatch_Zero_Update(struct Zero* z) {
       s32 y1 = (z->s).coord.y;
       s32 y2 = y1 - gZeroRanges[z->posture].h - PIXEL(8);
       if (((z->border).bottom < y2) || (IsVoidSpace((z->s).coord.x, y1) && IsVoidSpace((z->s).coord.x, y2))) {
-        Sonic_TriggerDeath(z);
+        metatile_attr_t attr = GetGroundMetatileAttr((z->s).coord.x, (z->s).coord.y - PIXEL(30));
+        // Biraid / Birleaf lift Sonic out of pits (not antlion sand), as in vanilla
+        if (!(attr & MTATTR_ANTTRAP) && ((SATELITE_1 == ELF_BIRAID) || (SATELITE_1 == ELF_BIRLEAF) || (SATELITE_2 == ELF_BIRAID) || (SATELITE_2 == ELF_BIRLEAF))) {
+          (z->s).mode[1] = ZERO_FLOAT;
+          (z->s).mode[2] = 0;
+        } else {
+          Sonic_TriggerDeath(z);
+        }
       }
     }
   }

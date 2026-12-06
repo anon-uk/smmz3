@@ -218,6 +218,7 @@ void Sonic_SpawnDroppedRings(Coords32* coord, u8 count);
 void Sonic_UpdateScatteredRings(struct Zero* z);
 void Sonic_UpdateRingBoxes(struct Zero* z);
 void Sonic_TriggerHurt(struct Zero* z, bool8 hitFromRight);
+bool8 Sonic_QuickFeet(struct Zero* z);
 void Sonic_TriggerDeath(struct Zero* z);
 
 // Sonic Advance 1 HUD & Pause Menu (src/sonic/sonic_hud.c)

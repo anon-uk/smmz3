@@ -21,6 +21,9 @@
 // Cyber Elves: Sonic's HP is always full, so healing (life pickups, healing
 // elves, Sub Tanks) gives rings instead, and max-HP elves (Nurse, Martina)
 // raise the starting rings.
+// Other elves: Putite (spikes never kill), Balette (top speed), Kwappa (lighter
+// gravity), Gambul (no knockback), Mailla/Miulla (half ring loss), Biraid/
+// Birleaf (lift out of pits, in zero.c), Maya (vanilla ladder code).
 // EX Skills (equipped in the menu) unlock Sonic upgrades:
 //   Laser Shot: Thunder Jump + ring magnet   Burst Shot: Fire Boost   Blizzard Arrow: Ice Stomp
 //   V-Shot: +50% homing range                Gale Attack: +25% top speed
@@ -31,6 +34,7 @@
 // Rank: each hit adds mission damage; rings held at clear refund it (see sonic.h).
 
 #include "sonic.h"
+#include "constants/cyberelf.h"
 
 #include "global.h"
 #include "definition.h"
@@ -124,6 +128,11 @@ bool8 Sonic_ConsumeAirAction(struct Zero* z) {
   return FALSE;
 }
 
+// Quick foot chip or Balette (cheetah elf): higher top speed
+bool8 Sonic_QuickFeet(struct Zero* z) {
+  return Sonic_HasFoot(z, FOOT_CHIP_QUICK) || IsElfUsed(z, ELF_BALETTE);
+}
+
 bool8 Sonic_RingMagnet(struct Zero* z) {
   return Sonic_HasBody(z, BODY_CHIP_THUNDER);
 }
@@ -205,7 +214,7 @@ bool8 Sonic_SpikeHit(struct Zero* z) {
     return TRUE;
   }
   // With no rings they kill, unless the Spike chip is equipped
-  if (!Sonic_HasFoot(z, FOOT_CHIP_SPIKE)) {
+  if (!Sonic_HasFoot(z, FOOT_CHIP_SPIKE) && !IsElfUsed(z, ELF_PUTITE)) {
     return FALSE;
   }
   AddMissionDamage(SONIC_RANK_HIT_DAMAGE);

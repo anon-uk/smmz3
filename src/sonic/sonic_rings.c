@@ -1,4 +1,5 @@
 #include "sonic.h"
+#include "constants/cyberelf.h"
 #include "constants/armor.h"
 
 #include "gfx.h"
@@ -142,6 +143,10 @@ void Sonic_ScatterRings(struct Zero* z) {
   // lots of rings don't lose all of them on a single hit!
   if (count > SONIC_MAX_SCATTER_RINGS) {
     count = SONIC_MAX_SCATTER_RINGS;
+  }
+  // Mailla / Miulla (damage down): a hit costs at most half as many rings
+  if ((IsElfUsed(z, ELF_MAILLA) || IsElfUsed(z, ELF_MIULLA)) && (count > SONIC_MAX_SCATTER_RINGS / 2)) {
+    count = SONIC_MAX_SCATTER_RINGS / 2;
   }
   gSonic.rings -= (u16)count;
 
@@ -501,7 +506,7 @@ void Sonic_TriggerHurt(struct Zero* z, bool8 hitFromRight) {
     return;
   }
 
-  if ((gSonic.rings > 0) && ((z->unk_b4).status.body == BODY_CHIP_ABSORBER)) {
+  if ((gSonic.rings > 0) && (((z->unk_b4).status.body == BODY_CHIP_ABSORBER) || IsElfUsed(z, ELF_GAMBUL))) {
     // Absorber body chip: lose the rings but keep going (no knockback)
     Sonic_ScatterRings(z);
     AddMissionDamage(SONIC_RANK_HIT_DAMAGE);

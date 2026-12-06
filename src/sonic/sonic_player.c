@@ -1,4 +1,5 @@
 #include "sonic.h"
+#include "constants/cyberelf.h"
 #include "constants/armor.h"
 #include "constants/exskill.h"
 
@@ -696,7 +697,7 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
     fric = 0x0004;
   }
 
-  if (Sonic_HasFoot(z, FOOT_CHIP_QUICK)) {
+  if (Sonic_QuickFeet(z)) {
     maxSpd += maxSpd >> 2;
     accel += accel >> 1;
   }
@@ -992,7 +993,7 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
   const struct Rect* range;
   s32 grav = isUnderwater(z) ? SONIC_GRAVITY_UW : SONIC_GRAVITY;
   s32 airAccel = isUnderwater(z) ? (SONIC_AIR_ACCEL >> 1) : SONIC_AIR_ACCEL;
-  s32 maxAirX = isUnderwater(z) ? 0x0300 : (Sonic_HasFoot(z, FOOT_CHIP_QUICK) ? (SONIC_MAX_SPEED + (SONIC_MAX_SPEED >> 2)) : SONIC_MAX_SPEED);
+  s32 maxAirX = isUnderwater(z) ? 0x0300 : (Sonic_QuickFeet(z) ? (SONIC_MAX_SPEED + (SONIC_MAX_SPEED >> 2)) : SONIC_MAX_SPEED);
   s32 jumpCut = isUnderwater(z) ? SONIC_JUMP_CUT_UW : SONIC_JUMP_CUT;
   metatile_attr_t floorAttr;
   metatile_attr_t wallAttr;
@@ -1002,6 +1003,10 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
   bool8 jumpPressed = (pressed & A_BUTTON) != 0;
   bool8 jumpHeld = (held & A_BUTTON) != 0;
   bool8 airDashPressed = (pressed & (B_BUTTON | R_BUTTON)) != 0;
+
+  if (IsElfUsed(z, ELF_KWAPPA)) {
+    grav -= grav >> 2;  // Kwappa: floatier jumps
+  }
 
   // 1. Hurt Knockback Arc
   if (gSonic.state == SM_HURT) {
