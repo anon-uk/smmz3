@@ -221,15 +221,15 @@
 220	I give\nSonic a\npile of\nrings！
 221	I give\nSonic a\npile of\nrings！
 222	I give\nSonic a\npile of\nrings！
-223	Damage down.\nBullets into\n1 vitality.
-224	Damage down.\nBullets into\n1 vitality.
+223	Zero only.\nNo effect\non Sonic.
+224	Zero only.\nNo effect\non Sonic.
 225	I drop\nrings\naround you！
 226	I drop\nrings\naround you！
 227	I'll make\ndeadly traps\nnon-lethal.
-228	I can make\nyou run\nfaster！
-229	I can boost\nyour speed\nup ladders！
-230	I'll help\nyou defy\ngravity！
-231	You won't\nslide back\nfrom hits！
+228	Zero only.\nNo effect\non Sonic.
+229	Zero only.\nNo effect\non Sonic.
+230	Zero only.\nNo effect\non Sonic.
+231	Zero only.\nNo effect\non Sonic.
 232	I save you\nif you fall\ndown a pit！
 233	I won't let\nyou fall\ndown pits！
 234	I cling to\nand stop\ncertain\nenemies.
@@ -288,8 +288,8 @@
 287	I give\nSonic a pile\nof rings\nand a tank！
 288	I give\nSonic a pile\nof rings\nand a tank！
 289	I give\nSonic a pile\nof rings\nand a tank！
-290	Damage down.\nBullets into\n2 vitality.
-291	Damage down.\nBullets into\n2 vitality.
+290	Zero only.\nNo effect\non Sonic.
+291	Zero only.\nNo effect\non Sonic.
 292	I drop\nrings\nfaster！
 293	I drop\nrings\nfaster！
 294	I'll shoot\nyour enemies\nto help you！
