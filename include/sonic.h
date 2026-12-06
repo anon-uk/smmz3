@@ -129,6 +129,7 @@ enum SonicAnimId {
   SONIC_ANIM_LOOKUP,     // holding Up while standing
   SONIC_ANIM_SPECIAL_C,  // Knuckles glide landing slide, Amy hammer jump
   SONIC_ANIM_SPECIAL_D,  // Knuckles uppercut, Amy dive
+  SONIC_ANIM_SPECIAL_E,  // Knuckles holding still on a wall
   SONIC_ANIM_COUNT,
 };
 

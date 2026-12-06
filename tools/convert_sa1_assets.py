@@ -212,8 +212,9 @@ def convert_animation(name, anim_id, frame_indices, durations, loop=True, center
         sidx = fidx_to_sheet[fi]
         dur = durations[step_i] if step_i < len(durations) else durations[-1]
         lines.append(f"\t.byte {sidx}, {dur}")
-    if loop:
-        lines.append("\t.byte 0, 254 @ AC_GOTO 0")
+    if loop is not False and loop is not None:
+        target = 0 if loop is True else loop
+        lines.append(f"\t.byte {target}, 254 @ AC_GOTO {target}")
     else:
         lines.append("\t.byte 0, 255 @ AC_TERMINATOR")
     lines.append(".balign 4, 0")

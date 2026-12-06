@@ -93,6 +93,7 @@ static const struct Graphic* const sSonicGraphics[SONIC_ANIM_COUNT] = {
   gSonicGraphicHeader_LOOKUP,
   gSonicGraphicHeader_SPIN,
   gSonicGraphicHeader_SPIN,
+  gSonicGraphicHeader_SPIN,
 };
 
 static const struct MetaspriteHeader* const sSonicMetasprites[SONIC_ANIM_COUNT] = {
@@ -117,6 +118,7 @@ static const struct MetaspriteHeader* const sSonicMetasprites[SONIC_ANIM_COUNT] 
   gSonicMetaSprite_LOOKUP,
   gSonicMetaSprite_SPIN,
   gSonicMetaSprite_SPIN,
+  gSonicMetaSprite_SPIN,
 };
 
 static const AnimCmd* const* const sSonicAnimSeqs[SONIC_ANIM_COUNT] = {
@@ -139,6 +141,7 @@ static const AnimCmd* const* const sSonicAnimSeqs[SONIC_ANIM_COUNT] = {
   gSonicAnimSeq_AIRDASH,
   gSonicAnimSeq_SPIN,
   gSonicAnimSeq_LOOKUP,
+  gSonicAnimSeq_SPIN,
   gSonicAnimSeq_SPIN,
   gSonicAnimSeq_SPIN,
 };
@@ -377,7 +380,7 @@ static const struct Collision* chipAttack(struct Zero* z, const struct Collision
 void Sonic_ApplyAttackHitbox(struct Zero* z) {
   if ((gSonic.state == SM_INSTASHIELD) || (gSonic.state == SM_SWIRL) || ((gSonic.state == SM_FLY) && gSonic.thunderFlight)) {
     const struct Collision* c = chipAttack(z, sSonicInstaShieldCollision, 1);
-    if (Sonic_HasEx(z, EXSKILL_ID_SWEEP)) {
+    if (Sonic_HasEx(z, EXSKILL_ID_SWEEP) || ((gSonic.character == CHAR_AMY) && Sonic_HasEx(z, EXSKILL_ID_VSHOT))) {
       // Crawl Shield: bigger Insta-Shield
       gSonic.attackCol[0].range.w += gSonic.attackCol[0].range.w >> 1;
       gSonic.attackCol[0].range.h += gSonic.attackCol[0].range.h >> 1;
@@ -888,7 +891,8 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
         startUppercut(z);
         return;
       }
-      if (gSonic.comboStep < 2) {
+      if ((gSonic.comboStep < 2) ||
+          ((gSonic.character == CHAR_AMY) && (gSonic.comboStep < 3) && Sonic_HasEx(z, EXSKILL_ID_THOUSAND))) {
         gSonic.comboStep++;
         gSonic.state = (gSonic.character == CHAR_KNUCKLES) ? SM_SLIDE : SM_SOMERSAULT;
         gSonic.actionTimer = (gSonic.character == CHAR_KNUCKLES) ? SONIC_PUNCH_TIME : SONIC_HAMMER_TIME;
@@ -965,6 +969,10 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
 
   // 4. Crouching State
   if (gSonic.state == SM_CROUCH) {
+    if (atkPressed && (gSonic.character == CHAR_AMY)) {
+      startHammerJump(z, FALSE);  // Down+B: she is crouching by then
+      return;
+    }
     if (jumpPressed && (gSonic.character == CHAR_AMY)) {
       startLeap(z);
       return;
@@ -1025,7 +1033,10 @@ static void updateGround(struct Zero* z, u16 held, u16 pressed) {
         break;
       case CHAR_KNUCKLES:  // SA1 sub_8048ADC: a dashing punch, +3.0
         gSonic.actionTimer = SONIC_PUNCH_TIME;
-        gSonic.groundSpeed += gSonic.facingLeft ? -0x0300 : 0x0300;
+        {
+          s32 dash = Sonic_HasEx(z, EXSKILL_ID_VSHOT) ? 0x0480 : 0x0300;  // V-Shot: a longer dashing punch
+          gSonic.groundSpeed += gSonic.facingLeft ? -dash : dash;
+        }
         break;
       case CHAR_AMY:
         gSonic.actionTimer = SONIC_HAMMER_TIME;
@@ -1284,7 +1295,9 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
   // runs out he can no longer flap and sinks tired.
   gSonic.thunderFlight = (gSonic.state == SM_FLY) && Sonic_HasBody(z, BODY_CHIP_THUNDER);
   if (gSonic.state == SM_FLY) {
-    if (((gSonic.hudFlashFrame & 1) != 0) && (gSonic.actionTimer > 0)) {
+    // V-Shot: the flight time ticks every third frame instead (12 seconds)
+    if ((Sonic_HasEx(z, EXSKILL_ID_VSHOT) ? ((gSonic.hudFlashFrame % 3) == 0) : ((gSonic.hudFlashFrame & 1) != 0)) &&
+        (gSonic.actionTimer > 0)) {
       gSonic.actionTimer--;
     }
     if (gSonic.comboStep != 1) {
@@ -1300,6 +1313,11 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
         Sonic_PlaySfx(SONIC_SFX_TAIL_SWIPE);
       }
       (z->s).d.y += SONIC_FLY_GRAVITY;
+    }
+    if (Sonic_HasEx(z, EXSKILL_ID_THOUSAND)) {
+      // Thousand Slash: faster flight
+      maxAirX += maxAirX >> 1;
+      airAccel <<= 1;
     }
     if (left && !right) {
       gSonic.facingLeft = TRUE;
@@ -1330,7 +1348,7 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
       if (speed < SONIC_GLIDE_START) {
         speed += 0x0006;
       } else if ((speed < SONIC_GLIDE_SPEED_MAX) && ((turn == 0) || (turn == SONIC_GLIDE_TURN))) {
-        speed += 0x0003;
+        speed += Sonic_HasEx(z, EXSKILL_ID_THOUSAND) ? 0x0006 : 0x0003;  // Thousand Slash: twice the pick-up
       }
       gSonic.groundSpeed = speed;
       gSonic.actionTimer = turn;
@@ -1362,8 +1380,9 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
       (z->s).d.y = -0x0300;
       gSonic.state = SM_FALL;
     } else {
+      s32 climb = Sonic_HasEx(z, EXSKILL_ID_THOUSAND) ? (SONIC_CLIMB_SPEED * 2) : SONIC_CLIMB_SPEED;  // Thousand Slash
       (z->s).d.x = gSonic.facingLeft ? -0x0020 : 0x0020;  // stay pressed against the wall
-      (z->s).d.y = (held & DPAD_UP) ? -SONIC_CLIMB_SPEED : ((held & DPAD_DOWN) ? SONIC_CLIMB_SPEED : 0);
+      (z->s).d.y = (held & DPAD_UP) ? -climb : ((held & DPAD_DOWN) ? climb : 0);
     }
     goto apply_air_motion;
   }
@@ -1666,7 +1685,7 @@ static void syncSonicAnimation(struct Zero* z) {
     case SM_UPPERCUT:    Sonic_SetAnim(z, SONIC_ANIM_SPECIAL_D); break;
     case SM_LEAP:        Sonic_SetAnim(z, (gSonic.comboStep == 1) ? SONIC_ANIM_SPECIAL_D : SONIC_ANIM_SPINDASH); break;
     case SM_GLIDE:       Sonic_SetAnim(z, SONIC_ANIM_SPECIAL_A); break;
-    case SM_CLIMB:       Sonic_SetAnim(z, SONIC_ANIM_SPECIAL_B); break;
+    case SM_CLIMB:       Sonic_SetAnim(z, ((z->s).d.y == 0) ? SONIC_ANIM_SPECIAL_E : SONIC_ANIM_SPECIAL_B); break;
     case SM_FALL:        Sonic_SetAnim(z, SONIC_ANIM_FALL); break;
     case SM_SOMERSAULT:  Sonic_SetAnim(z, SONIC_ANIM_SOMERSAULT); break;
     case SM_SLIDE:       Sonic_SetAnim(z, SONIC_ANIM_SLIDE); break;

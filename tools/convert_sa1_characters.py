@@ -15,38 +15,46 @@ import os
 import convert_sa1_assets as sa1
 from PIL import Image
 
+import sa1_anim_scripts
+
 # Slot order of enum SonicAnimId
 SLOTS = ["IDLE", "WALK", "RUN", "SPIN", "SPINDASH", "BRAKE", "CROUCH", "FALL", "SOMERSAULT",
          "SLIDE", "AIRDASH", "HURT", "DEAD", "WALL", "DOOR", "RING", "SPECIAL_A", "SPECIAL_B", "LOOKUP", "SPECIAL_C",
-         "SPECIAL_D"]
+         "SPECIAL_D", "SPECIAL_E"]
 
-# Offsets from the character's first SA1 animation. SA1 shares the common ones
-# (walk 4, run 5, spin 8, ...); the rest are each character's own moves.
-COMMON = {"IDLE": 0, "WALK": 4, "RUN": 5, "SPIN": 8, "SPINDASH": 18, "BRAKE": 9, "CROUCH": 3, "LOOKUP": 2, "SPECIAL_C": 8, "SPECIAL_D": 8,
-          "FALL": 10, "HURT": 17, "DEAD": 21, "WALL": 37, "DOOR": 25}
+# Each slot plays SA1 animation (first anim + offset) variant(s) exactly as SA1's script does
+# (src/data/sa1/animations/animations.c: frame order, durations and loop point).
+# A value is an offset, or (offset, [variants]) to play several variants one after another.
+# SA1 shares the common offsets between characters.
+COMMON = {"IDLE": 0, "WALK": 4, "RUN": 5, "SPIN": 8, "SPINDASH": 18, "BRAKE": 9, "CROUCH": 3, "LOOKUP": 2,
+          "FALL": (10, [2]), "HURT": 17, "DEAD": 21, "WALL": 37, "DOOR": 25,
+          "SPECIAL_C": 8, "SPECIAL_D": 8, "SPECIAL_E": 8}
 CHARACTERS = [
-    # name, first anim, slot overrides: SOMERSAULT/SLIDE = ground attack,
-    # AIRDASH = air attack, Amy's SPINDASH = leap (her roll), SPECIAL_A/B = special move (fly/tired, glide/climb, hammer)
-    # (an offset may be (offset, [frames]) to use only some frames)
-    ("Tails", 99, {"CROUCH": (3, [0, 1]), "SOMERSAULT": 50, "SLIDE": 50, "AIRDASH": 46, "SPECIAL_A": 46,
-                   "SPECIAL_B": 48}),
-    # Knuckles: punch, second punch, glide, climb, glide landing slide, uppercut (SA1 anim 250)
-    ("Knuckles", 199, {"SOMERSAULT": 50, "SLIDE": 64, "AIRDASH": 46, "SPECIAL_A": 46, "SPECIAL_B": 70,
-                       "SPECIAL_C": 63, "SPECIAL_D": 51}),
-    # Amy: hammer, leap (SA1 anim 374), air hammer, swirl, hammer jump, dive
+    # Tails: tail swipe (50), flight (46), tired flight (48)
+    ("Tails", 99, {"SOMERSAULT": 50, "SLIDE": 50, "AIRDASH": 46, "SPECIAL_A": 46, "SPECIAL_B": 48}),
+    # Knuckles: punch (50 v0), second punch (50 v1), glide (46), climbing (66 v0, still: v2),
+    # glide landing slide (61), uppercut (51 v0 + v1, SA1 anim 250)
+    ("Knuckles", 199, {"SOMERSAULT": 50, "SLIDE": (50, [1]), "AIRDASH": 46, "SPECIAL_A": 46, "SPECIAL_B": 66,
+                       "SPECIAL_C": 61, "SPECIAL_D": (51, [0, 1]), "SPECIAL_E": (66, [2])}),
+    # Amy: hammer (50), leap (76, SA1 anim 374), air hammer (55), hammer swirl (79), hammer jump (75),
+    # dive and belly slide (77)
     ("Amy", 298, {"SPINDASH": 76, "SOMERSAULT": 50, "SLIDE": 50, "AIRDASH": 55, "SPECIAL_A": 55, "SPECIAL_B": 79,
                   "SPECIAL_C": 75, "SPECIAL_D": 77}),
 ]
-# Default frame subsets, as Sonic's (SA1's spin also holds tail-only frames for Tails)
-FRAMES = {"SPIN": range(4), "FALL": range(8), "WALL": range(4)}
-NO_LOOP = {"BRAKE", "CROUCH", "LOOKUP", "SPECIAL_D", "SOMERSAULT", "SLIDE", "DEAD"}
 CENTERED = {"SPIN"}
-DURATION = {"IDLE": 8, "WALK": 5, "RUN": 3, "SPIN": 2, "SPINDASH": 2, "SOMERSAULT": 2, "SLIDE": 2, "AIRDASH": 3,
-            "SPECIAL_A": 3, "SPECIAL_B": 5, "HURT": 6, "DEAD": 5, "WALL": 6, "DOOR": 6}
+SCRIPTS = sa1_anim_scripts.load(os.path.join(sa1.SA2_REF, "src/data/sa1/animations/animations.c"))
 
 
-def frames(aid):
-    return len(glob.glob(os.path.join(sa1.TILES_DIR, "a%04d_f*.png" % aid)))
+def sequence(aid, variants):
+    """Frames, durations and loop step of SA1 animation `aid` playing `variants` in turn."""
+    fl, durs, loop = [], [], None
+    for v in variants:
+        var = SCRIPTS[aid][v]
+        if var["loop"] is not None:
+            loop = len(fl) + var["loop"]
+        fl += [f for f, _ in var["frames"]]
+        durs += [d for _, d in var["frames"]]
+    return fl, durs, loop
 
 
 def build(name, base, overrides):
@@ -62,18 +70,15 @@ def build(name, base, overrides):
         if slot == "RING":
             continue
         off = offs[slot]
-        off, fl = off if isinstance(off, tuple) else (off, FRAMES.get(slot))
+        off, variants = off if isinstance(off, tuple) else (off, [0])
         aid = base + off
-        n = frames(aid)
-        assert n, (name, slot, aid)
-        fl = [f for f in (fl or range(n)) if f < n]
-        key = (aid, tuple(fl))
+        key = (aid, tuple(variants))
         if key in built:
             labels[slot] = built[key]
             continue
-        label = "%s_%d" % (name, off) if fl == list(range(n)) else "%s_%d_%s" % (name, off, slot.lower())
-        text = sa1.convert_animation(label, aid, fl, [DURATION.get(slot, 4)],
-                                     loop=slot not in NO_LOOP, center_y=slot in CENTERED)
+        fl, durs, loop = sequence(aid, variants)
+        label = "%s_%d" % (name, off) + "".join("_v%d" % v for v in variants)
+        text = sa1.convert_animation(label, aid, fl, durs, loop=loop, center_y=slot in CENTERED)
         out.append(text.replace("gSonic", "gChar").replace("Sonic Animation", name + " Animation"))
         built[key] = label
         labels[slot] = label

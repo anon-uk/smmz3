@@ -40,7 +40,10 @@
 //   Split Heavens (Up+B)  Knuckles uppercuts at once, Amy hammer-jumps higher
 //   Sundering Fist  Amy lands in an attacking skid instead of a roll
 //   Throw Blade     Amy's leap is 25% faster
-// Homing upgrades (V-Shot, Thousand Slash) stay Sonic's: only he homes in.
+//   V-Shot          Tails flies 50% longer, Knuckles' dashing punch goes further,
+//                   Amy's air hammer and swirl reach further
+//   Thousand Slash  Tails flies faster, Knuckles glides and climbs faster,
+//                   Amy gets a third hammer swing
 
 #include "sonic.h"
 #include "constants/cyberelf.h"
