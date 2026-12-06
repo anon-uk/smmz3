@@ -210,9 +210,9 @@ static void drawInfoPage(void) {
     // Moves of each character, 5 rows
     static const char* const sMoves[CHAR_COUNT][5] = {
         {"A: JUMP / HOMING", "B: SOMERSAULT / AIRDASH", "DOWN+A: SPIN DASH", "  ON LADDER: DROP DOWN", "WALL: SLIDE + WALL JUMP"},
-        {"A: JUMP", "A IN AIR: FLY (A: FLAP)", "B: SPIN ATTACK", "DOWN+A: SPIN DASH", "WALL: SLIDE + WALL JUMP"},
-        {"A: JUMP (LOWER)", "HOLD A IN AIR: GLIDE", "GLIDE INTO WALL: CLIMB", "  UP/DOWN: CLIMB  A: JUMP", "B: PUNCH  DOWN+A: SPIN DASH"},
-        {"A: JUMP", "A IN AIR: HAMMER SPIN", "B: HAMMER", "DOWN+A: LEAP", "WALL: SLIDE + WALL JUMP"},
+        {"A: JUMP", "A IN AIR: FLY (A: FLAP)", "B: TAIL SWIPE", "DOWN+A: SPIN DASH", "WALL: SLIDE + WALL JUMP"},
+        {"HOLD A IN AIR: GLIDE", "  LAND HOLDING A: SLIDE", "GLIDE INTO WALL: CLIMB", "B,B,B: PUNCH,PUNCH,UPPERCUT", "DOWN+A: SPIN DASH"},
+        {"B: HAMMER (B AGAIN: 2ND)", "DOWN+B: HAMMER JUMP", "B IN AIR: HAMMER SPIN", "  DOWN+B IN AIR: SWIRL", "DOWN+A: LEAP (B: DIVE)"},
     };
     const char* const* m = sMoves[(gSonic.character < CHAR_COUNT) ? gSonic.character : 0];
     for (i = 0; i < 5; i++) {

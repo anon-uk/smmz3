@@ -54,6 +54,22 @@ struct GameState;
 
 #define SONIC_AIRDASH_TIME     16
 #define SONIC_INSTASHIELD_TIME 10
+// SA1 character moves (src/game/sa1/stage/player_*.c in SAT-R/sa2)
+#define SONIC_FLY_TIME        240     // Tails: ticks every other frame, so 8 seconds
+#define SONIC_FLY_LIFT        0x0018  // per frame while rising (up to 30 frames per flap)
+#define SONIC_FLY_LIFT_MIN   -0x00C0  // rising stops / a new flap needs vy >= -0.75
+#define SONIC_FLY_GRAVITY     0x0008
+#define SONIC_GLIDE_START     0x0300  // Knuckles
+#define SONIC_GLIDE_SPEED_MAX 0x1200
+#define SONIC_GLIDE_FALL      0x0080  // vertical speed eases to 0.5 by 24/256 per frame
+#define SONIC_GLIDE_TURN      64      // frames for a full 180 turn
+#define SONIC_GLIDE_SLIDE_DECEL 0x0018
+#define SONIC_CLIMB_SPEED     0x00C0
+#define SONIC_PUNCH_TIME      16
+#define SONIC_LEAP_SPEED      0x0400  // Amy
+#define SONIC_LEAP_VY        -0x0140
+#define SONIC_HAMMER_JUMP_VY -0x0600
+#define SONIC_HAMMER_TIME     30
 #define SONIC_SOMERSAULT_TIME  18
 #define SONIC_SLIDE_TIME       22
 
@@ -71,15 +87,6 @@ struct GameState;
 #define SONIC_INVINC_FRAMES       1200 // 20 seconds
 
 // Tails / Knuckles moves (Q8 subpixels per frame)
-#define SONIC_FLY_TIME      240     // 4 seconds of flight (actionTimer is a u8)
-#define SONIC_FLY_FLAP_VY   -0x0180
-#define SONIC_FLY_GRAVITY   0x0010
-#define SONIC_FLY_FALL_MAX  0x0100
-#define SONIC_GLIDE_START   0x0200
-#define SONIC_GLIDE_SPEED   0x0400
-#define SONIC_GLIDE_ACCEL   0x0008
-#define SONIC_GLIDE_FALL    0x0060
-#define SONIC_CLIMB_SPEED   0x0100
 
 // SA1 Sound Effect IDs (matching gSonicSfxHeaders in src/sonic/sonic_sfx.s)
 enum SonicSfxId {
@@ -120,6 +127,8 @@ enum SonicAnimId {
   SONIC_ANIM_SPECIAL_A,  // Tails fly, Knuckles glide, Amy air hammer
   SONIC_ANIM_SPECIAL_B,  // Tails tired, Knuckles climb
   SONIC_ANIM_LOOKUP,     // holding Up while standing
+  SONIC_ANIM_SPECIAL_C,  // Knuckles glide landing slide, Amy hammer jump
+  SONIC_ANIM_SPECIAL_D,  // Knuckles uppercut, Amy dive
   SONIC_ANIM_COUNT,
 };
 
@@ -155,6 +164,11 @@ enum SonicMoveState {
   SM_FLY,    // Tails: flight (actionTimer = flight time left)
   SM_GLIDE,  // Knuckles: glide while A is held
   SM_CLIMB,  // Knuckles: on a wall
+  SM_GROUND_SLIDE,  // Knuckles after a glide (A held) / Amy after a dive: slide along the ground
+  SM_UPPERCUT,      // Knuckles: third hit of the punch combo
+  SM_HAMMER_JUMP,   // Amy: Down+B, a high jump on the hammer
+  SM_LEAP,          // Amy: Down+A, her spin dash (comboStep 1 = diving after B)
+  SM_SWIRL,         // Amy: Down+B in the air, hammer swirl
 };
 
 struct ScatteredRing {
@@ -212,6 +226,7 @@ struct SonicState {
   u8 onRingBox;    // set by Sonic_UpdateRingBoxes while Sonic stands on a Ring Box
   u8 wroteXFlip;   // X_FLIP value Sonic_UpdateAnim wrote last frame (detects script facing changes)
   u8 menuInfo;  // Sonic page open inside the pause menu (SELECT)
+  bool8 comboQueued;  // B pressed again during a punch / hammer swing
   u32 menuSavedWin[4];  // gWindowRegBuffer while the Sonic page masks menu sprites
   u16 rings;
   u16 nextExtraLifeRings;

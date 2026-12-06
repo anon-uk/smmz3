@@ -17,11 +17,12 @@ from PIL import Image
 
 # Slot order of enum SonicAnimId
 SLOTS = ["IDLE", "WALK", "RUN", "SPIN", "SPINDASH", "BRAKE", "CROUCH", "FALL", "SOMERSAULT",
-         "SLIDE", "AIRDASH", "HURT", "DEAD", "WALL", "DOOR", "RING", "SPECIAL_A", "SPECIAL_B", "LOOKUP"]
+         "SLIDE", "AIRDASH", "HURT", "DEAD", "WALL", "DOOR", "RING", "SPECIAL_A", "SPECIAL_B", "LOOKUP", "SPECIAL_C",
+         "SPECIAL_D"]
 
 # Offsets from the character's first SA1 animation. SA1 shares the common ones
 # (walk 4, run 5, spin 8, ...); the rest are each character's own moves.
-COMMON = {"IDLE": 0, "WALK": 4, "RUN": 5, "SPIN": 8, "SPINDASH": 18, "BRAKE": 9, "CROUCH": 3, "LOOKUP": 2,
+COMMON = {"IDLE": 0, "WALK": 4, "RUN": 5, "SPIN": 8, "SPINDASH": 18, "BRAKE": 9, "CROUCH": 3, "LOOKUP": 2, "SPECIAL_C": 8, "SPECIAL_D": 8,
           "FALL": 10, "HURT": 17, "DEAD": 21, "WALL": 37, "DOOR": 25}
 CHARACTERS = [
     # name, first anim, slot overrides: SOMERSAULT/SLIDE = ground attack,
@@ -29,12 +30,16 @@ CHARACTERS = [
     # (an offset may be (offset, [frames]) to use only some frames)
     ("Tails", 99, {"CROUCH": (3, [0, 1]), "SOMERSAULT": 50, "SLIDE": 50, "AIRDASH": 46, "SPECIAL_A": 46,
                    "SPECIAL_B": 48}),
-    ("Knuckles", 199, {"SOMERSAULT": 50, "SLIDE": 50, "AIRDASH": 46, "SPECIAL_A": 46, "SPECIAL_B": 70}),
-    ("Amy", 298, {"SPINDASH": 76, "SOMERSAULT": 50, "SLIDE": 50, "AIRDASH": 55, "SPECIAL_A": 55, "SPECIAL_B": 55}),
+    # Knuckles: punch, second punch, glide, climb, glide landing slide, uppercut (SA1 anim 250)
+    ("Knuckles", 199, {"SOMERSAULT": 50, "SLIDE": 64, "AIRDASH": 46, "SPECIAL_A": 46, "SPECIAL_B": 70,
+                       "SPECIAL_C": 63, "SPECIAL_D": 51}),
+    # Amy: hammer, leap (SA1 anim 374), air hammer, swirl, hammer jump, dive
+    ("Amy", 298, {"SPINDASH": 76, "SOMERSAULT": 50, "SLIDE": 50, "AIRDASH": 55, "SPECIAL_A": 55, "SPECIAL_B": 79,
+                  "SPECIAL_C": 75, "SPECIAL_D": 77}),
 ]
 # Default frame subsets, as Sonic's (SA1's spin also holds tail-only frames for Tails)
 FRAMES = {"SPIN": range(4), "FALL": range(8), "WALL": range(4)}
-NO_LOOP = {"BRAKE", "CROUCH", "LOOKUP", "SOMERSAULT", "SLIDE", "DEAD"}
+NO_LOOP = {"BRAKE", "CROUCH", "LOOKUP", "SPECIAL_D", "SOMERSAULT", "SLIDE", "DEAD"}
 CENTERED = {"SPIN"}
 DURATION = {"IDLE": 8, "WALK": 5, "RUN": 3, "SPIN": 2, "SPINDASH": 2, "SOMERSAULT": 2, "SLIDE": 2, "AIRDASH": 3,
             "SPECIAL_A": 3, "SPECIAL_B": 5, "HURT": 6, "DEAD": 5, "WALL": 6, "DOOR": 6}
