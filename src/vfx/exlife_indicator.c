@@ -1,4 +1,6 @@
 #include "gfx.h"
+#include "sonic.h"
+#include "sonic_patch.h"
 #include "global.h"
 #include "renderer.h"
 #include "vfx.h"
@@ -7,7 +9,7 @@
 
 static void TaskCB_080be5d0(struct Sprite* s, struct DrawPivot* c);
 
-static void ExlifeIndicator_Init(struct Entity* p);
+void ExlifeIndicator_Init(struct Entity* p);  // vanilla-address trampoline, see sonic_patch.h
 static void ExlifeIndicator_Update(struct VFX* vfx);
 static void ExlifeIndicator_Die(struct Entity* p);
 
@@ -30,12 +32,19 @@ struct VFX* CreateExlifeIndicator(u8 extraLife) {
   return p;
 }
 
-static void ExlifeIndicator_Init(struct Entity* p) {
+SONIC_TRAMPOLINE_LOCAL(ExlifeIndicator_Init, SonicPatch_ExlifeIndicator_Init, 0x98);
+
+extern const u8* const gCharBannerIcons[CHAR_COUNT];
+
+SONIC_PATCH void SonicPatch_ExlifeIndicator_Init(struct Entity* p) {
   SetTaskCallback((void*)&p->spr, TaskCB_080be5d0);
   (p->spr).sprites = (struct MetaspriteHeader*)p;
   p->flags &= ~USE_COMMON_OAM_RENDERER;
   p->flags |= DISPLAY;
   LOAD_STATIC_GRAPHIC(SM060_EXLIFE_INDICATOR);
+  // The first four tiles are Zero's emblem: draw the current character's head instead
+  CpuFastCopy(gCharBannerIcons[(gSonic.character < CHAR_COUNT) ? gSonic.character : CHAR_SONIC],
+              (void*)((u32)OBJ_VRAM0 + wStaticGraphicTilenums[SM060_EXLIFE_INDICATOR] * 32), 4 * 32);
   (p->coord).x = PIXEL(0), (p->coord).y = PIXEL(148);
   SET_VFX_ROUTINE(p, ENTITY_UPDATE);
   p->work[2] = 0;

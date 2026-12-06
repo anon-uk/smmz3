@@ -9,6 +9,8 @@ convert_sa1_assets.py does for Sonic and writes src/sonic/char_portraits.s:
   gCharMenuPortraits[3]    36 tiles each, 6x6 row-major (pause menu panel)
   gCharMenuPortraitPals[3] 16 colours each
   gCharLifeIcons[3]        4 tiles each (TL, TR, BL, BR), vanilla HUD palette
+  gCharBannerIcons[4]      4 tiles each for Sonic, Tails, Knuckles and Amy: replaces Zero's emblem
+                           in the MISSION START "Zx1" (static motion 60, OBJ palette 14)
 """
 import os
 
@@ -18,7 +20,18 @@ from PIL import Image
 OUT = os.path.join(sa1.REPO_ROOT, "src/sonic/char_portraits.s")
 # name, idle anim, 24x24 head crop
 CHARACTERS = [("Tails", 99, (3, 0, 27, 24)), ("Knuckles", 199, (6, 4, 30, 28)), ("Amy", 298, (5, 3, 29, 27))]
+# OBJ palette 14, which the "Zx1" lives indicator draws with
+BANNER_PAL = [(0, 0, 0), (0, 0, 248), (32, 32, 32), (168, 144, 152), (216, 208, 208), (208, 32, 0),
+              (248, 40, 64), (24, 224, 128), (96, 248, 216), (144, 72, 80), (184, 96, 48), (248, 112, 8),
+              (248, 152, 8), (248, 200, 32), (240, 248, 128), (248, 248, 248)]
+SONIC = ("Sonic", 0, (7, 5, 31, 29))
 NAVY, GRID, EDGE = (8, 40, 88), (16, 80, 128), (72, 176, 208)
+
+
+def hue_dist(c, p):
+    """Colour distance that weighs hue over brightness, so pinks stay red, not white."""
+    (r, g, b), (R, G, B) = c, p
+    return 2 * ((r - g) - (R - G)) ** 2 + 2 * ((g - b) - (G - B)) ** 2 + ((r + g + b) - (R + G + B)) ** 2 // 3
 
 
 def tiles4bpp(get, w, h):
@@ -100,6 +113,23 @@ def main():
             c = mug(x * 3, y * 3)
             return remap[sa1.map_pal_color_to_hud(*rgb[c])] if c else 0
         out += blob("gCharLifeIcon_%s" % name, tiles4bpp(icon, 16, 16))
+
+    banners = []
+    for name, aid, crop in [SONIC] + CHARACTERS:
+        src = Image.open(os.path.join(sa1.TILES_DIR, "a%04d_f000.png" % aid))
+        flat = src.getpalette()[:48]
+        rgb = [tuple(flat[i:i + 3]) for i in range(0, 48, 3)]
+        hp = src.crop(crop).resize((48, 48), Image.NEAREST).transpose(Image.FLIP_LEFT_RIGHT).load()
+
+        def banner(x, y):
+            c = hp[x * 3, y * 3] & 0xF
+            if not c:
+                return 0
+            return min(range(1, 16), key=lambda j: hue_dist(rgb[c], BANNER_PAL[j]))
+        out += blob("gCharBannerIcon_%s" % name, tiles4bpp(banner, 16, 16))
+        banners.append(name)
+    out += [".balign 4, 0", ".global gCharBannerIcons", "gCharBannerIcons:"] + \
+           ["\t.4byte gCharBannerIcon_%s" % n for n in banners]
 
     out += [".balign 4, 0", ".global gCharMugshotGraphics", "gCharMugshotGraphics:"]
     for name in graphics:
