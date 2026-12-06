@@ -56,8 +56,31 @@ static void drawSonicIcon(u16* bg0, u32 tx, u32 ty) {
   putTile(bg0, tx + 1, ty + 1, HUD_ENTRY(T_SONIC_ICON + 3));
 }
 
+extern const u8* const gCharLifeIcons[CHAR_COUNT - 1];
+
+static const u8* lifeIcon(void) {
+  if ((gSonic.character != CHAR_SONIC) && (gSonic.character < CHAR_COUNT)) {
+    return gCharLifeIcons[gSonic.character - 1];
+  }
+  return gSonicHudTiles + T_SONIC_ICON * 32;
+}
+
+static bool8 lifeIconLoaded(void) {
+  const u32* vram = (const u32*)(VRAM + (u32)CHAR_BASE(0) + (HUD_TILE_BASE + T_SONIC_ICON) * 32);
+  const u32* icon = (const u32*)lifeIcon();
+  u32 i;
+
+  for (i = 0; i < 4 * 8; i++) {
+    if (vram[i] != icon[i]) {
+      return FALSE;
+    }
+  }
+  return TRUE;
+}
+
 void Sonic_LoadHudGraphics(void) {
   CpuFastCopy(gSonicHudTiles, (void*)(VRAM + (u32)CHAR_BASE(0) + HUD_TILE_BASE * 32), HUD_TILE_BYTES);
+  CpuFastCopy(lifeIcon(), (void*)(VRAM + (u32)CHAR_BASE(0) + (HUD_TILE_BASE + T_SONIC_ICON) * 32), 4 * 32);
 }
 
 void Sonic_DrawHud(u16* bg0, struct Zero* z) {
@@ -76,7 +99,8 @@ void Sonic_DrawHud(u16* bg0, struct Zero* z) {
   gVideoRegBuffer.dispcnt |= DISPCNT_BG0_ON;
 
   // Keep Sonic HUD tiles & palette loaded cleanly in BG0 VRAM / BG palette 15
-  if ((*(const u32*)(VRAM + (u32)CHAR_BASE(0) + HUD_TILE_BASE * 32)) != (*(const u32*)gSonicHudTiles)) {
+  if (((*(const u32*)(VRAM + (u32)CHAR_BASE(0) + HUD_TILE_BASE * 32)) != (*(const u32*)gSonicHudTiles)) ||
+      !lifeIconLoaded()) {
     Sonic_LoadHudGraphics();
   }
 
@@ -224,6 +248,8 @@ bool8 Sonic_PauseMenuUpdate(struct GameState* g) {
     u8 c = (gSonic.character < CHAR_COUNT) ? gSonic.character : CHAR_SONIC;
     c = (pressed & DPAD_RIGHT) ? ((c + 1) % CHAR_COUNT) : ((c + CHAR_COUNT - 1) % CHAR_COUNT);
     Sonic_SetCharacter(NULL, c);
+    Sonic_PatchMenuPortrait();
+    Sonic_LoadHudGraphics();
     PlaySound(SE_YES);
   }
   MENU->unk_51 = 1;
@@ -258,15 +284,50 @@ static void setLabelPixel(u32 x, u32 y, u32 color) {
   *p = (*p & ~(0xF << shift)) | (color << shift);
 }
 
+// Name labels: glyph rows, one bit per pixel, MSB = left column of a glyph `w` wide
+struct MenuName {
+  u8 count, w, pitch, x0;
+  const u8 (*glyphs)[LABEL_ROWS];
+};
+
+static const u8 sGlyphsSonic[][LABEL_ROWS] = {
+    {0x1E, 0x33, 0x30, 0x30, 0x1E, 0x03, 0x03, 0x33, 0x1E},  // S
+    {0x1E, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x1E},  // O
+    {0x33, 0x3B, 0x3B, 0x3F, 0x37, 0x37, 0x33, 0x33, 0x33},  // N
+    {0x3F, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x3F},  // I
+    {0x1E, 0x33, 0x30, 0x30, 0x30, 0x30, 0x30, 0x33, 0x1E},  // C
+};
+static const u8 sGlyphsTails[][LABEL_ROWS] = {
+    {0x3F, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C},  // T
+    {0x1E, 0x33, 0x33, 0x33, 0x3F, 0x33, 0x33, 0x33, 0x33},  // A
+    {0x3F, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x3F},  // I
+    {0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x3F},  // L
+    {0x1E, 0x33, 0x30, 0x30, 0x1E, 0x03, 0x03, 0x33, 0x1E},  // S
+};
+static const u8 sGlyphsKnuckles[][LABEL_ROWS] = {  // 4 pixels wide
+    {0x9, 0x9, 0xA, 0xC, 0xC, 0xA, 0x9, 0x9, 0x9},  // K
+    {0x9, 0xD, 0xD, 0xB, 0xB, 0x9, 0x9, 0x9, 0x9},  // N
+    {0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x6},  // U
+    {0x6, 0x9, 0x8, 0x8, 0x8, 0x8, 0x8, 0x9, 0x6},  // C
+    {0x9, 0x9, 0xA, 0xC, 0xC, 0xA, 0x9, 0x9, 0x9},  // K
+    {0x8, 0x8, 0x8, 0x8, 0x8, 0x8, 0x8, 0x8, 0xF},  // L
+    {0xF, 0x8, 0x8, 0x8, 0xE, 0x8, 0x8, 0x8, 0xF},  // E
+    {0x6, 0x9, 0x8, 0x8, 0x6, 0x1, 0x1, 0x9, 0x6},  // S
+};
+static const u8 sGlyphsAmy[][LABEL_ROWS] = {
+    {0x1E, 0x33, 0x33, 0x33, 0x3F, 0x33, 0x33, 0x33, 0x33},  // A
+    {0x33, 0x3F, 0x3F, 0x3F, 0x33, 0x33, 0x33, 0x33, 0x33},  // M
+    {0x33, 0x33, 0x33, 0x1E, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C},  // Y
+};
+static const struct MenuName sMenuNames[CHAR_COUNT] = {
+    {5, 6, 7, 3, sGlyphsSonic},
+    {5, 6, 7, 3, sGlyphsTails},
+    {8, 4, 5, 0, sGlyphsKnuckles},
+    {3, 6, 7, 10, sGlyphsAmy},
+};
+
 static void patchMenuLabel(void) {
-  // 6x9 glyphs, one bit per pixel, MSB = left column
-  static const u8 sGlyphs[5][LABEL_ROWS] = {
-      {0x1E, 0x33, 0x30, 0x30, 0x1E, 0x03, 0x03, 0x33, 0x1E},  // S
-      {0x1E, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x1E},  // O
-      {0x33, 0x3B, 0x3B, 0x3F, 0x37, 0x37, 0x33, 0x33, 0x33},  // N
-      {0x3F, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x3F},  // I
-      {0x1E, 0x33, 0x30, 0x30, 0x30, 0x30, 0x30, 0x33, 0x1E},  // C
-  };
+  const struct MenuName* name = &sMenuNames[(gSonic.character < CHAR_COUNT) ? gSonic.character : CHAR_SONIC];
   u32 x, y, g, last;
 
   for (y = LABEL_TOP; y < LABEL_TOP + LABEL_ROWS; y++) {
@@ -280,30 +341,40 @@ static void patchMenuLabel(void) {
       }
     }
   }
-  for (g = 0; g < 5; g++) {
+  for (g = 0; g < name->count; g++) {
     for (y = 0; y < LABEL_ROWS; y++) {
-      for (x = 0; x < 6; x++) {
-        if (sGlyphs[g][y] & (0x20 >> x)) {
-          setLabelPixel(3 + g * 7 + x, LABEL_TOP + y, 1);
+      for (x = 0; x < name->w; x++) {
+        if (name->glyphs[g][y] & ((1 << (name->w - 1)) >> x)) {
+          setLabelPixel(name->x0 + g * name->pitch + x, LABEL_TOP + y, 1);
         }
       }
     }
   }
 }
 
+extern const u8* const gCharMenuPortraits[CHAR_COUNT - 1];
+extern const u8* const gCharMenuPortraitPals[CHAR_COUNT - 1];
+
 void Sonic_PatchMenuPortrait(void) {
   static const u8 sRows[6] = {0x14, 0x34, 0x54, 0x1A, 0x3A, 0x5A};
+  const u8* portrait = gSonicMenuPortrait;
+  const u8* pal = gSonicMenuPortrait_Pal;
   u32 r, c;
+
+  if ((gSonic.character != CHAR_SONIC) && (gSonic.character < CHAR_COUNT)) {
+    portrait = gCharMenuPortraits[gSonic.character - 1];
+    pal = gCharMenuPortraitPals[gSonic.character - 1];
+  }
 
   for (r = 0; r < 6; r++) {
     for (c = 0; c < 6; c++) {
       if (r == 5 && c == 5) {
         continue;
       }
-      CpuFastCopy(gSonicMenuPortrait + (r * 6 + c) * 32,
+      CpuFastCopy(portrait + (r * 6 + c) * 32,
                   (void*)(VRAM + 0x4000 + (0x100 + sRows[r] + c) * 32), 32);
     }
   }
-  CpuFastCopy(gSonicMenuPortrait_Pal, &gPaletteManager.buf[5 * 16], 32);
+  CpuFastCopy(pal, &gPaletteManager.buf[5 * 16], 32);
   patchMenuLabel();
 }

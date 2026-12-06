@@ -1,4 +1,6 @@
 #include "gfx.h"
+#include "sonic.h"
+#include "sonic_patch.h"
 #include "global.h"
 #include "input.h"
 #include "sound.h"
@@ -321,7 +323,13 @@ extern const struct Graphic gGraphic_MsgBox0;
  * @brief Load msgbox and mugshot tile data into VRAM
  * @note 0x080ea930
  */
-static void LoadWindowTileData(TextWindowText* t, u8 mugshot) {
+void LoadWindowTileData(TextWindowText* t, u8 mugshot);  // vanilla-address trampoline, see sonic_patch.h
+SONIC_TRAMPOLINE_LOCAL(LoadWindowTileData, SonicPatch_LoadWindowTileData, 0xc0);
+
+#define ZERO_MUGSHOT 2  // Zero's (now Sonic's) dialog portrait
+extern const ColorGraphic gCharMugshotGraphics[CHAR_COUNT - 1];
+
+SONIC_PATCH void SonicPatch_LoadWindowTileData(TextWindowText* t, u8 mugshot) {
   // msgbox
   if (gSystemSavedata.msgbox == 0) {
     RequestGraphicTransfer(&gGraphic_MsgBox0, (void*)CHAR_BASE(0) + sVramOffsets[1]);
@@ -330,10 +338,16 @@ static void LoadWindowTileData(TextWindowText* t, u8 mugshot) {
     RequestGraphicTransfer(DIALOG_GRAPHIC(57, gSystemSavedata.msgbox), (void*)CHAR_BASE(0) + sVramOffsets[1]);
     LoadPalette(DIALOG_PALETTE(57, gSystemSavedata.msgbox), 0);
   }
-  // mugshot
+  // mugshot: the player's portrait follows the selected character
   if ((t->mugshot != NO_MUGSHOT) && (mugshot != 0)) {
-    RequestGraphicTransfer(DIALOG_GRAPHIC(0, mugshot), (void*)CHAR_BASE(0) + sVramOffsets[0]);
-    LoadPalette(DIALOG_PALETTE(0, mugshot), 32);
+    if ((mugshot == ZERO_MUGSHOT) && (gSonic.character != CHAR_SONIC) && (gSonic.character < CHAR_COUNT)) {
+      const ColorGraphic* g = &gCharMugshotGraphics[gSonic.character - 1];
+      RequestGraphicTransfer((void*)&g->g, (void*)CHAR_BASE(0) + sVramOffsets[0]);
+      LoadPalette((void*)&g->pal, 32);
+    } else {
+      RequestGraphicTransfer(DIALOG_GRAPHIC(0, mugshot), (void*)CHAR_BASE(0) + sVramOffsets[0]);
+      LoadPalette(DIALOG_PALETTE(0, mugshot), 32);
+    }
   }
 }
 
