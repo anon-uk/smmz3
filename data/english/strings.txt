@@ -296,10 +296,10 @@
 295	My bullets\nwill pick\noff enemies！
 296	Block shots\nand you'll\nget EC (L)\nsometimes.
 297	None
-298	Main weapon. SELECT:Sonic
-299	Main weapon. SELECT:Sonic
-300	Main weapon. SELECT:Sonic
-301	Sub weapon. SELECT:Sonic
+298	Main wpn. SELECT:Character
+299	Main wpn. SELECT:Character
+300	Main wpn. SELECT:Character
+301	Sub wpn. SELECT:Character
 302	Tank for extra Life Energy.
 303	Your Head Chip.
 304	Your Body Chip.

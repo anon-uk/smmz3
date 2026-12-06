@@ -168,7 +168,10 @@ static void drawInfoPage(void) {
     bg0[i] = 0x03C0;  // blank ASCII space
   }
 
-  printAsciiRow(bg0, 5, 1, "== SONIC ==");
+  {
+    static const char* const sNames[CHAR_COUNT] = {"<  SONIC  >", "<  TAILS  >", "< KNUCKLES >", "<   AMY   >"};
+    printAsciiRow(bg0, 5, 1, sNames[(gSonic.character < CHAR_COUNT) ? gSonic.character : 0]);
+  }
   drawSonicIcon(bg0, 4, 3);
   lives = (gScore.total != NULL) ? gScore.total->extraLife : 3;
   if (lives > 99) lives = 99;
@@ -179,11 +182,20 @@ static void drawInfoPage(void) {
   for (i = 0; i < 5; i++) putTile(bg0, 11 + i, 4, HUD_ENTRY(T_SCORE_START + i));
   drawNumber(bg0, 17, 4, gSonic.score, 6, FALSE);
 
-  printAsciiRow(bg0, 2, 7, "A: JUMP / HOMING");
-  printAsciiRow(bg0, 2, 8, "B: SOMERSAULT / AIRDASH");
-  printAsciiRow(bg0, 2, 9, "DOWN+A: SPIN DASH");
-  printAsciiRow(bg0, 2, 10, "  ON LADDER: DROP DOWN");
-  printAsciiRow(bg0, 2, 11, "WALL: SLIDE + WALL JUMP");
+  {
+    // Moves of each character, 5 rows
+    static const char* const sMoves[CHAR_COUNT][5] = {
+        {"A: JUMP / HOMING", "B: SOMERSAULT / AIRDASH", "DOWN+A: SPIN DASH", "  ON LADDER: DROP DOWN", "WALL: SLIDE + WALL JUMP"},
+        {"A: JUMP", "A IN AIR: FLY (A: FLAP)", "B: SPIN ATTACK", "DOWN+A: SPIN DASH", "WALL: SLIDE + WALL JUMP"},
+        {"A: JUMP (LOWER)", "HOLD A IN AIR: GLIDE", "GLIDE INTO WALL: CLIMB", "  UP/DOWN: CLIMB  A: JUMP", "B: PUNCH  DOWN+A: SPIN DASH"},
+        {"A: JUMP", "A IN AIR: HAMMER SPIN", "B: HAMMER", "DOWN+A: LEAP", "WALL: SLIDE + WALL JUMP"},
+    };
+    const char* const* m = sMoves[(gSonic.character < CHAR_COUNT) ? gSonic.character : 0];
+    for (i = 0; i < 5; i++) {
+      printAsciiRow(bg0, 2, 7 + i, m[i]);
+    }
+  }
+  printAsciiRow(bg0, 2, 16, "LEFT/RIGHT: CHANGE CHARACTER");
   printAsciiRow(bg0, 2, 18, "SELECT/B: BACK TO MENU");
 }
 
@@ -207,6 +219,12 @@ bool8 Sonic_PauseMenuUpdate(struct GameState* g) {
     g->mode[1] = g->mode[2] = 0;  // restart: MenuLoop_InitMenu -> MainMenuLoop_Init
     MENU->unk_51 = 1;             // keep MenuLoop_Update from closing the menu on START
     return TRUE;
+  }
+  if (pressed & (DPAD_LEFT | DPAD_RIGHT)) {
+    u8 c = (gSonic.character < CHAR_COUNT) ? gSonic.character : CHAR_SONIC;
+    c = (pressed & DPAD_RIGHT) ? ((c + 1) % CHAR_COUNT) : ((c + CHAR_COUNT - 1) % CHAR_COUNT);
+    Sonic_SetCharacter(NULL, c);
+    PlaySound(SE_YES);
   }
   MENU->unk_51 = 1;
   drawInfoPage();

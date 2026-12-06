@@ -70,6 +70,17 @@ struct GameState;
 #define SONIC_ITEM_PAL_ID         5    // OBJ Palette 5 (Zero's unused sub weapon palette)
 #define SONIC_INVINC_FRAMES       1200 // 20 seconds
 
+// Tails / Knuckles moves (Q8 subpixels per frame)
+#define SONIC_FLY_TIME      240     // 4 seconds of flight (actionTimer is a u8)
+#define SONIC_FLY_FLAP_VY   -0x0180
+#define SONIC_FLY_GRAVITY   0x0010
+#define SONIC_FLY_FALL_MAX  0x0100
+#define SONIC_GLIDE_START   0x0200
+#define SONIC_GLIDE_SPEED   0x0400
+#define SONIC_GLIDE_ACCEL   0x0008
+#define SONIC_GLIDE_FALL    0x0060
+#define SONIC_CLIMB_SPEED   0x0100
+
 // SA1 Sound Effect IDs (matching gSonicSfxHeaders in src/sonic/sonic_sfx.s)
 enum SonicSfxId {
   SONIC_SFX_RING = 0,
@@ -106,7 +117,18 @@ enum SonicAnimId {
   SONIC_ANIM_WALL,
   SONIC_ANIM_DOOR,
   SONIC_ANIM_RING,
+  SONIC_ANIM_SPECIAL_A,  // Tails fly, Knuckles glide, Amy air hammer
+  SONIC_ANIM_SPECIAL_B,  // Tails tired, Knuckles climb
   SONIC_ANIM_COUNT,
+};
+
+// Playable characters (Tails / Knuckles / Amy sprites: src/sonic/char_*.s)
+enum SonicCharacter {
+  CHAR_SONIC = 0,
+  CHAR_TAILS,
+  CHAR_KNUCKLES,
+  CHAR_AMY,
+  CHAR_COUNT,
 };
 
 // Movement state machine
@@ -129,6 +151,9 @@ enum SonicMoveState {
   SM_DEAD,
   SM_WALL_SLIDE,
   SM_STOMP,  // Ice chip: dive straight down
+  SM_FLY,    // Tails: flight (actionTimer = flight time left)
+  SM_GLIDE,  // Knuckles: glide while A is held
+  SM_CLIMB,  // Knuckles: on a wall
 };
 
 struct ScatteredRing {
@@ -177,6 +202,7 @@ struct SonicState {
   u16 ringsLost;   // rings lost to hits this mission (result screen)
   u16 clearRings;  // rings held when the mission was cleared (result screen)
   u8 itemShield;   // shield from an item box: blocks one hit
+  u8 character;    // enum SonicCharacter, chosen on the pause menu's Sonic page
   u16 invincTimer; // invincibility from an item box (frames left)
   u8 dropDash;         // Drop Dash charge frames
   u8 orbitShield;      // Orbit Shield: a hit can be blocked this life    // ring bonus applied at mission clear
@@ -227,6 +253,8 @@ void Sonic_UpdateScatteredRings(struct Zero* z);
 void Sonic_UpdateRingBoxes(struct Zero* z);
 void Sonic_TriggerHurt(struct Zero* z, bool8 hitFromRight);
 bool8 Sonic_QuickFeet(struct Zero* z);
+const rgb555* Sonic_CharPalette(void);
+void Sonic_SetCharacter(struct Zero* z, u8 character);
 void Sonic_UpdateAura(struct Zero* z);
 void Sonic_TriggerDeath(struct Zero* z);
 

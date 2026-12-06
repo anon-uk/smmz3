@@ -101,9 +101,9 @@ SONIC_PATCH void SonicPatch_LoadZeroPalette(struct Entity* _, u32 c) {
     return;
   }
 
-  CpuFastCopy(gSonicSpritePalette, &gPaletteManager.buf[256 + 0], 32);
+  CpuFastCopy(Sonic_CharPalette(), &gPaletteManager.buf[256 + 0], 32);
   CpuFastCopy(gSonicRingPalette, &gPaletteManager.buf[256 + 16], 32);
-  CpuFastCopy(gSonicSpritePalette, &gPaletteManager.buf[256 + 192], 32);
+  CpuFastCopy(Sonic_CharPalette(), &gPaletteManager.buf[256 + 192], 32);
   return;
 }
 

@@ -68,7 +68,7 @@ extern const AnimCmd* const gSonicAnimSeq_DEAD[];
 extern const AnimCmd* const gSonicAnimSeq_WALL[];
 extern const AnimCmd* const gSonicAnimSeq_DOOR[];
 
-static const struct Graphic* const sSonicGraphics[15] = {
+static const struct Graphic* const sSonicGraphics[SONIC_ANIM_COUNT] = {
   gSonicGraphicHeader_IDLE,
   gSonicGraphicHeader_WALK,
   gSonicGraphicHeader_RUN,
@@ -84,9 +84,12 @@ static const struct Graphic* const sSonicGraphics[15] = {
   gSonicGraphicHeader_DEAD,
   gSonicGraphicHeader_WALL,
   gSonicGraphicHeader_DOOR,
+  NULL,
+  gSonicGraphicHeader_AIRDASH,
+  gSonicGraphicHeader_SPIN,
 };
 
-static const struct MetaspriteHeader* const sSonicMetasprites[15] = {
+static const struct MetaspriteHeader* const sSonicMetasprites[SONIC_ANIM_COUNT] = {
   gSonicMetaSprite_IDLE,
   gSonicMetaSprite_WALK,
   gSonicMetaSprite_RUN,
@@ -102,9 +105,12 @@ static const struct MetaspriteHeader* const sSonicMetasprites[15] = {
   gSonicMetaSprite_DEAD,
   gSonicMetaSprite_WALL,
   gSonicMetaSprite_DOOR,
+  NULL,
+  gSonicMetaSprite_AIRDASH,
+  gSonicMetaSprite_SPIN,
 };
 
-static const AnimCmd* const* const sSonicAnimSeqs[15] = {
+static const AnimCmd* const* const sSonicAnimSeqs[SONIC_ANIM_COUNT] = {
   gSonicAnimSeq_IDLE,
   gSonicAnimSeq_WALK,
   gSonicAnimSeq_RUN,
@@ -120,7 +126,37 @@ static const AnimCmd* const* const sSonicAnimSeqs[15] = {
   gSonicAnimSeq_DEAD,
   gSonicAnimSeq_WALL,
   gSonicAnimSeq_DOOR,
+  NULL,
+  gSonicAnimSeq_AIRDASH,
+  gSonicAnimSeq_SPIN,
 };
+
+extern const rgb555 gTailsSpritePalette[16], gKnucklesSpritePalette[16], gAmySpritePalette[16];
+extern const struct Graphic* const gTailsGraphics[], *const gKnucklesGraphics[], *const gAmyGraphics[];
+extern const struct MetaspriteHeader* const gTailsMetaSprites[], *const gKnucklesMetaSprites[], *const gAmyMetaSprites[];
+extern const AnimCmd* const* const gTailsAnimSeqs[], *const* const gKnucklesAnimSeqs[], *const* const gAmyAnimSeqs[];
+
+static const struct Graphic* const* const sCharGraphics[CHAR_COUNT] = {sSonicGraphics, gTailsGraphics, gKnucklesGraphics, gAmyGraphics};
+static const struct MetaspriteHeader* const* const sCharMetasprites[CHAR_COUNT] = {sSonicMetasprites, gTailsMetaSprites, gKnucklesMetaSprites, gAmyMetaSprites};
+static const AnimCmd* const* const* const sCharAnimSeqs[CHAR_COUNT] = {sSonicAnimSeqs, gTailsAnimSeqs, gKnucklesAnimSeqs, gAmyAnimSeqs};
+static const rgb555* const sCharPalettes[CHAR_COUNT] = {gSonicSpritePalette, gTailsSpritePalette, gKnucklesSpritePalette, gAmySpritePalette};
+
+#define CHAR_ID() ((gSonic.character < CHAR_COUNT) ? gSonic.character : CHAR_SONIC)
+#define ANIM_SEQS (sCharAnimSeqs[CHAR_ID()])
+#define ANIM_METAS (sCharMetasprites[CHAR_ID()])
+#define ANIM_GFX (sCharGraphics[CHAR_ID()])
+
+const rgb555* Sonic_CharPalette(void) {
+  return sCharPalettes[CHAR_ID()];
+}
+
+void Sonic_SetCharacter(struct Zero* z, u8 character) {
+  gSonic.character = (character < CHAR_COUNT) ? character : CHAR_SONIC;
+  CpuFastCopy(Sonic_CharPalette(), &gPaletteManager.buf[256 + 0], 32);
+  CpuFastCopy(Sonic_CharPalette(), &gPaletteManager.buf[256 + 192], 32);
+  gSonic.motion.table = NULL;  // restart the animation from the new set
+  (void)z;
+}
 
 // Exact SA1 Spin Dash launch speeds (from SAT-R/sa2 sSpinDashSpeeds[9])
 static const s16 sSpinDashSpeeds[9] = {
@@ -209,7 +245,7 @@ static const struct Collision sSonicInstaShieldCollision[1] = {
 // Dynamic Sprite Animation Driver
 // ============================================================================
 void Sonic_SetAnim(struct Zero* z, u8 animId) {
-  if (animId >= 15) {
+  if ((animId >= SONIC_ANIM_COUNT) || (animId == SONIC_ANIM_RING)) {
     animId = SONIC_ANIM_IDLE;
   }
   if (gSonic.animId == animId) {
@@ -217,8 +253,8 @@ void Sonic_SetAnim(struct Zero* z, u8 animId) {
   }
   gSonic.animId = animId;
   gSonic.animTexture = 0xFF;
-  ResetAnimState(&gSonic.motion, sSonicAnimSeqs[animId]);
-  (z->s).spr.sprites = (struct MetaspriteHeader*)sSonicMetasprites[animId];
+  ResetAnimState(&gSonic.motion, ANIM_SEQS[animId]);
+  (z->s).spr.sprites = (struct MetaspriteHeader*)ANIM_METAS[animId];
   SetAnimSubID(&gSonic.motion, 0);
 }
 
@@ -229,13 +265,13 @@ void Sonic_UpdateAnim(struct Zero* z) {
   struct Sprite* spr = &(z->s).spr;
   const struct MetaspriteHeader* meta;
 
-  if (animId >= 15) {
+  if ((animId >= SONIC_ANIM_COUNT) || (animId == SONIC_ANIM_RING)) {
     animId = SONIC_ANIM_IDLE;
     gSonic.animId = animId;
   }
 
-  if (gSonic.motion.table != sSonicAnimSeqs[animId]) {
-    ResetAnimState(&gSonic.motion, sSonicAnimSeqs[animId]);
+  if (gSonic.motion.table != ANIM_SEQS[animId]) {
+    ResetAnimState(&gSonic.motion, ANIM_SEQS[animId]);
     SetAnimSubID(&gSonic.motion, 0);
     gSonic.animTexture = 0xFF;
   }
@@ -244,13 +280,13 @@ void Sonic_UpdateAnim(struct Zero* z) {
   spriteIdx = gSonic.motion.table[gSonic.motion.id][gSonic.motion.cmdIdx].param;
   spr->spriteIdx = spriteIdx;
 
-  meta = sSonicMetasprites[animId];
+  meta = ANIM_METAS[animId];
   spr->sprites = (struct MetaspriteHeader*)meta;
 
   texture = meta[spriteIdx].texture;
   if (texture != gSonic.animTexture) {
     gSonic.animTexture = texture;
-    RequestGraphicTransfer((void*)&sSonicGraphics[animId][texture], (void*)(((z->s).tileNum) * 32 + 0x10000));
+    RequestGraphicTransfer((void*)&ANIM_GFX[animId][texture], (void*)(((z->s).tileNum) * 32 + 0x10000));
   }
 
   spr->oam.tileNum = (z->s).tileNum;
@@ -297,6 +333,7 @@ bool8 Sonic_IsAttacking(void) {
     case SM_INSTASHIELD:
     case SM_HOMING:
     case SM_STOMP:
+    case SM_GLIDE:
       return TRUE;
     default:
       return FALSE;
@@ -665,6 +702,9 @@ static void startJump(struct Zero* z) {
   (z->s).d.y = uw ? SONIC_JUMP_FORCE_UW : SONIC_JUMP_FORCE;
   if ((z->unk_b4).status.body == BODY_CHIP_LIGHT) {
     (z->s).d.y += (z->s).d.y >> 3;  // Light body: higher jump
+  }
+  if (gSonic.character == CHAR_KNUCKLES) {
+    (z->s).d.y -= (z->s).d.y >> 3;  // Knuckles jumps lower (he glides instead)
   }
   (z->s).mode[1] = ZERO_AIR;
   (z->s).mode[2] = 0;
@@ -1084,6 +1124,75 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
     }
   }
 
+  // Tails: flight. A flaps upward until the flight time runs out, then he tires and sinks.
+  if (gSonic.state == SM_FLY) {
+    if (gSonic.actionTimer > 0) {
+      gSonic.actionTimer--;
+      if (jumpPressed) {
+        (z->s).d.y = SONIC_FLY_FLAP_VY;
+        Sonic_PlaySfx(SONIC_SFX_TAIL_SWIPE);
+      }
+      (z->s).d.y += SONIC_FLY_GRAVITY;
+      if ((z->s).d.y > SONIC_FLY_FALL_MAX) (z->s).d.y = SONIC_FLY_FALL_MAX;
+    } else {
+      (z->s).d.y += SONIC_FLY_GRAVITY * 2;
+      if ((z->s).d.y > SONIC_FLY_FALL_MAX * 2) (z->s).d.y = SONIC_FLY_FALL_MAX * 2;
+    }
+    if (left && !right) {
+      gSonic.facingLeft = TRUE;
+      if ((z->s).d.x > -maxAirX) (z->s).d.x -= airAccel;
+    } else if (right && !left) {
+      gSonic.facingLeft = FALSE;
+      if ((z->s).d.x < maxAirX) (z->s).d.x += airAccel;
+    }
+    goto apply_air_motion;
+  }
+
+  // Knuckles: glide while A is held; gliding into a wall grabs it (apply_air_motion)
+  if (gSonic.state == SM_GLIDE) {
+    if (!jumpHeld) {
+      gSonic.state = SM_FALL;
+    } else {
+      s32 target;
+      if (left && !right) gSonic.facingLeft = TRUE;
+      else if (right && !left) gSonic.facingLeft = FALSE;
+      target = gSonic.facingLeft ? -SONIC_GLIDE_SPEED : SONIC_GLIDE_SPEED;
+      if ((z->s).d.x < target) {
+        (z->s).d.x += SONIC_GLIDE_ACCEL;
+        if ((z->s).d.x > target) (z->s).d.x = target;
+      } else if ((z->s).d.x > target) {
+        (z->s).d.x -= SONIC_GLIDE_ACCEL;
+        if ((z->s).d.x < target) (z->s).d.x = target;
+      }
+      (z->s).d.y = SONIC_GLIDE_FALL;
+      goto apply_air_motion;
+    }
+  }
+
+  // Knuckles: climbing. Up/Down move, A jumps off, climbing past the top hops onto it.
+  if (gSonic.state == SM_CLIMB) {
+    s32 wx = (z->s).coord.x + (gSonic.facingLeft ? -PIXEL(12) : PIXEL(12));
+    bool8 wall = ((GetGroundMetatileAttr(wx, (z->s).coord.y - PIXEL(10)) & 0x0F) == 1) ||
+                 ((GetGroundMetatileAttr(wx, (z->s).coord.y - PIXEL(22)) & 0x0F) == 1);
+    if (jumpPressed) {
+      gSonic.facingLeft = !gSonic.facingLeft;
+      (z->s).d.x = gSonic.facingLeft ? -0x0300 : 0x0300;
+      (z->s).d.y = (SONIC_JUMP_FORCE * 3) >> 2;
+      gSonic.state = SM_JUMP;
+      gSonic.jumpHeld = TRUE;
+      gSonic.airActionUsed = FALSE;
+      Sonic_PlaySfx(SONIC_SFX_JUMP);
+    } else if (!wall) {
+      (z->s).d.x = gSonic.facingLeft ? -0x0180 : 0x0180;
+      (z->s).d.y = -0x0300;
+      gSonic.state = SM_FALL;
+    } else {
+      (z->s).d.x = gSonic.facingLeft ? -0x0020 : 0x0020;  // stay pressed against the wall
+      (z->s).d.y = (held & DPAD_UP) ? -SONIC_CLIMB_SPEED : ((held & DPAD_DOWN) ? SONIC_CLIMB_SPEED : 0);
+    }
+    goto apply_air_motion;
+  }
+
   // Variable Jump Height Cut
   if (gSonic.jumpHeld && !jumpHeld) {
     gSonic.jumpHeld = FALSE;
@@ -1094,7 +1203,31 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
 
   // Mid-air Actions
   if ((gSonic.state == SM_JUMP) || (gSonic.state == SM_FALL)) {
-    if (jumpPressed) {
+    if (jumpPressed && (gSonic.character != CHAR_SONIC) && Sonic_CanAirAction(z)) {
+      Sonic_ConsumeAirAction(z);
+      gSonic.homingTarget = NULL;
+      if (gSonic.character == CHAR_TAILS) {
+        gSonic.state = SM_FLY;
+        gSonic.actionTimer = SONIC_FLY_TIME;
+        (z->s).d.y = SONIC_FLY_FLAP_VY;
+        Sonic_PlaySfx(SONIC_SFX_TAIL_SWIPE);
+      } else if (gSonic.character == CHAR_KNUCKLES) {
+        gSonic.state = SM_GLIDE;
+        if (gSonic.facingLeft) {
+          if ((z->s).d.x > -SONIC_GLIDE_START) (z->s).d.x = -SONIC_GLIDE_START;
+        } else if ((z->s).d.x < SONIC_GLIDE_START) {
+          (z->s).d.x = SONIC_GLIDE_START;
+        }
+        (z->s).d.y = 0;
+        Sonic_PlaySfx(SONIC_SFX_SPIN);
+      } else {
+        // Amy: hammer spin (an insta-shield style attack)
+        gSonic.state = SM_INSTASHIELD;
+        gSonic.actionTimer = SONIC_INSTASHIELD_TIME * 2;
+        Sonic_PlaySfx(SONIC_SFX_TAIL_SWIPE);
+      }
+      goto apply_air_motion;
+    } else if (jumpPressed) {
       // Check Wall Kick first if right next to a wall!
       {
         bool8 wallOnRight = ((GetGroundMetatileAttr((z->s).coord.x + PIXEL(12), (z->s).coord.y - PIXEL(10)) & 0x0F) == 1) ||
@@ -1200,12 +1333,18 @@ static void updateAir(struct Zero* z, u16 held, u16 pressed) {
   }
 
 apply_air_motion:
-  range = (gSonic.state == SM_FALL) ? &sSonicStandRange : &sSonicCurlRange;
+  range = ((gSonic.state == SM_FALL) || (gSonic.state == SM_FLY) || (gSonic.state == SM_GLIDE) || (gSonic.state == SM_CLIMB))
+              ? &sSonicStandRange
+              : &sSonicCurlRange;
 
   // Sub-stepped front + back wall collision!
   wallAttr = sonicMoveX(z, (z->s).d.x, range);
   if (wallAttr != 0) {
     (z->s).d.x = 0;
+    if (gSonic.state == SM_GLIDE) {
+      gSonic.state = SM_CLIMB;
+      (z->s).d.y = 0;
+    }
     if (gSonic.state == SM_HOMING) {
       gSonic.state = SM_JUMP;
       gSonic.homingTarget = NULL;
@@ -1306,8 +1445,11 @@ static void syncSonicAnimation(struct Zero* z) {
     case SM_ROLL:
     case SM_JUMP:
     case SM_HOMING:
-    case SM_STOMP:
-    case SM_INSTASHIELD: Sonic_SetAnim(z, SONIC_ANIM_SPIN); break;
+    case SM_STOMP:       Sonic_SetAnim(z, SONIC_ANIM_SPIN); break;
+    case SM_INSTASHIELD: Sonic_SetAnim(z, (gSonic.character == CHAR_AMY) ? SONIC_ANIM_SPECIAL_A : SONIC_ANIM_SPIN); break;
+    case SM_FLY:         Sonic_SetAnim(z, (gSonic.actionTimer > 0) ? SONIC_ANIM_SPECIAL_A : SONIC_ANIM_SPECIAL_B); break;
+    case SM_GLIDE:       Sonic_SetAnim(z, SONIC_ANIM_SPECIAL_A); break;
+    case SM_CLIMB:       Sonic_SetAnim(z, SONIC_ANIM_SPECIAL_B); break;
     case SM_FALL:        Sonic_SetAnim(z, SONIC_ANIM_FALL); break;
     case SM_SOMERSAULT:  Sonic_SetAnim(z, SONIC_ANIM_SOMERSAULT); break;
     case SM_SLIDE:       Sonic_SetAnim(z, SONIC_ANIM_SLIDE); break;
