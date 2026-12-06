@@ -540,3 +540,19 @@ gEn_ms149:
 	.global gEn_ms150
 gEn_ms150:
 	.incbin "graphics/english/ms150.bin"
+	.balign 4
+	.global gEn_seq149
+gEn_seq149:
+	.4byte gEn_seq149+48
+	.4byte gEn_seq149+52
+	.4byte gEn_seq149+56
+	.4byte gEn_seq149+60
+	.4byte gEn_seq149+64
+	.4byte gEn_seq149+68
+	.4byte gEn_seq149+72
+	.4byte gEn_seq149+76
+	.4byte gEn_seq149+80
+	.4byte gEn_seq149+84
+	.4byte gEn_seq149+88
+	.4byte gEn_seq149+92
+	.incbin "graphics/english/seq149.bin"

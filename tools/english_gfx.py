@@ -26,6 +26,7 @@ GFX_TABLES = [
     ("static", "src/data/graphic_table/sprite_static.s", "gStaticMotionGraphics:", 0x5D78F8, 254),
 ]
 MAP_TABLE = ("map", "src/data/bg/tilemap.s", "gBgMapOffsets:", 0x5222A0, 134)
+SEQ_TABLE = ("src/data/animation/sprite_static.s", "gStaticMotionCmdTable:", 0x5D2D48, 254)
 MS_TABLE = ("src/data/animation/sprite_static.s", "gStaticMotionMetaspriteTable:", 0x5C0874, 254)
 ENTRY = 20
 LZ77 = 1 << 0  # props bit, see include/gfx.h
@@ -196,6 +197,40 @@ def main(us_path):
             changed.append(i)
     open(full, "w").write("\n".join(lines))
     print("metasprites changed:", changed)
+
+    # static animation sequences: n absolute pointers, then (frame, time) byte
+    # pairs per animation, each ending with a time >= 0xFE
+    def sequence(r, ptr):
+        p = ptr - 0x8000000
+        n = (struct.unpack_from("<I", r, p)[0] - 0x8000000 - p) // 4
+        ofs, end = [], p + 4 * n
+        for k in range(n):
+            q = struct.unpack_from("<I", r, p + 4 * k)[0] - 0x8000000
+            ofs.append(q - p)
+            while r[q + 1] < 0xFE:
+                q += 2
+            end = max(end, q + 2)
+        streams = [r[p + o : end] for o in ofs]  # compare content, not addresses
+        return ofs, r[p + 4 * n : end], streams
+
+    li = next(i for i, l in enumerate(lines) if l.startswith(SEQ_TABLE[1])) + 1
+    changed = []
+    for i in range(SEQ_TABLE[3]):
+        a = SEQ_TABLE[2] + 4 * i
+        uo, ub, us_ = sequence(us, struct.unpack_from("<I", us, a)[0])
+        jo, jb, js = sequence(jp, struct.unpack_from("<I", jp, a)[0])
+        if (len(uo), ub) == (len(jo), jb) and [x - 4 * len(uo) for x in uo] == [x - 4 * len(jo) for x in jo]:
+            continue
+        sym = "gEn_seq%03d" % i
+        fname = save("seq%03d.bin" % i, ub)
+        asm.extend(["\t.balign 4", "\t.global " + sym, sym + ":"])
+        asm.extend("\t.4byte %s+%d" % (sym, o) for o in uo)
+        asm.append('\t.incbin "%s"' % fname)
+        assert lines[li + i].strip().startswith(".word"), lines[li + i]
+        lines[li + i] = "  .word " + sym
+        changed.append(i)
+    open(full, "w").write("\n".join(lines))
+    print("sequences changed:", changed)
 
     open(OUT_S, "w").write("\n".join(asm) + "\n")
 

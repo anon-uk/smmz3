@@ -662,7 +662,7 @@ gStaticMotionCmdTable:
   .word gStaticAnimationSequence_resistance_base_ciel_comp_2
   .word gStaticAnimationSequence_resistance_base_ciel_comp_3
   .word gStaticAnimationSequence_resistance_base_ciel_comp_4
-  .word gStaticAnimationSequence_logo_megaman
+  .word gEn_seq149
   .word gStaticAnimationSequence_logo_z
   .word gStaticAnimationSequence_missile_platform
   .word gStaticAnimationSequence_mother_elf_152
