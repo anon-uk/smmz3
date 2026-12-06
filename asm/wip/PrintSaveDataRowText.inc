@@ -20,13 +20,13 @@
 	mov sl, r1
 	lsls r2, r2, #0x18
 	lsrs r6, r2, #0x18
-	ldr r1, _080EE198 @ =StringOfsTable
+	ldr r1, _080EE198 @ =gEnStringOfsTable
 	mov r8, r1
 	lsrs r0, r0, #0x17
 	adds r0, #0x3e
 	add r0, r8
 	ldrh r0, [r0]
-	ldr r7, _080EE19C @ =gStringData
+	ldr r7, _080EE19C @ =gEnStringData
 	adds r0, r0, r7
 	movs r1, #7
 	adds r2, r6, #0
@@ -163,9 +163,9 @@ _080EE17E:
 	mov r0, sl
 	cmp r0, #1
 	bne _080EE1AC
-	ldr r0, _080EE198 @ =StringOfsTable
+	ldr r0, _080EE198 @ =gEnStringOfsTable
 	ldrh r0, [r0, #6]
-	ldr r1, _080EE19C @ =gStringData
+	ldr r1, _080EE19C @ =gEnStringData
 	adds r0, r0, r1
 	movs r1, #7
 	adds r1, #0x12
@@ -173,8 +173,8 @@ _080EE17E:
 	bl PrintString
 	b _080EE1C4
 	.align 2, 0
-_080EE198: .4byte StringOfsTable
-_080EE19C: .4byte gStringData
+_080EE198: .4byte gEnStringOfsTable
+_080EE19C: .4byte gEnStringData
 _080EE1A0: .4byte 0x0020F580
 _080EE1A4: .4byte 0x00034BC0
 _080EE1A8: .4byte 0x00008CA0
@@ -182,9 +182,9 @@ _080EE1AC:
 	mov r1, sl
 	cmp r1, #2
 	bne _080EE1C4
-	ldr r0, _080EE1D4 @ =StringOfsTable
+	ldr r0, _080EE1D4 @ =gEnStringOfsTable
 	ldrh r0, [r0, #8]
-	ldr r1, _080EE1D8 @ =gStringData
+	ldr r1, _080EE1D8 @ =gEnStringData
 	adds r0, r0, r1
 	movs r1, #7
 	adds r1, #0x12
@@ -200,5 +200,5 @@ _080EE1C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EE1D4: .4byte StringOfsTable
-_080EE1D8: .4byte gStringData
+_080EE1D4: .4byte gEnStringOfsTable
+_080EE1D8: .4byte gEnStringData

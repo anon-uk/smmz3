@@ -184,11 +184,11 @@ FUN_080d98e8: @ 0x080D98E8
 	ldr r2, _080D9C5C @ =gTextPrinter
 	ldr r0, _080D9C60 @ =0x00000594
 	adds r2, r2, r0
-	ldr r0, _080D9C64 @ =StringOfsTable
+	ldr r0, _080D9C64 @ =gEnStringOfsTable
 	ldr r1, _080D9C68 @ =0x00000716
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	ldr r1, _080D9C6C @ =gStringData
+	ldr r1, _080D9C6C @ =gEnStringData
 	adds r0, r0, r1
 	str r0, [r2]
 	movs r0, #0x80
@@ -217,11 +217,11 @@ _080D9930:
 	ldr r2, _080D9C5C @ =gTextPrinter
 	ldr r0, _080D9C60 @ =0x00000594
 	adds r2, r2, r0
-	ldr r0, _080D9C64 @ =StringOfsTable
+	ldr r0, _080D9C64 @ =gEnStringOfsTable
 	ldr r1, _080D9C68 @ =0x00000716
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	ldr r1, _080D9C6C @ =gStringData
+	ldr r1, _080D9C6C @ =gEnStringData
 	adds r0, r0, r1
 	str r0, [r2]
 	movs r0, #0x80
@@ -247,12 +247,12 @@ _080D9972:
 	ldr r2, _080D9C5C @ =gTextPrinter
 	ldr r0, _080D9C60 @ =0x00000594
 	adds r2, r2, r0
-	ldr r0, _080D9C64 @ =StringOfsTable
+	ldr r0, _080D9C64 @ =gEnStringOfsTable
 	movs r1, #0xe5
 	lsls r1, r1, #3
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	ldr r1, _080D9C6C @ =gStringData
+	ldr r1, _080D9C6C @ =gEnStringData
 	adds r0, r0, r1
 	str r0, [r2]
 	movs r0, #0x80
@@ -279,11 +279,11 @@ _080D99B0:
 	ldr r2, _080D9C5C @ =gTextPrinter
 	ldr r0, _080D9C60 @ =0x00000594
 	adds r2, r2, r0
-	ldr r0, _080D9C64 @ =StringOfsTable
+	ldr r0, _080D9C64 @ =gEnStringOfsTable
 	ldr r1, _080D9C7C @ =0x00000792
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	ldr r1, _080D9C6C @ =gStringData
+	ldr r1, _080D9C6C @ =gEnStringData
 	adds r0, r0, r1
 	str r0, [r2]
 	movs r0, #0x80
@@ -310,11 +310,11 @@ _080D99EE:
 	ldr r2, _080D9C5C @ =gTextPrinter
 	ldr r0, _080D9C60 @ =0x00000594
 	adds r2, r2, r0
-	ldr r0, _080D9C64 @ =StringOfsTable
+	ldr r0, _080D9C64 @ =gEnStringOfsTable
 	ldr r1, _080D9C84 @ =0x0000079E
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	ldr r1, _080D9C6C @ =gStringData
+	ldr r1, _080D9C6C @ =gEnStringData
 	adds r0, r0, r1
 	str r0, [r2]
 	movs r0, #0x80
@@ -336,11 +336,11 @@ _080D9A2C:
 	ldr r2, _080D9C5C @ =gTextPrinter
 	ldr r0, _080D9C60 @ =0x00000594
 	adds r2, r2, r0
-	ldr r0, _080D9C64 @ =StringOfsTable
+	ldr r0, _080D9C64 @ =gEnStringOfsTable
 	ldr r1, _080D9C8C @ =0x0000078E
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	ldr r1, _080D9C6C @ =gStringData
+	ldr r1, _080D9C6C @ =gEnStringData
 	adds r0, r0, r1
 	str r0, [r2]
 	movs r0, #0x80
@@ -361,12 +361,12 @@ _080D9A60:
 	ldr r2, _080D9C5C @ =gTextPrinter
 	ldr r0, _080D9C60 @ =0x00000594
 	adds r2, r2, r0
-	ldr r0, _080D9C64 @ =StringOfsTable
+	ldr r0, _080D9C64 @ =gEnStringOfsTable
 	movs r1, #0xd3
 	lsls r1, r1, #3
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	ldr r1, _080D9C6C @ =gStringData
+	ldr r1, _080D9C6C @ =gEnStringData
 	adds r0, r0, r1
 	str r0, [r2]
 	movs r0, #0x80
@@ -393,11 +393,11 @@ _080D9A94:
 	ldr r2, _080D9C5C @ =gTextPrinter
 	ldr r0, _080D9C60 @ =0x00000594
 	adds r2, r2, r0
-	ldr r0, _080D9C64 @ =StringOfsTable
+	ldr r0, _080D9C64 @ =gEnStringOfsTable
 	ldr r1, _080D9C98 @ =0x0000079A
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	ldr r1, _080D9C6C @ =gStringData
+	ldr r1, _080D9C6C @ =gEnStringData
 	adds r0, r0, r1
 	str r0, [r2]
 	movs r0, #0x80
@@ -420,11 +420,11 @@ _080D9AD2:
 	ldr r2, _080D9C5C @ =gTextPrinter
 	ldr r0, _080D9C60 @ =0x00000594
 	adds r2, r2, r0
-	ldr r0, _080D9C64 @ =StringOfsTable
+	ldr r0, _080D9C64 @ =gEnStringOfsTable
 	ldr r1, _080D9C9C @ =0x0000079C
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	ldr r1, _080D9C6C @ =gStringData
+	ldr r1, _080D9C6C @ =gEnStringData
 	adds r0, r0, r1
 	str r0, [r2]
 	movs r0, #0x80
@@ -445,11 +445,11 @@ _080D9B08:
 	ldr r2, _080D9C5C @ =gTextPrinter
 	ldr r0, _080D9C60 @ =0x00000594
 	adds r2, r2, r0
-	ldr r0, _080D9C64 @ =StringOfsTable
+	ldr r0, _080D9C64 @ =gEnStringOfsTable
 	ldr r1, _080D9CA4 @ =0x000006B4
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	ldr r1, _080D9C6C @ =gStringData
+	ldr r1, _080D9C6C @ =gEnStringData
 	adds r0, r0, r1
 	str r0, [r2]
 	movs r0, #0x80
@@ -582,11 +582,11 @@ _080D9BFA:
 	ldr r2, _080D9C5C @ =gTextPrinter
 	ldr r0, _080D9C60 @ =0x00000594
 	adds r2, r2, r0
-	ldr r0, _080D9C64 @ =StringOfsTable
+	ldr r0, _080D9C64 @ =gEnStringOfsTable
 	ldr r1, _080D9CCC @ =0x0000066E
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	ldr r1, _080D9C6C @ =gStringData
+	ldr r1, _080D9C6C @ =gEnStringData
 	adds r0, r0, r1
 	str r0, [r2]
 	movs r0, #0x80
@@ -614,9 +614,9 @@ _080D9C54: .4byte gTextWindow+8
 _080D9C58: .4byte gStageDiskManager
 _080D9C5C: .4byte gTextPrinter
 _080D9C60: .4byte 0x00000594
-_080D9C64: .4byte StringOfsTable
+_080D9C64: .4byte gEnStringOfsTable
 _080D9C68: .4byte 0x00000716
-_080D9C6C: .4byte gStringData
+_080D9C6C: .4byte gEnStringData
 _080D9C70: .4byte 0x000002CF
 _080D9C74: .4byte 0x00000247
 _080D9C78: .4byte 0x0000024E

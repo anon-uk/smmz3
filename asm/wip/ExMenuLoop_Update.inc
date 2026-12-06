@@ -160,14 +160,14 @@ _080F7C2E:
 	asrs r1, r2
 	cmp r1, #0
 	beq _080F7CAC
-	ldr r5, _080F7CA0 @ =StringOfsTable
+	ldr r5, _080F7CA0 @ =gEnStringOfsTable
 	movs r1, #0xe1
 	lsls r1, r1, #1
 	adds r0, r2, r1
 	lsls r0, r0, #1
 	adds r0, r0, r5
 	ldrh r0, [r0]
-	ldr r4, _080F7CA4 @ =gStringData
+	ldr r4, _080F7CA4 @ =gEnStringData
 	adds r0, r0, r4
 	movs r1, #2
 	movs r2, #0xe
@@ -184,16 +184,16 @@ _080F7C2E:
 	bl PrintString
 	b _080F7CD2
 	.align 2, 0
-_080F7CA0: .4byte StringOfsTable
-_080F7CA4: .4byte gStringData
+_080F7CA0: .4byte gEnStringOfsTable
+_080F7CA4: .4byte gEnStringData
 _080F7CA8: .4byte 0x000001CF
 _080F7CAC:
-	ldr r4, _080F7CDC @ =StringOfsTable
+	ldr r4, _080F7CDC @ =gEnStringOfsTable
 	movs r1, #0xe7
 	lsls r1, r1, #2
 	adds r0, r4, r1
 	ldrh r0, [r0]
-	ldr r5, _080F7CE0 @ =gStringData
+	ldr r5, _080F7CE0 @ =gEnStringData
 	adds r0, r0, r5
 	movs r1, #2
 	movs r2, #0xe
@@ -212,6 +212,6 @@ _080F7CD2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F7CDC: .4byte StringOfsTable
-_080F7CE0: .4byte gStringData
+_080F7CDC: .4byte gEnStringOfsTable
+_080F7CE0: .4byte gEnStringData
 _080F7CE4: .4byte 0x000003B6

@@ -67,11 +67,11 @@ _080EFD80:
 	subs r4, #2
 	adds r2, r2, r4
 	strb r0, [r2]
-	ldr r0, _080EFDDC @ =StringOfsTable
+	ldr r0, _080EFDDC @ =gEnStringOfsTable
 	ldr r1, _080EFDE0 @ =0x00000316
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	ldr r1, _080EFDE4 @ =gStringData
+	ldr r1, _080EFDE4 @ =gEnStringData
 	adds r0, r0, r1
 	movs r1, #9
 	movs r2, #7
@@ -91,9 +91,9 @@ _080EFDCC: .4byte 0x0000FFF8
 _080EFDD0: .4byte 0x0000F0FF
 _080EFDD4: .4byte 0x00000402
 _080EFDD8: .4byte 0x00000401
-_080EFDDC: .4byte StringOfsTable
+_080EFDDC: .4byte gEnStringOfsTable
 _080EFDE0: .4byte 0x00000316
-_080EFDE4: .4byte gStringData
+_080EFDE4: .4byte gEnStringData
 _080EFDE8:
 	ldr r7, _080EFE50 @ =gJoypad
 	ldrh r1, [r7, #6]
@@ -108,11 +108,11 @@ _080EFDE8:
 	eors r0, r1
 	strh r0, [r6, #4]
 _080EFE02:
-	ldr r5, _080EFE54 @ =StringOfsTable
+	ldr r5, _080EFE54 @ =gEnStringOfsTable
 	ldr r3, _080EFE58 @ =0x00000316
 	adds r0, r5, r3
 	ldrh r0, [r0]
-	ldr r4, _080EFE5C @ =gStringData
+	ldr r4, _080EFE5C @ =gEnStringData
 	adds r0, r0, r4
 	movs r1, #9
 	movs r2, #7
@@ -147,9 +147,9 @@ _080EFE44:
 	b _080F02C6
 	.align 2, 0
 _080EFE50: .4byte gJoypad
-_080EFE54: .4byte StringOfsTable
+_080EFE54: .4byte gEnStringOfsTable
 _080EFE58: .4byte 0x00000316
-_080EFE5C: .4byte gStringData
+_080EFE5C: .4byte gEnStringData
 _080EFE60: .4byte 0x0000018B
 _080EFE64:
 	movs r5, #0
@@ -228,13 +228,13 @@ _080EFEF2:
 	adds r0, #1
 	strb r0, [r6, #2]
 _080EFEFC:
-	ldr r4, _080EFFA8 @ =StringOfsTable
+	ldr r4, _080EFFA8 @ =gEnStringOfsTable
 	mov r8, r4
 	movs r0, #0xc6
 	lsls r0, r0, #2
 	add r0, r8
 	ldrh r0, [r0]
-	ldr r7, _080EFFAC @ =gStringData
+	ldr r7, _080EFFAC @ =gEnStringData
 	adds r0, r0, r7
 	movs r1, #9
 	movs r2, #3
@@ -274,7 +274,7 @@ _080EFF52:
 	lsls r3, r3, #0x13
 	mov sb, r3
 	movs r7, #7
-	ldr r4, _080EFFA8 @ =StringOfsTable
+	ldr r4, _080EFFA8 @ =gEnStringOfsTable
 	adds r4, #0x3e
 	mov r8, r4
 _080EFF64:
@@ -289,7 +289,7 @@ _080EFF64:
 	movs r1, #7
 	adds r2, r7, #0
 	bl PrintString
-	ldr r2, _080EFFA8 @ =StringOfsTable
+	ldr r2, _080EFFA8 @ =gEnStringOfsTable
 	ldrh r0, [r2, #2]
 	add r0, sl
 	movs r1, #9
@@ -304,8 +304,8 @@ _080EFF98: .4byte 0x02000368
 _080EFF9C: .4byte 0x02000380
 _080EFFA0: .4byte 0x02000394
 _080EFFA4: .4byte 0x0200039C
-_080EFFA8: .4byte StringOfsTable
-_080EFFAC: .4byte gStringData
+_080EFFA8: .4byte gEnStringOfsTable
+_080EFFAC: .4byte gEnStringData
 _080EFFB0: .4byte gJoypad
 _080EFFB4:
 	lsls r0, r5, #0x18
@@ -338,9 +338,9 @@ _080EFFDE:
 	adds r5, #1
 	cmp r5, #4
 	ble _080EFF64
-	ldr r0, _080F0034 @ =StringOfsTable
+	ldr r0, _080F0034 @ =gEnStringOfsTable
 	ldrh r0, [r0]
-	ldr r1, _080F0038 @ =gStringData
+	ldr r1, _080F0038 @ =gEnStringData
 	adds r0, r0, r1
 	movs r3, #4
 	ldrsh r2, [r6, r3]
@@ -366,8 +366,8 @@ _080F0024: .4byte 0x02000380
 _080F0028: .4byte 0x02000368
 _080F002C: .4byte 0x02000394
 _080F0030: .4byte 0x0200039C
-_080F0034: .4byte StringOfsTable
-_080F0038: .4byte gStringData
+_080F0034: .4byte gEnStringOfsTable
+_080F0038: .4byte gEnStringData
 _080F003C: .4byte gJoypad
 _080F0040:
 	movs r4, #1
@@ -457,12 +457,12 @@ _080F00B8:
 	eors r0, r1
 	strh r0, [r6, #0xa]
 _080F00FC:
-	ldr r5, _080F0194 @ =StringOfsTable
+	ldr r5, _080F0194 @ =gEnStringOfsTable
 	movs r1, #0xc7
 	lsls r1, r1, #2
 	adds r0, r5, r1
 	ldrh r0, [r0]
-	ldr r4, _080F0198 @ =gStringData
+	ldr r4, _080F0198 @ =gEnStringData
 	adds r0, r0, r4
 	movs r1, #9
 	movs r2, #9
@@ -523,8 +523,8 @@ _080F0184: .4byte 0x02000368
 _080F0188: .4byte 0x02000394
 _080F018C: .4byte 0x0200039C
 _080F0190: .4byte gJoypad
-_080F0194: .4byte StringOfsTable
-_080F0198: .4byte gStringData
+_080F0194: .4byte gEnStringOfsTable
+_080F0198: .4byte gEnStringData
 _080F019C: .4byte 0x00006270
 _080F01A0: .4byte 0x000064AC
 _080F01A4: .4byte 0x00006460
@@ -552,11 +552,11 @@ _080F01C6:
 	adds r0, #1
 	strb r0, [r6, #2]
 _080F01D4:
-	ldr r0, _080F020C @ =StringOfsTable
+	ldr r0, _080F020C @ =gEnStringOfsTable
 	ldr r1, _080F0210 @ =0x0000031A
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	ldr r1, _080F0214 @ =gStringData
+	ldr r1, _080F0214 @ =gEnStringData
 	adds r0, r0, r1
 	movs r1, #0xa
 	movs r2, #9
@@ -579,9 +579,9 @@ _080F01FE:
 	b _080F02C6
 	.align 2, 0
 _080F0208: .4byte gSramState
-_080F020C: .4byte StringOfsTable
+_080F020C: .4byte gEnStringOfsTable
 _080F0210: .4byte 0x0000031A
-_080F0214: .4byte gStringData
+_080F0214: .4byte gEnStringData
 _080F0218: .4byte gJoypad
 _080F021C: .4byte 0x0000018D
 _080F0220:
@@ -607,11 +607,11 @@ _080F0220:
 	ldr r0, _080F0270 @ =0x0000018D
 	cmp r1, r0
 	bne _080F027C
-	ldr r0, _080F0274 @ =StringOfsTable
+	ldr r0, _080F0274 @ =gEnStringOfsTable
 	subs r3, #0xe8
 	adds r0, r0, r3
 	ldrh r0, [r0]
-	ldr r1, _080F0278 @ =gStringData
+	ldr r1, _080F0278 @ =gEnStringData
 	adds r0, r0, r1
 	movs r1, #0xa
 	movs r2, #9
@@ -622,14 +622,14 @@ _080F0264: .4byte gPaletteManager
 _080F0268: .4byte 0x00000402
 _080F026C: .4byte 0x00000401
 _080F0270: .4byte 0x0000018D
-_080F0274: .4byte StringOfsTable
-_080F0278: .4byte gStringData
+_080F0274: .4byte gEnStringOfsTable
+_080F0278: .4byte gEnStringData
 _080F027C:
-	ldr r0, _080F02D8 @ =StringOfsTable
+	ldr r0, _080F02D8 @ =gEnStringOfsTable
 	ldr r4, _080F02DC @ =0x00000316
 	adds r0, r0, r4
 	ldrh r0, [r0]
-	ldr r1, _080F02E0 @ =gStringData
+	ldr r1, _080F02E0 @ =gEnStringData
 	adds r0, r0, r1
 	movs r1, #9
 	movs r2, #7
@@ -671,9 +671,9 @@ _080F02C6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F02D8: .4byte StringOfsTable
+_080F02D8: .4byte gEnStringOfsTable
 _080F02DC: .4byte 0x00000316
-_080F02E0: .4byte gStringData
+_080F02E0: .4byte gEnStringData
 _080F02E4: .4byte gCurStory
 _080F02E8: .4byte 0x00006270
 _080F02EC: .4byte 0x00006260

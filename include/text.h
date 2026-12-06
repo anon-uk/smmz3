@@ -5,7 +5,7 @@
 #include "text_window.h"
 #include "types.h"
 
-#define STRING(n) (&gStringData[StringOfsTable[(n)]])
+#define STRING(n) (&gEnStringData[gEnStringOfsTable[(n)]])
 
 #define MAX_STRING_COUNT 96  // 文字数ではなく文字列の数
 
